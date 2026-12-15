@@ -29,7 +29,8 @@ Future<void> main() async {
       ('Plus Jakarta Sans', 'plus_jakarta_sans_OFL.txt'),
       ('PDFBox-Android', 'apache_2.txt'),
       ('U-2-Net (u2netp, silueta)', 'apache_2.txt'),
-      ('AndroidX, ML Kit Document Scanner client', 'apache_2.txt'),
+      ('AndroidX, Media3, CameraX, ML Kit Document Scanner client', 'apache_2.txt'),
+      ('ZXing', 'apache_2.txt'),
       ('ONNX Runtime', 'onnxruntime_MIT.txt'),
       ('Bouncy Castle', 'bouncycastle_MIT.txt'),
     ]) {

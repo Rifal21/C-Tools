@@ -211,11 +211,16 @@ void main() {
           ('img.convert', 44),
           ('img.compress', 45),
           ('doc.pdf_to_image', 46),
+          ('img.protect', 47),
+          ('med.compress_video', 48),
+          ('med.video_to_audio', 49),
         ]) {
           await open(tester);
           await openTool(tester, id);
           final image = toolById(id)!.inputs.contains(pdf('x', 1).kind) == false;
-          engine.picks = [if (image) photo('IMG_20261215.jpg') else pdf('Laporan.pdf', 7)];
+          engine.picks = [
+            if (id.startsWith('med.')) clip('Wisuda.mp4') else if (image) photo('IMG_20261215.jpg') else pdf('Laporan.pdf', 7),
+          ];
           await tapFirst(tester, find.byType(BigButton));
           await tester.pumpAndSettle();
           if (id == 'doc.organize_pdf') {
@@ -227,6 +232,20 @@ void main() {
           await shot(tester, '$n-${id.split('.').last}');
           await tester.pumpWidget(const SizedBox());
         }
+      });
+
+      testWidgets('QR: camera refused, then make a code', (tester) async {
+        await open(tester);
+        await tester.tap(find.byIcon(Icons.qr_code_scanner_rounded));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pumpAndSettle();
+        await shot(tester, '50-qr-denied');
+        await tester.tap(find.byType(Choice).at(1));
+        await tester.pumpAndSettle();
+        await shot(tester, '51-qr-empty');
+        await tester.enterText(find.byType(TextField).first, 'contoh.id/daftar');
+        await tester.pumpAndSettle();
+        await shot(tester, '52-qr-make');
       });
     });
   }

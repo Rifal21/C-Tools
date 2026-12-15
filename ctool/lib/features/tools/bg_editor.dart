@@ -58,7 +58,8 @@ class BgSession extends ChangeNotifier {
   }
 }
 
-Future<ui.Image> _image(String path) async {
+/// Decodes a local picture for use on a canvas.
+Future<ui.Image> loadImage(String path) async {
   final codec = await ui.instantiateImageCodec(await File(path).readAsBytes());
   final frame = await codec.getNextFrame();
   codec.dispose();
@@ -155,7 +156,7 @@ class _BgEditorState extends ConsumerState<BgEditor> {
         ..raw = x['raw']! as String
         ..weak = x['weak'] == true
         ..reduced = x['reduced'] == true;
-      final (preview, blur) = await (_image(x['preview']! as String), _image(x['blur']! as String)).wait;
+      final (preview, blur) = await (loadImage(x['preview']! as String), loadImage(x['blur']! as String)).wait;
       if (!mounted) return;
       _s
         ..preview?.dispose()
@@ -173,7 +174,7 @@ class _BgEditorState extends ConsumerState<BgEditor> {
     final raw = _s.raw;
     if (raw == null) return;
     final path = await _engine.refineMask(raw, value);
-    final mask = await _image(path);
+    final mask = await loadImage(path);
     if (!mounted) return mask.dispose();
     _s
       ..mask?.dispose()
@@ -458,7 +459,7 @@ class _BgEditorState extends ConsumerState<BgEditor> {
       if (picked.single.error != null) {
         return toast(context, EngineError(picked.single.error!, picked.single.name).message(l));
       }
-      final image = await _image(await _engine.thumbnail(picked.single.path, width: 1200));
+      final image = await loadImage(await _engine.thumbnail(picked.single.path, width: 1200));
       if (!mounted) return image.dispose();
       _s
         ..backdrop?.dispose()

@@ -118,7 +118,7 @@ abstract class L10n {
   /// No description provided for @searchHint.
   ///
   /// In id, this message translates to:
-  /// **'Cari tool, misal gabung pdf'**
+  /// **'Cari tool'**
   String get searchHint;
 
   /// No description provided for @searchClear.
@@ -1968,6 +1968,822 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Halaman tidak bisa ditampilkan.'**
   String get viewerError;
+
+  /// No description provided for @catMedia.
+  ///
+  /// In id, this message translates to:
+  /// **'Video & Audio'**
+  String get catMedia;
+
+  /// No description provided for @catUtility.
+  ///
+  /// In id, this message translates to:
+  /// **'Alat harian'**
+  String get catUtility;
+
+  /// No description provided for @toolSign.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan PDF'**
+  String get toolSign;
+
+  /// No description provided for @toolSignTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Bubuhkan tanda tanganmu langsung di halaman.'**
+  String get toolSignTag;
+
+  /// No description provided for @toolSignDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan PDF'**
+  String get toolSignDo;
+
+  /// No description provided for @toolSignBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menempelkan tanda tangan'**
+  String get toolSignBusy;
+
+  /// No description provided for @toolPassport.
+  ///
+  /// In id, this message translates to:
+  /// **'Pas foto'**
+  String get toolPassport;
+
+  /// No description provided for @toolPassportTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Latar merah atau biru, ukuran pas, siap upload dan cetak.'**
+  String get toolPassportTag;
+
+  /// No description provided for @toolPassportDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat pas foto'**
+  String get toolPassportDo;
+
+  /// No description provided for @toolPassportBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyiapkan pas foto'**
+  String get toolPassportBusy;
+
+  /// No description provided for @toolProtect.
+  ///
+  /// In id, this message translates to:
+  /// **'Lindungi KTP'**
+  String get toolProtect;
+
+  /// No description provided for @toolProtectTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Beri cap tujuan dan tutup data sebelum dikirim.'**
+  String get toolProtectTag;
+
+  /// No description provided for @toolProtectDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan versi aman'**
+  String get toolProtectDo;
+
+  /// No description provided for @toolProtectBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Memberi cap pada foto'**
+  String get toolProtectBusy;
+
+  /// No description provided for @toolVideo.
+  ///
+  /// In id, this message translates to:
+  /// **'Kompres video'**
+  String get toolVideo;
+
+  /// No description provided for @toolVideoTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Kecilkan video supaya cepat dikirim.'**
+  String get toolVideoTag;
+
+  /// No description provided for @toolVideoDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Kompres video'**
+  String get toolVideoDo;
+
+  /// No description provided for @toolVideoBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengecilkan video'**
+  String get toolVideoBusy;
+
+  /// No description provided for @toolAudio.
+  ///
+  /// In id, this message translates to:
+  /// **'Video ke audio'**
+  String get toolAudio;
+
+  /// No description provided for @toolAudioTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil suaranya saja dari rekaman atau kuliah.'**
+  String get toolAudioTag;
+
+  /// No description provided for @toolAudioDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil suara'**
+  String get toolAudioDo;
+
+  /// No description provided for @toolAudioBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengambil suara dari video'**
+  String get toolAudioBusy;
+
+  /// No description provided for @toolAudioNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasilnya M4A, bisa diputar di semua HP dan WhatsApp.'**
+  String get toolAudioNote;
+
+  /// No description provided for @toolQr.
+  ///
+  /// In id, this message translates to:
+  /// **'Scan & buat QR'**
+  String get toolQr;
+
+  /// No description provided for @toolQrTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Baca QR dan barcode, atau buat sendiri.'**
+  String get toolQrTag;
+
+  /// No description provided for @toolQrBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menggambar kode QR'**
+  String get toolQrBusy;
+
+  /// No description provided for @pickVideo.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih video'**
+  String get pickVideo;
+
+  /// No description provided for @videoQualityHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih ketajaman'**
+  String get videoQualityHint;
+
+  /// No description provided for @videoTargetHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cocok untuk WhatsApp dan email'**
+  String get videoTargetHint;
+
+  /// No description provided for @video1080.
+  ///
+  /// In id, this message translates to:
+  /// **'1080p'**
+  String get video1080;
+
+  /// No description provided for @video1080Hint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tajam untuk layar besar'**
+  String get video1080Hint;
+
+  /// No description provided for @video720.
+  ///
+  /// In id, this message translates to:
+  /// **'720p'**
+  String get video720;
+
+  /// No description provided for @video720Hint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pas untuk HP'**
+  String get video720Hint;
+
+  /// No description provided for @video480.
+  ///
+  /// In id, this message translates to:
+  /// **'480p'**
+  String get video480;
+
+  /// No description provided for @video480Hint.
+  ///
+  /// In id, this message translates to:
+  /// **'Paling kecil'**
+  String get video480Hint;
+
+  /// No description provided for @errNoAudio.
+  ///
+  /// In id, this message translates to:
+  /// **'Video ini tidak punya suara.'**
+  String get errNoAudio;
+
+  /// No description provided for @errCamera.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakai kamera.'**
+  String get errCamera;
+
+  /// No description provided for @errCameraDenied.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin kamera belum diberikan. Aktifkan di pengaturan aplikasi HP.'**
+  String get errCameraDenied;
+
+  /// No description provided for @errQrLong.
+  ///
+  /// In id, this message translates to:
+  /// **'Isinya terlalu panjang untuk satu QR.'**
+  String get errQrLong;
+
+  /// No description provided for @errNoInk.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan tidak terlihat. Pakai kertas putih dan pulpen gelap.'**
+  String get errNoInk;
+
+  /// No description provided for @qrScanTab.
+  ///
+  /// In id, this message translates to:
+  /// **'Scan'**
+  String get qrScanTab;
+
+  /// No description provided for @qrMakeTab.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat'**
+  String get qrMakeTab;
+
+  /// No description provided for @qrAim.
+  ///
+  /// In id, this message translates to:
+  /// **'Arahkan ke QR atau barcode'**
+  String get qrAim;
+
+  /// No description provided for @qrOpening.
+  ///
+  /// In id, this message translates to:
+  /// **'Membuka kamera'**
+  String get qrOpening;
+
+  /// No description provided for @qrTorchOn.
+  ///
+  /// In id, this message translates to:
+  /// **'Nyalakan senter'**
+  String get qrTorchOn;
+
+  /// No description provided for @qrTorchOff.
+  ///
+  /// In id, this message translates to:
+  /// **'Matikan senter'**
+  String get qrTorchOff;
+
+  /// No description provided for @qrFromPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Baca dari foto'**
+  String get qrFromPhoto;
+
+  /// No description provided for @qrNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada kode yang terbaca di foto ini.'**
+  String get qrNone;
+
+  /// No description provided for @qrAllowBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera hanya dipakai saat layar ini terbuka. Gambarnya tidak disimpan.'**
+  String get qrAllowBody;
+
+  /// No description provided for @qrAllow.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka kamera'**
+  String get qrAllow;
+
+  /// No description provided for @qrAgain.
+  ///
+  /// In id, this message translates to:
+  /// **'Scan lagi'**
+  String get qrAgain;
+
+  /// No description provided for @qrOpenLink.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka tautan'**
+  String get qrOpenLink;
+
+  /// No description provided for @qrCopy.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin'**
+  String get qrCopy;
+
+  /// No description provided for @qrCopied.
+  ///
+  /// In id, this message translates to:
+  /// **'Disalin'**
+  String get qrCopied;
+
+  /// No description provided for @qrCopyPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin sandi'**
+  String get qrCopyPassword;
+
+  /// No description provided for @qrKindUrl.
+  ///
+  /// In id, this message translates to:
+  /// **'Tautan'**
+  String get qrKindUrl;
+
+  /// No description provided for @qrKindText.
+  ///
+  /// In id, this message translates to:
+  /// **'Teks'**
+  String get qrKindText;
+
+  /// No description provided for @qrKindWifi.
+  ///
+  /// In id, this message translates to:
+  /// **'Wi-Fi'**
+  String get qrKindWifi;
+
+  /// No description provided for @qrKindWhatsapp.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp'**
+  String get qrKindWhatsapp;
+
+  /// No description provided for @qrKindPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor telepon'**
+  String get qrKindPhone;
+
+  /// No description provided for @qrKindEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get qrKindEmail;
+
+  /// No description provided for @qrKindContact.
+  ///
+  /// In id, this message translates to:
+  /// **'Kontak'**
+  String get qrKindContact;
+
+  /// No description provided for @qrKindQris.
+  ///
+  /// In id, this message translates to:
+  /// **'QRIS pembayaran'**
+  String get qrKindQris;
+
+  /// No description provided for @qrKindProduct.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode produk'**
+  String get qrKindProduct;
+
+  /// No description provided for @qrCall.
+  ///
+  /// In id, this message translates to:
+  /// **'Telepon'**
+  String get qrCall;
+
+  /// No description provided for @qrQrisNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Ini kode pembayaran. Bayar lewat aplikasi bank atau dompet digital, dan cocokkan nama penerimanya.'**
+  String get qrQrisNote;
+
+  /// No description provided for @qrLinkCare.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa alamatnya dulu. Jangan isi sandi atau OTP bila situsnya asing.'**
+  String get qrLinkCare;
+
+  /// No description provided for @qrWifiName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Wi-Fi'**
+  String get qrWifiName;
+
+  /// No description provided for @qrWifiPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi'**
+  String get qrWifiPassword;
+
+  /// No description provided for @qrWifiOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa kata sandi'**
+  String get qrWifiOpen;
+
+  /// No description provided for @qrFieldLink.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat tautan'**
+  String get qrFieldLink;
+
+  /// No description provided for @qrFieldText.
+  ///
+  /// In id, this message translates to:
+  /// **'Teks'**
+  String get qrFieldText;
+
+  /// No description provided for @qrFieldWa.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor WhatsApp'**
+  String get qrFieldWa;
+
+  /// No description provided for @qrFieldWaHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh 0812 3456 7890'**
+  String get qrFieldWaHint;
+
+  /// No description provided for @qrFieldMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesan pembuka (boleh kosong)'**
+  String get qrFieldMessage;
+
+  /// No description provided for @qrFieldName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama'**
+  String get qrFieldName;
+
+  /// No description provided for @qrFieldPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor telepon'**
+  String get qrFieldPhone;
+
+  /// No description provided for @qrFieldEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email (boleh kosong)'**
+  String get qrFieldEmail;
+
+  /// No description provided for @qrColor.
+  ///
+  /// In id, this message translates to:
+  /// **'Warna kode'**
+  String get qrColor;
+
+  /// No description provided for @qrFill.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi dulu supaya kodenya muncul'**
+  String get qrFill;
+
+  /// No description provided for @qrSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan QR'**
+  String get qrSave;
+
+  /// No description provided for @ppFinding.
+  ///
+  /// In id, this message translates to:
+  /// **'Memisahkan orang dari latar'**
+  String get ppFinding;
+
+  /// No description provided for @ppWeak.
+  ///
+  /// In id, this message translates to:
+  /// **'Orangnya kurang jelas. Pakai foto yang lebih terang, atau rapikan dulu lewat Hapus background.'**
+  String get ppWeak;
+
+  /// No description provided for @ppHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser dan cubit untuk mengatur posisi wajah'**
+  String get ppHint;
+
+  /// No description provided for @ppSize.
+  ///
+  /// In id, this message translates to:
+  /// **'Ukuran'**
+  String get ppSize;
+
+  /// No description provided for @ppBackdrop.
+  ///
+  /// In id, this message translates to:
+  /// **'Latar'**
+  String get ppBackdrop;
+
+  /// No description provided for @ppMake.
+  ///
+  /// In id, this message translates to:
+  /// **'Yang dibuat'**
+  String get ppMake;
+
+  /// No description provided for @ppDigital.
+  ///
+  /// In id, this message translates to:
+  /// **'File upload'**
+  String get ppDigital;
+
+  /// No description provided for @ppPrint.
+  ///
+  /// In id, this message translates to:
+  /// **'Lembar cetak'**
+  String get ppPrint;
+
+  /// No description provided for @ppBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'Keduanya'**
+  String get ppBoth;
+
+  /// No description provided for @ppPaper.
+  ///
+  /// In id, this message translates to:
+  /// **'Kertas cetak'**
+  String get ppPaper;
+
+  /// No description provided for @ppLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas ukuran file'**
+  String get ppLimit;
+
+  /// No description provided for @ppNoLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa batas'**
+  String get ppNoLimit;
+
+  /// No description provided for @ppRules.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek syarat warna dan ukuran di pengumuman resmi instansi yang kamu tuju.'**
+  String get ppRules;
+
+  /// No description provided for @ppReset.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur ulang posisi'**
+  String get ppReset;
+
+  /// No description provided for @prStamp.
+  ///
+  /// In id, this message translates to:
+  /// **'Cap tujuan'**
+  String get prStamp;
+
+  /// No description provided for @prCover.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup data'**
+  String get prCover;
+
+  /// No description provided for @prText.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulisan cap'**
+  String get prText;
+
+  /// No description provided for @prUseFor.
+  ///
+  /// In id, this message translates to:
+  /// **'Dipakai untuk'**
+  String get prUseFor;
+
+  /// No description provided for @prJob.
+  ///
+  /// In id, this message translates to:
+  /// **'lamaran kerja'**
+  String get prJob;
+
+  /// No description provided for @prBank.
+  ///
+  /// In id, this message translates to:
+  /// **'verifikasi bank'**
+  String get prBank;
+
+  /// No description provided for @prRent.
+  ///
+  /// In id, this message translates to:
+  /// **'sewa kendaraan'**
+  String get prRent;
+
+  /// No description provided for @prStay.
+  ///
+  /// In id, this message translates to:
+  /// **'sewa kos'**
+  String get prStay;
+
+  /// No description provided for @prEvent.
+  ///
+  /// In id, this message translates to:
+  /// **'pendaftaran'**
+  String get prEvent;
+
+  /// No description provided for @prSentence.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanya untuk {purpose}, {date}'**
+  String prSentence(String date, String purpose);
+
+  /// No description provided for @prOpacity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kejelasan'**
+  String get prOpacity;
+
+  /// No description provided for @prSize.
+  ///
+  /// In id, this message translates to:
+  /// **'Ukuran tulisan'**
+  String get prSize;
+
+  /// No description provided for @prCoverHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser di atas foto untuk menutup NIK, alamat, atau wajah. Penutupnya hitam penuh, karena blur masih bisa dibaca ulang.'**
+  String get prCoverHint;
+
+  /// No description provided for @prUndo.
+  ///
+  /// In id, this message translates to:
+  /// **'Urungkan'**
+  String get prUndo;
+
+  /// No description provided for @prNothing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi tulisan cap atau tutup sebagian data.'**
+  String get prNothing;
+
+  /// No description provided for @prNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Cap membantu melacak penyalahgunaan, tetapi tidak menjamin mencegahnya.'**
+  String get prNote;
+
+  /// No description provided for @sgNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanda tangan, lalu taruh di halaman.'**
+  String get sgNone;
+
+  /// No description provided for @sgDraw.
+  ///
+  /// In id, this message translates to:
+  /// **'Gambar baru'**
+  String get sgDraw;
+
+  /// No description provided for @sgPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari foto kertas'**
+  String get sgPhoto;
+
+  /// No description provided for @sgPad.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan di sini'**
+  String get sgPad;
+
+  /// No description provided for @sgClear.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi'**
+  String get sgClear;
+
+  /// No description provided for @sgUse.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai tanda tangan'**
+  String get sgUse;
+
+  /// No description provided for @sgBlack.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitam'**
+  String get sgBlack;
+
+  /// No description provided for @sgBlue.
+  ///
+  /// In id, this message translates to:
+  /// **'Biru'**
+  String get sgBlue;
+
+  /// No description provided for @sgSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan tersimpan'**
+  String get sgSaved;
+
+  /// No description provided for @sgAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang tanda tangan {number}'**
+  String sgAdd(int number);
+
+  /// No description provided for @sgDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus tanda tangan ini?'**
+  String get sgDeleteTitle;
+
+  /// No description provided for @sgDeleteBody.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF yang sudah ditandatangani tidak berubah.'**
+  String get sgDeleteBody;
+
+  /// No description provided for @sgPrev.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman sebelumnya'**
+  String get sgPrev;
+
+  /// No description provided for @sgNext.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman berikutnya'**
+  String get sgNext;
+
+  /// No description provided for @sgPageOf.
+  ///
+  /// In id, this message translates to:
+  /// **'{number} dari {count}'**
+  String sgPageOf(int count, int number);
+
+  /// No description provided for @sgMark.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan di halaman'**
+  String get sgMark;
+
+  /// No description provided for @sgRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepas dari halaman'**
+  String get sgRemove;
+
+  /// No description provided for @sgBigger.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbesar'**
+  String get sgBigger;
+
+  /// No description provided for @sgSmaller.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkecil'**
+  String get sgSmaller;
+
+  /// No description provided for @sgNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Ini gambar tanda tangan, bukan tanda tangan elektronik tersertifikasi.'**
+  String get sgNote;
+
+  /// No description provided for @certBroken.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ini tadinya punya tanda tangan elektronik. Karena isinya berubah, tanda tangan itu tidak berlaku lagi.'**
+  String get certBroken;
+
+  /// No description provided for @filesMedia.
+  ///
+  /// In id, this message translates to:
+  /// **'Video & audio'**
+  String get filesMedia;
+
+  /// No description provided for @errVideo.
+  ///
+  /// In id, this message translates to:
+  /// **'HP ini tidak bisa mengolah video ini. Coba ukuran 480p.'**
+  String get errVideo;
+
+  /// No description provided for @qrChat.
+  ///
+  /// In id, this message translates to:
+  /// **'Chat di WhatsApp'**
+  String get qrChat;
+
+  /// No description provided for @qrMail.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis email'**
+  String get qrMail;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

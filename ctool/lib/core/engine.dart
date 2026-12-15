@@ -16,6 +16,7 @@ class PickedFile {
     this.pages,
     this.width,
     this.height,
+    this.seconds,
     this.error,
   });
 
@@ -23,10 +24,11 @@ class PickedFile {
     path: m['path'] as String? ?? '',
     name: m['name'] as String? ?? '',
     size: (m['size'] as num?)?.toInt() ?? 0,
-    kind: m['kind'] == 'pdf' ? FileKind.pdf : FileKind.image,
+    kind: FileKind.values.asNameMap()[m['kind']] ?? FileKind.image,
     pages: (m['pages'] as num?)?.toInt(),
     width: (m['width'] as num?)?.toInt(),
     height: (m['height'] as num?)?.toInt(),
+    seconds: (m['seconds'] as num?)?.toDouble(),
     error: m['error'] as String?,
   );
 
@@ -34,6 +36,7 @@ class PickedFile {
   final int size;
   final FileKind kind;
   final int? pages, width, height;
+  final double? seconds;
   final String? error;
 }
 
@@ -45,7 +48,12 @@ class OutputFile {
   final String path, name;
   final int size;
 
-  FileKind get kind => name.toLowerCase().endsWith('.pdf') ? FileKind.pdf : FileKind.image;
+  FileKind get kind => switch (name.toLowerCase().split('.').last) {
+    'pdf' => FileKind.pdf,
+    'mp4' => FileKind.video,
+    'm4a' => FileKind.audio,
+    _ => FileKind.image,
+  };
 }
 
 /// An error from the taxonomy in PRD 6.3.
@@ -64,6 +72,12 @@ class EngineError implements Exception {
     'E_NETWORK' => l.errNetwork,
     'E_OUTPUT_UNSUPPORTED' => l.errOutput,
     'E_SCANNER_UNAVAILABLE' => l.errScanner,
+    'E_NO_AUDIO' => l.errNoAudio,
+    'E_VIDEO_ENCODER' => l.errVideo,
+    'E_CAMERA' => l.errCamera,
+    'E_CAMERA_DENIED' => l.errCameraDenied,
+    'E_QR_TOO_LONG' => l.errQrLong,
+    'E_NO_INK' => l.errNoInk,
     _ => l.errUnknown,
   };
 
@@ -117,6 +131,33 @@ class Engine {
 
   Future<List<PickedFile>> pickDocuments({required List<String> types, required bool multiple}) =>
       _files('pickDocuments', {'types': types, 'multiple': multiple});
+
+  Future<List<PickedFile>> pickVideo() => _files('pickVideo');
+
+  Future<Map<Object?, Object?>?> qrStart() => _call<Map<Object?, Object?>>('qrStart');
+  Future<void> qrStop() => _call<void>('qrStop');
+  Future<void> qrTorch(bool on) => _call<void>('qrTorch', {'on': on});
+
+  /// Side length and dark modules, row by row.
+  Future<(int, Uint8List)> qrMatrix(String text) async {
+    final m = (await _call<Map<Object?, Object?>>('qrMatrix', {'text': text}))!;
+    return (m['size']! as int, m['data']! as Uint8List);
+  }
+
+  Future<({String text, String format})?> qrImage(String path) async {
+    final m = await _call<Map<Object?, Object?>>('qrImage', {'path': path});
+    return m == null ? null : (text: m['text']! as String, format: m['format']! as String);
+  }
+
+  Future<bool> openLink(String url) async => await _call<bool>('openLink', {'url': url}) ?? false;
+  Future<bool> shareText(String text) async => await _call<bool>('shareText', {'text': text}) ?? false;
+
+  Future<({String dir, List<String> files})> signatures() async {
+    final m = (await _call<Map<Object?, Object?>>('signatures'))!;
+    return (dir: m['dir']! as String, files: (m['files']! as List).cast<String>());
+  }
+
+  Future<String> signaturePhoto(String path) async => (await _call<String>('signaturePhoto', {'path': path}))!;
 
   Future<List<PickedFile>> takePhoto() => _files('takePhoto');
   Future<List<PickedFile>> scan() => _files('scan');

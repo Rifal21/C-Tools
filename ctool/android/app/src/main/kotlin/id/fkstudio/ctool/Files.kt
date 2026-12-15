@@ -23,6 +23,8 @@ object Files {
         "jpg", "jpeg" -> "image/jpeg"
         "heic", "heif" -> "image/heic"
         "bmp" -> "image/bmp"
+        "mp4", "m4v" -> "video/mp4"
+        "m4a" -> "audio/mp4"
         else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
     }
 
@@ -44,6 +46,9 @@ object Files {
             MimeTypeMap.getSingleton().getExtensionFromMimeType(type)?.let { label += ".$it" }
         }
         if (type == "application/pdf" && !label.endsWith(".pdf", true)) label += ".pdf"
+        if (type?.startsWith("video/") == true || mime(label).startsWith("video/")) {
+            return probeVideo(context, InputFile(uri.toString(), label))
+        }
         val dir = File(context.cacheDir, "input/${UUID.randomUUID()}").apply { mkdirs() }
         val file = uniqueFile(dir, label)
         try {
@@ -55,10 +60,25 @@ object Files {
             val full = "ENOSPC" in e.message.orEmpty()
             return mapOf("name" to label, "error" to if (full) ErrorCode.STORAGE_FULL else ErrorCode.CORRUPT)
         }
-        return probe(file, label)
+        return probe(context, file, label)
     }
 
-    fun probe(file: File, label: String): Map<String, Any?> {
+    private fun probeVideo(context: Context, input: InputFile): Map<String, Any?> {
+        val base = mutableMapOf<String, Any?>("path" to input.path, "name" to input.name, "kind" to "video", "size" to 0L)
+        try {
+            val info = MediaEngine.info(context, input)
+            base["size"] = MediaEngine.size(context, input)
+            base["width"] = info.width
+            base["height"] = info.height
+            base["seconds"] = (info.durationMs / 1000.0)
+        } catch (e: Exception) {
+            base["error"] = (e as? ToolException)?.code ?: ErrorCode.CORRUPT
+        }
+        return base
+    }
+
+    fun probe(context: Context, file: File, label: String): Map<String, Any?> {
+        if (mime(label).startsWith("video/")) return probeVideo(context, InputFile(file.path, label))
         val input = InputFile(file.path, label)
         val base = mutableMapOf<String, Any?>(
             "path" to file.path, "name" to label, "size" to file.length(),
@@ -88,7 +108,9 @@ object Files {
         if (file.exists()) return file.path
         file.parentFile!!.mkdirs()
         val input = InputFile(path, source.name)
-        val bitmap = if (input.isPdf) {
+        val bitmap = if (input.remote || mime(path).startsWith("video/")) {
+            MediaEngine.frame(context, input.uri, width) ?: throw ToolException(ErrorCode.CORRUPT, source.name)
+        } else if (input.isPdf) {
             PdfEngine.renderer(input).use { pdf ->
                 pdf.openPage(page).use { PdfEngine.render(it, width.toDouble() / it.width, 8e6) }
             }

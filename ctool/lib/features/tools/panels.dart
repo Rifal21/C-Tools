@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -10,13 +12,19 @@ import '../flow/flow_controller.dart';
 import 'bg_editor.dart';
 import 'organize_panel.dart';
 import 'page_picker.dart';
+import 'passport_panel.dart';
+import 'protect_panel.dart';
 import 'resize_panel.dart';
+import 'sign_panel.dart';
 
 /// Tools whose setup needs the whole screen. The rest get [OptionsPanel] under the file list.
 Widget? fullScreenPanel(FlowController flow) => switch (flow.tool.id) {
   'doc.organize_pdf' => OrganizePanel(flow: flow),
   'img.remove_bg' => BgEditor(flow: flow),
   'img.resize' => ResizePanel(flow: flow),
+  'img.passport' => PassportPanel(flow: flow),
+  'img.protect' => ProtectPanel(flow: flow),
+  'doc.sign_pdf' => SignPanel(flow: flow),
   _ => null,
 };
 
@@ -34,6 +42,8 @@ class OptionsPanel extends StatelessWidget {
         'img.compress' => _CompressImage(flow),
         'doc.split_pdf' => _Split(flow),
         'doc.merge_pdf' => _OutputName(flow),
+        'med.compress_video' => _CompressVideo(flow),
+        'med.video_to_audio' => Padding(padding: const EdgeInsets.only(top: 14), child: Notice(L10n.of(context).toolAudioNote)),
         _ => const SizedBox.shrink(),
       },
       for (final o in flow.tool.options)
@@ -106,19 +116,23 @@ class _OutputNameState extends State<_OutputName> {
   }
 }
 
-/// "At most ___ KB", with the limits upload portals usually set one tap away.
+/// "At most ___", with the limits people usually meet one tap away.
 class TargetField extends StatefulWidget {
-  const TargetField({super.key, required this.flow, required this.presets});
+  const TargetField({super.key, required this.flow, required this.presets, this.mega = false});
 
   final FlowController flow;
   final List<int> presets;
+
+  /// Counts in MB instead of KB.
+  final bool mega;
 
   @override
   State<TargetField> createState() => _TargetFieldState();
 }
 
 class _TargetFieldState extends State<TargetField> {
-  late final _text = TextEditingController(text: _format(widget.flow.options['target_kb'] as double?));
+  String get _key => widget.mega ? 'target_mb' : 'target_kb';
+  late final _text = TextEditingController(text: _format(widget.flow.options[_key] as double?));
 
   static String _format(double? v) => v == null ? '' : (v == v.roundToDouble() ? '${v.round()}' : '$v');
 
@@ -143,11 +157,11 @@ class _TargetFieldState extends State<TargetField> {
           style: context.type.headlineMedium,
           decoration: InputDecoration(
             labelText: l.targetMax,
-            suffixText: 'KB',
+            suffixText: widget.mega ? 'MB' : 'KB',
             suffixStyle: context.type.titleLarge,
-            errorText: (flow.options['target_kb'] as double? ?? 0) > 0 ? null : l.targetInvalid,
+            errorText: (flow.options[_key] as double? ?? 0) > 0 ? null : l.targetInvalid,
           ),
-          onChanged: (v) => flow.set('target_kb', double.tryParse(v)),
+          onChanged: (v) => flow.set(_key, double.tryParse(v)),
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -156,12 +170,12 @@ class _TargetFieldState extends State<TargetField> {
           children: [
             for (final kb in widget.presets)
               Choice(
-                label: formatBytes(kb * 1024, locale),
-                selected: flow.options['target_kb'] == kb.toDouble(),
+                label: widget.mega ? '$kb MB' : formatBytes(kb * 1024, locale),
+                selected: flow.options[_key] == kb.toDouble(),
                 color: flow.tool.color,
                 onTap: () {
                   _text.text = '$kb';
-                  flow.set('target_kb', kb.toDouble());
+                  flow.set(_key, kb.toDouble());
                 },
               ),
           ],
@@ -218,6 +232,48 @@ class _CompressPdf extends StatelessWidget {
             subtitle: Text(l.rasterizeHint, style: context.type.bodySmall),
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _CompressVideo extends StatelessWidget {
+  const _CompressVideo(this.flow);
+
+  final FlowController flow;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final mode = flow.options['mode'];
+    final file = flow.files.firstOrNull;
+    final short = file?.width == null ? 0 : math.min(file!.width!, file.height!);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 12),
+        for (final (value, label, hint) in [
+          ('target', l.modeTarget, l.videoTargetHint),
+          // Offering a size above the original would promise sharpness that is not there.
+          if (short > 720) ('1080', l.video1080, l.video1080Hint),
+          if (short > 480) ('720', l.video720, l.video720Hint),
+          ('480', l.video480, l.video480Hint),
+        ]) ...[
+          Choice(label: label, hint: hint, selected: mode == value, color: flow.tool.color, onTap: () => flow.set('mode', value)),
+          if (value == 'target')
+            AnimatedSize(
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: mode == 'target'
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 14, bottom: 8),
+                      child: TargetField(flow: flow, mega: true, presets: const [8, 16, 25, 50, 100]),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          const SizedBox(height: 8),
+        ],
       ],
     );
   }

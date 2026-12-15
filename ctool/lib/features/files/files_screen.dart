@@ -44,7 +44,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final all = history.value ?? const <HistoryEntry>[];
     final shown = [
       for (final e in all)
-        if (_kind == null || e.kind == _kind) e,
+        if (_kind == null || e.kind == _kind || (_kind == FileKind.video && e.kind == FileKind.audio)) e,
     ];
     final missing = all.any((e) => e.missing);
 
@@ -77,6 +77,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                               (null, l.filesAll),
                               (FileKind.pdf, l.filesPdf),
                               (FileKind.image, l.filesImage),
+                              (FileKind.video, l.filesMedia),
                             ])
                               Choice(
                                 label: label,

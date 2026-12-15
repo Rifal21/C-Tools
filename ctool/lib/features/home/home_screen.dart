@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../registry/tools.dart';
 import '../../widgets/c_ring.dart';
+import '../../widgets/common.dart';
 import 'tool_tile.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -48,7 +49,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         padding: EdgeInsets.zero,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
-          _Header(scroll: _scroll, search: _search, onChanged: (q) => setState(() => _query = q), onClear: _clear),
+          _Header(
+            scroll: _scroll,
+            search: _search,
+            onChanged: (q) => setState(() => _query = q),
+            onClear: _clear,
+            onScan: tools.any((t) => t.source == ToolSource.own)
+                ? (context) => openTool(context, toolById('util.qr')!, entry: 'scan_button', radius: 27)
+                : null,
+          ),
           Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
@@ -63,12 +72,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           for (final (category, label) in [
                             (ToolCategory.document, l.catDocument),
                             (ToolCategory.image, l.catImage),
+                            (ToolCategory.media, l.catMedia),
+                            (ToolCategory.utility, l.catUtility),
                           ])
                             if (tools.any((t) => t.category == category)) ...[
                               _Heading(label),
                               _TileWall(
                                 tools: tools.where((t) => t.category == category).toList(),
-                                firstOrder: category == ToolCategory.document ? 0 : 7,
+                                firstOrder: tools.indexWhere((t) => t.category == category),
                               ),
                             ],
                         ],
@@ -100,12 +111,15 @@ class _Heading extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.scroll, required this.search, required this.onChanged, required this.onClear});
+  const _Header({required this.scroll, required this.search, required this.onChanged, required this.onClear, this.onScan});
 
   final ScrollController scroll;
   final TextEditingController search;
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
+
+  /// Null when the QR tool is switched off.
+  final void Function(BuildContext context)? onScan;
 
   @override
   Widget build(BuildContext context) {
@@ -157,28 +171,48 @@ class _Header extends StatelessWidget {
                       const SizedBox(height: 5),
                       Text('by fkstudio it solution', style: context.type.labelMedium!.copyWith(color: Hue.ink)),
                       const SizedBox(height: 22),
-                      TextField(
-                        controller: search,
-                        onChanged: onChanged,
-                        textInputAction: TextInputAction.search,
-                        style: context.type.bodyLarge!.copyWith(color: Hue.ink),
-                        cursorColor: Hue.ink,
-                        decoration: InputDecoration(
-                          hintText: l.searchHint,
-                          hintStyle: context.type.bodyLarge!.copyWith(color: Tone.light.muted),
-                          fillColor: Colors.white,
-                          prefixIcon: const Icon(Icons.search_rounded, color: Hue.ink),
-                          suffixIcon: search.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  tooltip: l.searchClear,
-                                  icon: const Icon(Icons.close_rounded, color: Hue.ink),
-                                  onPressed: onClear,
-                                ),
-                          border: _edge(Colors.white, 2),
-                          enabledBorder: _edge(Colors.white, 2),
-                          focusedBorder: _edge(Hue.ink, 2.5),
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: search,
+                              onChanged: onChanged,
+                              textInputAction: TextInputAction.search,
+                              style: context.type.bodyLarge!.copyWith(color: Hue.ink),
+                              cursorColor: Hue.ink,
+                              decoration: InputDecoration(
+                                hintText: l.searchHint,
+                                hintStyle: context.type.bodyLarge!.copyWith(color: Tone.light.muted),
+                                fillColor: Colors.white,
+                                prefixIcon: const Icon(Icons.search_rounded, color: Hue.ink),
+                                suffixIcon: search.text.isEmpty
+                                    ? null
+                                    : IconButton(
+                                        tooltip: l.searchClear,
+                                        icon: const Icon(Icons.close_rounded, color: Hue.ink),
+                                        onPressed: onClear,
+                                      ),
+                                border: _edge(Colors.white, 2),
+                                enabledBorder: _edge(Colors.white, 2),
+                                focusedBorder: _edge(Hue.ink, 2.5),
+                              ),
+                            ),
+                          ),
+                          if (onScan != null) ...[
+                            const SizedBox(width: 10),
+                            // One tap from Home, because scanning is what people do standing up.
+                            Builder(
+                              builder: (context) => RoundIcon(
+                                icon: Icons.qr_code_scanner_rounded,
+                                label: l.toolQr,
+                                color: Hue.ink,
+                                iconColor: Colors.white,
+                                size: 54,
+                                onTap: () => onScan!(context),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ],
                   ),

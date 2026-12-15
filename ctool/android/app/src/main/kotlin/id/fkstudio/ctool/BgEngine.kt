@@ -78,9 +78,20 @@ object BgEngine {
         val h = max(1, (preview.height * fit).roundToInt())
         val work = Bitmap.createScaledBitmap(preview, w, h, true)
         val hd = job.string("model") == "hd" && hdFile(job.context).exists()
-        val (small, strength) = infer(job.context, work, hd)
-        job.progress(0.75)
-        val mask = refineEdges(work, small)
+        val strength: Float
+        val mask: FloatArray
+        if (job.bool("keep_alpha") && ImageEngine.isTransparent(work)) {
+            // Already cut out, perhaps touched up by hand: its own edges are the best ones.
+            val p = IntArray(w * h)
+            work.getPixels(p, 0, w, 0, 0, w, h)
+            mask = FloatArray(w * h) { (p[it] ushr 24) / 255f }
+            strength = 1f
+        } else {
+            val (small, peak) = infer(job.context, work, hd)
+            strength = peak
+            job.progress(0.75)
+            mask = refineEdges(work, small)
+        }
         job.progress(0.9)
 
         val dir = File(job.context.cacheDir, "input/matte-${job.id}").apply { mkdirs() }
@@ -101,8 +112,24 @@ object BgEngine {
             "width" to preview.width,
             "height" to preview.height,
             "weak" to (strength < 0.5f),
+            "box" to subject(mask, w, h),
             "reduced" to (full.width.toLong() * full.height > MAX_PIXELS),
         )
+    }
+
+    /** Left, top, right and bottom of the subject as fractions, or null when there is none. */
+    private fun subject(mask: FloatArray, w: Int, h: Int): List<Double>? {
+        var l = w; var t = h; var r = -1; var b = -1
+        for (y in 0 until h) {
+            var n = 0
+            for (x in 0 until w) if (mask[y * w + x] > 0.6f) n++
+            // Stray specks should not count as the top of a head.
+            if (n < w / 60) continue
+            if (y < t) t = y
+            b = y
+            for (x in 0 until w) if (mask[y * w + x] > 0.6f) { if (x < l) l = x; if (x > r) r = x }
+        }
+        return if (r < 0) null else listOf(l.toDouble() / w, t.toDouble() / h, (r + 1.0) / w, (b + 1.0) / h)
     }
 
     /** Re-cuts the edge of an existing mask. Fast enough to call when a slider is released. */
@@ -196,7 +223,7 @@ object BgEngine {
         }
     }
 
-    private fun box(src: FloatArray, w: Int, h: Int, r: Int): FloatArray {
+    fun box(src: FloatArray, w: Int, h: Int, r: Int): FloatArray {
         val tmp = FloatArray(w * h)
         val out = FloatArray(w * h)
         for (y in 0 until h) {
@@ -318,6 +345,28 @@ object BgEngine {
         }
         photo.recycle()
         return emptyMap()
+    }
+
+    /**
+     * Half-transparent edge pixels still carry the old wall's colour, which shows as a halo on red or
+     * blue. Their colour is replaced by that of the solid subject next to them.
+     */
+    fun cleanEdges(image: Bitmap) {
+        val w = image.width
+        val h = image.height
+        val pixels = IntArray(w * h)
+        image.getPixels(pixels, 0, w, 0, 0, w, h)
+        val solid = FloatArray(w * h) { if (pixels[it] ushr 24 > 242) 1f else 0f }
+        val r = max(3, max(w, h) / 110)
+        val weight = box(solid, w, h, r)
+        val near = (0..2).map { c -> box(FloatArray(w * h) { solid[it] * (pixels[it] shr (16 - 8 * c) and 255) }, w, h, r) }
+        for (i in pixels.indices) {
+            val a = pixels[i] ushr 24
+            if (a == 0 || a > 242 || weight[i] < 0.004f) continue
+            fun c(n: Int) = (near[n][i] / weight[i]).roundToInt().coerceIn(0, 255)
+            pixels[i] = a shl 24 or (c(0) shl 16) or (c(1) shl 8) or c(2)
+        }
+        image.setPixels(pixels, 0, w, 0, 0, w, h)
     }
 
     /** Coordinates and widths are fractions of the picture width, so they fit any resolution. */

@@ -74,6 +74,11 @@ dependencies {
     implementation("androidx.heifwriter:heifwriter:1.0.0")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("androidx.media3:media3-transformer:1.10.1")
+    implementation("androidx.media3:media3-effect:1.10.1")
+    implementation("androidx.camera:camera-camera2:1.6.2")
+    implementation("androidx.camera:camera-lifecycle:1.6.2")
+    implementation("com.google.zxing:core:3.5.4")
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
 
     androidTestImplementation("androidx.test:runner:1.6.2")

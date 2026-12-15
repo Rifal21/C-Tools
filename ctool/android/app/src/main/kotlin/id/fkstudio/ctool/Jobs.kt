@@ -1,6 +1,7 @@
 package id.fkstudio.ctool
 
 import android.content.Context
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import java.io.File
@@ -29,6 +30,10 @@ class ToolException(val code: String, val fileName: String? = null, cause: Throw
 /** A picked file: [path] is our sandbox copy, [name] is what the user knows it as. */
 data class InputFile(val path: String, val name: String) {
     val file get() = File(path)
+
+    /** Videos stay where they are and are read through their content address. */
+    val remote get() = path.startsWith("content:")
+    val uri: Uri get() = if (remote) Uri.parse(path) else Uri.fromFile(file)
     val baseName get() = name.substringBeforeLast('.', name)
     val isPdf get() = name.endsWith(".pdf", true) || path.endsWith(".pdf", true)
 }
@@ -251,10 +256,16 @@ object Tools {
         "doc.compress_pdf" -> PdfCompressor.run(job)
         "doc.pdf_to_image" -> PdfEngine.toImages(job)
         "doc.organize_pdf" -> PdfEngine.organize(job)
+        "doc.sign_pdf" -> SignEngine.run(job)
         "img.compress" -> ImageEngine.compress(job)
         "img.resize" -> ImageEngine.resize(job)
         "img.convert" -> ImageEngine.convert(job)
         "img.remove_bg" -> BgEngine.export(job)
+        "img.passport" -> PassportEngine.run(job)
+        "img.protect" -> ProtectEngine.run(job)
+        "med.compress_video" -> MediaEngine.compress(job)
+        "med.video_to_audio" -> MediaEngine.extractAudio(job)
+        "util.qr" -> QrEngine.make(job)
         "internal.matte" -> BgEngine.matte(job)
         "internal.download_model" -> BgEngine.downloadModel(job)
         else -> throw ToolException(ErrorCode.UNSUPPORTED)

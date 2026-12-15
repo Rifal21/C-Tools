@@ -368,6 +368,154 @@ class EngineTest {
         }
     }
 
+    private fun asset(name: String) = File(dir, name).also { f ->
+        InstrumentationRegistry.getInstrumentation().context.assets.open(name).use { i -> f.outputStream().use { i.copyTo(it) } }
+    }
+
+    @Test
+    fun videoToTargetAndPresets() {
+        val src = asset("clip.mp4")
+        for (mb in listOf(1.5, 0.4)) {
+            val (out, e) = run("med.compress_video", listOf(src), mapOf("mode" to "target", "target_mb" to mb))
+            assertTrue("$mb MB got ${out.single().length()}", out.single().length() <= mb * 1024 * 1024 && e["target_missed"] == false)
+            val info = MediaEngine.info(context, InputFile(out.single().path, "o.mp4"))
+            assertTrue("duration ${info.durationMs}", abs(info.durationMs - 8_000) < 400 && info.hasAudio && info.hasVideo)
+        }
+        val (p, _) = run("med.compress_video", listOf(src), mapOf("mode" to "480"))
+        assertEquals(480, MediaEngine.info(context, InputFile(p.single().path, "o.mp4")).height)
+        assertTrue(p.single().length() < src.length())
+        val (same, f) = run("med.compress_video", listOf(src), mapOf("mode" to "target", "target_mb" to 50.0))
+        assertEquals(true, f["already_small"])
+        assertEquals(src.length(), same.single().length())
+    }
+
+    @Test
+    fun soundFromVideo() {
+        val (out, _) = run("med.video_to_audio", listOf(asset("clip.mp4")))
+        val info = MediaEngine.info(context, InputFile(out.single().path, "o.m4a"))
+        assertTrue(info.hasAudio && !info.hasVideo && abs(info.durationMs - 8_000) < 300)
+        assertTrue("no padding: ${out.single().length()}", out.single().length() < 8 * 18_000)
+        assertEquals("E_NO_AUDIO", code { run("med.video_to_audio", listOf(asset("mute.mp4"))) })
+        val fake = File(dir, "x.mp4").apply { writeText("bukan video") }
+        assertEquals(ErrorCode.CORRUPT, code { run("med.compress_video", listOf(fake)) })
+    }
+
+    @Test
+    fun videoCancelLeavesQuickly() {
+        lateinit var j: JobContext
+        j = job(listOf(asset("clip.mp4")), mapOf("mode" to "720")) { if (it > 0.05) j.cancelled = true }
+        val start = System.currentTimeMillis()
+        assertEquals(ErrorCode.CANCELLED, code { Tools.execute("med.compress_video", j) })
+        Log.i("CToolBench", "video cancelled after ${System.currentTimeMillis() - start} ms")
+        j.workDir.deleteRecursively(); j.outDir.deleteRecursively()
+    }
+
+    @Test
+    fun qrRoundTrip() {
+        for (text in listOf("https://fkstudio.id/?a=1&b=2", "WIFI:T:WPA;S:Kantor Lt 2;P:r4h\\;asia;;", "Halo dunia, ini QR 😀 ünïcode", "x".repeat(900))) {
+            val (out, _) = run("util.qr", emptyList(), mapOf("text" to text, "color" to Color.rgb(11, 94, 215)))
+            assertEquals(text, QrEngine.readImage(InputFile(out.single().path, "q.png"))?.get("text"))
+        }
+        assertEquals("E_QR_TOO_LONG", code { QrEngine.matrix("x".repeat(4000)) })
+        assertEquals(null, QrEngine.readImage(InputFile(jpeg("no.jpg", 800, 600).path, "no.jpg")))
+    }
+
+    /** A dark-haired "person" on a green wall, so leftover wall colour would be easy to spot. */
+    private fun person(): File {
+        val b = Bitmap.createBitmap(1800, 2400, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        c.drawColor(Color.rgb(120, 200, 120))
+        p.color = Color.rgb(40, 60, 120); c.drawRoundRect(300f, 1500f, 1500f, 2600f, 300f, 300f, p)
+        p.color = Color.rgb(225, 180, 150); c.drawRect(780f, 1250f, 1020f, 1600f, p); c.drawOval(600f, 600f, 1200f, 1400f, p)
+        p.color = Color.rgb(30, 22, 20); c.drawArc(570f, 540f, 1230f, 1250f, 180f, 180f, true, p)
+        val f = File(dir, "orang.jpg")
+        f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+        return f
+    }
+
+    @Test
+    fun passportPhoto() {
+        val src = person()
+        val (_, m) = run("internal.matte", listOf(src), job = job(listOf(src), emptyMap()))
+        @Suppress("UNCHECKED_CAST") val box = m["box"] as List<Double>
+        assertTrue("subject box $box", box[1] in 0.15..0.3 && box[0] in 0.08..0.36 && box[3] > 0.95)
+        val red = Color.rgb(219, 21, 20)
+        val options = mapOf("mask" to m["mask"], "view" to listOf(0.05, 0.1, 0.9), "color" to red, "width_mm" to 30.0, "height_mm" to 40.0, "target_kb" to 200)
+        val (out, e) = run("img.passport", listOf(src), options + mapOf("output" to "both", "paper" to "4r"))
+        assertEquals(listOf("hasil.jpg", "hasil_cetak-4R.jpg"), out.map { it.name })
+        val file = out[0]
+        assertTrue("${file.length()} $e", file.length() <= 200 * 1024)
+        val r = BitmapFactory.decodeFile(file.path)
+        assertEquals(709 to 945, r.width to r.height)
+        val corner = r.getPixel(12, 12)
+        assertTrue("red wall", Color.red(corner) > 200 && Color.green(corner) < 45)
+        var green = 0
+        for (y in 0 until r.height step 2) for (x in 0 until r.width step 2) {
+            val c = r.getPixel(x, y)
+            if (Color.green(c) > Color.red(c) + 25 && Color.green(c) > Color.blue(c) + 25) green++
+        }
+        assertTrue("old wall shows in $green spots", green < 60)
+        assertEquals(600.0, ExifInterface(file.path).getAttributeDouble(ExifInterface.TAG_X_RESOLUTION, 0.0), 0.1)
+        BitmapFactory.decodeFile(out[1].path).run { assertEquals(1205 to 1795, width to height) }
+        for ((w, h) in listOf(20.0 to 30.0, 40.0 to 60.0)) {
+            val (a4, _) = run("img.passport", listOf(src), options + mapOf("width_mm" to w, "height_mm" to h, "output" to "print", "paper" to "a4"))
+            PDDocument.load(a4.single()).use { assertEquals(PDRectangle.A4.width, it.getPage(0).mediaBox.width, 0.5f) }
+        }
+    }
+
+    @Test
+    fun protectCard() {
+        val b = Bitmap.createBitmap(1712, 1080, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(150, 200, 230)) }
+        val src = File(dir, "ktp.jpg").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) } }
+        val (out, _) = run("img.protect", listOf(src), mapOf("boxes" to listOf(listOf(0.1, 0.1, 0.5, 0.2)), "text" to "Hanya untuk verifikasi bank 15-12-2026"))
+        val r = BitmapFactory.decodeFile(out.single().path)
+        assertEquals(1712 to 1080, r.width to r.height)
+        // Away from the stamp some pixels must still be the card, and some must be changed.
+        val pixels = IntArray(1712 * 1080).also { r.getPixels(it, 0, 1712, 0, 0, 1712, 1080) }
+        val kept = pixels.count { abs(Color.red(it) - 150) < 8 && abs(Color.blue(it) - 230) < 8 } / pixels.size.toDouble()
+        assertTrue("kept $kept", kept in 0.5..0.93)
+    }
+
+    @Test
+    fun signOnRotatedPages() {
+        val ink = Bitmap.createBitmap(200, 100, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
+        val sign = File(dir, "ttd.png").also { f -> f.outputStream().use { ink.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        val src = File(dir, "r.pdf")
+        PDDocument().use { d ->
+            for (turn in listOf(0, 90, 180, 270)) d.addPage(PDPage(PDRectangle(10f, 20f, 400f, 600f)).apply { rotation = turn })
+            d.save(src)
+        }
+        val marks = (1..4).map { mapOf("page" to it, "x" to 0.6, "y" to 0.8, "w" to 0.2, "image" to sign.path) }
+        val (out, _) = run("doc.sign_pdf", listOf(src), mapOf("marks" to marks))
+        PdfEngine.renderer(InputFile(out.single().path, "o.pdf")).use { pdf ->
+            for (i in 0..3) pdf.openPage(i).use { page ->
+                val r = PdfEngine.render(page, 1.0)
+                fun red(x: Double, y: Double) = r.getPixel((x * r.width).toInt(), (y * r.height).toInt()).let { Color.red(it) > 200 && Color.green(it) < 60 }
+                val bottom = 0.8 + 0.1 * r.width / r.height
+                assertTrue("page ${i + 1} inside", red(0.62, 0.81) && red(0.78, bottom - 0.01))
+                assertFalse("page ${i + 1} outside", red(0.57, 0.85) || red(0.83, 0.85) || red(0.7, 0.77) || red(0.7, bottom + 0.02))
+            }
+        }
+    }
+
+    @Test
+    fun signatureFromPaper() {
+        val b = Bitmap.createBitmap(1600, 1200, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        // Uneven light across the sheet, as under a desk lamp.
+        c.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 1600f, 1200f, Color.rgb(235, 230, 220), Color.rgb(140, 138, 130), Shader.TileMode.CLAMP) })
+        c.drawPath(android.graphics.Path().apply { moveTo(500f, 700f); cubicTo(650f, 300f, 800f, 900f, 1000f, 550f) },
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 12f; color = Color.rgb(30, 40, 110) })
+        val src = File(dir, "kertas.jpg").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 92, it) } }
+        val png = SignEngine.fromPhoto(InputFile(src.path, "kertas.jpg"), File(dir, "sig/t.png"))
+        val r = BitmapFactory.decodeFile(png)
+        assertTrue("${r.width}x${r.height}", r.width in 380..500 && r.height in 120..330)
+        assertTrue(Color.alpha(r.getPixel(2, 2)) < 20)
+        val blank = jpeg("blank.jpg", 10, 10)
+        assertEquals("E_NO_INK", code { SignEngine.fromPhoto(InputFile(blank.path, "b"), File(dir, "sig/b.png")) })
+    }
+
     @Test
     fun cancelStopsAndThrows() {
         val photos = (1..8).map { jpeg("p$it.jpg", 1500, 1000, it.toLong()) }

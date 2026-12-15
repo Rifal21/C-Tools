@@ -157,12 +157,18 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
     );
   }
 
-  void _view(OutputFile f) => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => ViewerScreen(path: f.path, name: f.name),
-    ),
-  );
+  void _view(OutputFile f) {
+    if (f.kind == FileKind.video || f.kind == FileKind.audio) {
+      ref.read(engineProvider).openWith(f.path);
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ViewerScreen(path: f.path, name: f.name),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +176,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
     final locale = Localizations.localeOf(context).languageCode;
     final tool = widget.tool;
     final outputSize = _files.fold(0, (a, f) => a + f.size);
-    final compressed = tool.id == 'doc.compress_pdf' || tool.id == 'img.compress';
+    final compressed = const {'doc.compress_pdf', 'img.compress', 'med.compress_video'}.contains(tool.id);
     final target = (widget.extra['target'] as num?)?.toInt() ?? 0;
     final next = [
       for (final id in tool.chainTo)
@@ -205,6 +211,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                         (_flag('kept_original') && !_flag('target_missed'), l.keptOriginal),
                         (_flag('rasterized'), l.rasterized),
                         (_flag('reduced'), l.reduced),
+                        (_flag('certificate_broken'), l.certBroken),
                       ])
                         if (on) Padding(padding: const EdgeInsets.only(bottom: 12), child: Notice(text)),
                       if (_flag('target_missed'))

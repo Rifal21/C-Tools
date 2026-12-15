@@ -19,6 +19,15 @@ class PolicyScreen extends StatelessWidget {
       'Hasil dan riwayat',
       'Hasil disimpan di ruang khusus aplikasi selama 30 hari, atau sesuai pilihanmu di Setelan. Riwayat hanya mencatat nama tool, waktu, jumlah file, dan ukuran. Dalam Mode Privat, tidak ada yang dicatat dan hasil dihapus saat kamu keluar dari layar hasil.',
     ),
+    (
+      'Kamera dan QR',
+      'Kamera dipakai hanya saat layar scan QR terbuka atau saat kamu memotret. Gambar dari scan QR tidak disimpan. Isi kode yang terbaca tidak dicatat. Tautan baru dibuka setelah kamu menekan tombolnya.',
+    ),
+    (
+      'Tanda tangan',
+      'Tanda tangan yang kamu buat disimpan di ruang khusus aplikasi supaya bisa dipakai lagi. Tahan gambarnya untuk menghapus, atau hapus semua data dari Setelan.',
+    ),
+    ('Video', 'Video dibaca langsung dari tempat aslinya tanpa disalin, dan hanya hasilnya yang disimpan.'),
     ('Kata sandi PDF', 'Kata sandi dipakai sekali untuk membuka file, lalu dilupakan. Tidak disimpan dan tidak dicatat.'),
     (
       'Kapan internet dipakai',
@@ -48,6 +57,15 @@ class PolicyScreen extends StatelessWidget {
       'Results and history',
       'Results are kept in the app\'s private storage for 30 days, or as you choose in Settings. History records only the tool name, time, number of files and size. In Private mode nothing is recorded and results are deleted when you leave the result screen.',
     ),
+    (
+      'Camera and QR',
+      'The camera is used only while the QR scanner is open or when you take a photo. Pictures from QR scanning are not saved, and what a code says is not recorded. A link opens only after you press its button.',
+    ),
+    (
+      'Signatures',
+      'Signatures you make are kept in the app\'s private storage so you can use them again. Hold one to delete it, or delete all data in Settings.',
+    ),
+    ('Videos', 'Videos are read in place without being copied. Only the result is saved.'),
     ('PDF passwords', 'A password is used once to open the file and then forgotten. It is never stored or logged.'),
     (
       'When the internet is used',

@@ -1,0 +1,7 @@
+# Hasil build ada di halaman rilis GitHub, bukan di repo.
+rilis/
+
+# Kunci tanda tangan tidak boleh masuk repo.
+*.jks
+*.keystore
+key.properties

@@ -2,17 +2,36 @@ import 'package:flutter/widgets.dart';
 
 import '../l10n/app_localizations.dart';
 
-enum FileKind { pdf, image }
+enum FileKind { pdf, image, video, audio }
 
-enum ToolCategory { document, image }
+enum ToolCategory { document, image, media, utility }
 
 /// Where the files come from on the first screen of a tool.
-enum ToolSource { files, scanner }
+/// [own] tools bring their own screen and take no files.
+enum ToolSource { files, scanner, own }
 
 /// How much room a tool gets on Home. Tall and wide tiles are the ones people look for most.
 enum TileSize { small, tall, wide, third }
 
-enum GlyphKind { merge, split, imageToPdf, compressPdf, pdfToImage, organize, scan, removeBg, compressImage, resize, convert }
+enum GlyphKind {
+  merge,
+  split,
+  imageToPdf,
+  compressPdf,
+  pdfToImage,
+  organize,
+  scan,
+  removeBg,
+  compressImage,
+  resize,
+  convert,
+  sign,
+  passport,
+  protect,
+  compressVideo,
+  videoToAudio,
+  qr,
+}
 
 typedef Label = String Function(L10n l);
 

@@ -35,12 +35,17 @@ class MainActivity : FlutterFragmentActivity() {
 
     private val pickImages = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(50)) { deliver(it) }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { deliver(listOfNotNull(it)) }
+    private val pickVideo = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { deliver(listOfNotNull(it)) }
+    private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { afterCamera?.invoke(it) }
+    private var afterCamera: ((Boolean) -> Unit)? = null
+    private var qr: QrCamera? = null
+    private var textures: io.flutter.view.TextureRegistry? = null
     private val pickDocuments = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { deliver(it) }
     private val pickDocument = registerForActivityResult(ActivityResultContracts.OpenDocument()) { deliver(listOfNotNull(it)) }
 
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val file = camera?.first
-        if (ok && file != null && file.length() > 0) background { listOf(Files.probe(file, file.name)) } else finish(emptyList<Any>())
+        if (ok && file != null && file.length() > 0) background { listOf(Files.probe(applicationContext, file, file.name)) } else finish(emptyList<Any>())
     }
 
     private val pickFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -84,6 +89,7 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        textures = flutterEngine.renderer
         MethodChannel(messenger, "ctool/engine").setMethodCallHandler { call, result -> handle(call, result) }
         EventChannel(messenger, "ctool/events").setStreamHandler(object : EventChannel.StreamHandler {
             override fun onListen(arguments: Any?, sink: EventChannel.EventSink) {
@@ -125,8 +131,40 @@ class MainActivity : FlutterFragmentActivity() {
                 val types = call.argument<List<String>>("types")!!.toTypedArray()
                 if (call.argument<Boolean>("multiple") == true) pickDocuments.launch(types) else pickDocument.launch(types)
             }
-            "takePhoto" -> launch(result) {
-                camera = Files.cameraTarget(this).also { takePhoto.launch(it.second) }
+            "pickVideo" -> launch(result) {
+                pickVideo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+            }
+            // Declaring the camera for QR means the system camera app may only be opened with it granted.
+            "takePhoto" -> withCamera(result) {
+                launch(result) { camera = Files.cameraTarget(this).also { takePhoto.launch(it.second) } }
+            }
+            "qrStart" -> withCamera(result) {
+                var answered = false
+                val scanner = qr ?: QrCamera(this, textures!!) { events?.success(it + ("type" to "qr")) }.also { qr = it }
+                scanner.start(
+                    onReady = { if (!answered) { answered = true; result.success(it) } },
+                    onError = { if (!answered) { answered = true; result.error("E_CAMERA", null, null) } },
+                )
+            }
+            "qrStop" -> result.success(qr?.stop())
+            "qrTorch" -> result.success(qr?.torch(call.argument("on")!!))
+            "qrMatrix" -> async(files, result) { QrEngine.matrix(call.argument("text")!!) }
+            "qrImage" -> async(files, result) {
+                val path = call.argument<String>("path")!!
+                QrEngine.readImage(InputFile(path, File(path).name))
+            }
+            "openLink" -> open(result) { Intent(Intent.ACTION_VIEW, Uri.parse(call.argument("url")!!)) }
+            "shareText" -> open(result) {
+                Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.argument<String>("text")), null)
+            }
+            "signatures" -> async(files, result) {
+                File(filesDir, "signatures").apply { mkdirs() }.let { dir ->
+                    mapOf("dir" to dir.path, "files" to dir.listFiles().orEmpty().sortedByDescending { it.lastModified() }.map { it.path })
+                }
+            }
+            "signaturePhoto" -> async(files, result) {
+                val path = call.argument<String>("path")!!
+                SignEngine.fromPhoto(InputFile(path, File(path).name), File(filesDir, "signatures/${System.currentTimeMillis()}.png"))
             }
             "scan" -> startScan(result)
             "pickFolder" -> launch(result) { pickFolder.launch(null) }
@@ -138,13 +176,13 @@ class MainActivity : FlutterFragmentActivity() {
             }
             "probe" -> async(files, result) {
                 val file = File(call.argument<String>("path")!!)
-                Files.probe(file, file.name)
+                Files.probe(applicationContext, file, file.name)
             }
             "unlock" -> async(files, result) {
                 val path = call.argument<String>("path")!!
                 val name = call.argument<String>("name")!!
                 val open = PdfEngine.unlock(InputFile(path, name), call.argument("password")!!, File(path).parentFile!!)
-                Files.probe(open, name)
+                Files.probe(applicationContext, open, name)
             }
             "refineMask" -> async(files, result) { BgEngine.refine(call.argument("raw")!!, call.argument("softness")!!) }
             "modelInfo" -> result.success(BgEngine.modelInfo(applicationContext))
@@ -183,6 +221,22 @@ class MainActivity : FlutterFragmentActivity() {
         result.success(true)
     } catch (_: Exception) {
         result.success(false)
+    }
+
+    private fun withCamera(result: MethodChannel.Result, action: () -> Unit) {
+        val permission = Manifest.permission.CAMERA
+        if (checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) return action()
+        if (afterCamera != null) return result.success(null)
+        afterCamera = { granted ->
+            afterCamera = null
+            if (granted) action() else result.error("E_CAMERA_DENIED", null, null)
+        }
+        askCamera.launch(permission)
+    }
+
+    override fun onDestroy() {
+        qr?.stop()
+        super.onDestroy()
     }
 
     /** One system screen at a time; a second request while one is open is answered with nothing. */

@@ -254,6 +254,7 @@ class Preview extends ConsumerStatefulWidget {
 }
 
 class _PreviewState extends ConsumerState<Preview> {
+  // Lazy, so sound files never ask for a picture.
   late Future<String> _file = _load();
 
   Future<String> _load() => ref.read(engineProvider).thumbnail(widget.path, page: widget.page, width: widget.width);
@@ -265,7 +266,14 @@ class _PreviewState extends ConsumerState<Preview> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder(
+  Widget build(BuildContext context) => widget.path.endsWith('.m4a')
+      ? ColoredBox(
+          color: Hue.aqua,
+          child: const Center(child: Icon(Icons.graphic_eq_rounded, color: Hue.ink, size: 30)),
+        )
+      : _picture();
+
+  Widget _picture() => FutureBuilder(
     future: _file,
     builder: (context, snap) {
       if (snap.hasError) {

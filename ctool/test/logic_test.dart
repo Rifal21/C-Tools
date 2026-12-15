@@ -25,6 +25,7 @@ void main() {
     test('one input keeps its name, several use the tool and time', () {
       final now = DateTime(2026, 12, 5, 9, 7);
       expect(defaultOutputName(inputs: ['Ijazah S1.pdf'], tool: 'Kompres PDF', now: now), 'Ijazah S1_hasil');
+      expect(defaultOutputName(inputs: ['Ijazah S1_hasil.pdf'], tool: 'Pisah', now: now), 'Ijazah S1_hasil');
       expect(defaultOutputName(inputs: ['a.pdf', 'b.pdf'], tool: 'Gabung PDF', now: now), 'Gabung_PDF_20261205_0907');
     });
 
@@ -45,15 +46,15 @@ void main() {
   });
 
   group('registry', () {
-    test('covers the MVP and every chain leads somewhere that fits', () {
-      expect(allTools.length, 11);
-      expect(allTools.map((t) => t.id).toSet().length, 11);
+    test('covers every planned tool and every chain leads somewhere that fits', () {
+      expect(allTools.length, 17);
+      expect(allTools.map((t) => t.id).toSet().length, 17);
       for (final t in allTools) {
         expect(t.title(id), isNotEmpty);
         for (final next in t.chainTo) {
           final n = toolById(next);
           expect(n, isNotNull, reason: next);
-          expect(n!.inputs.containsAll(t.outputs), isTrue, reason: '${t.id} -> $next');
+          expect(n!.inputs.intersection(t.outputs), isNotEmpty, reason: '${t.id} -> $next');
           expect(n.color, isNot(equals(null)));
         }
       }
@@ -74,6 +75,10 @@ void main() {
       final shown = visibleTools(flags);
       expect(shown.first.id, 'img.convert');
       expect(shown.any((t) => t.id == 'img.resize'), isFalse);
+    });
+
+    test('the stamp reads purpose first, then date', () {
+      expect(id.prSentence('15 Des 2026', id.prJob), 'Hanya untuk lamaran kerja, 15 Des 2026');
     });
 
     test('every language has the same keys, and no em dash slipped in', () {
@@ -218,6 +223,36 @@ void main() {
         containsAll(['process_start', 'process_success', 'process_cancel', 'process_error']),
       );
       expect(events.join(), isNot(contains('RAHASIA')));
+    });
+
+    test('new tools explain what is missing, then send it', () {
+      final sign = flow('doc.sign_pdf')..addFiles([pdf('Kontrak.pdf', 2)]);
+      expect(sign.problem(id, 'id'), id.sgNone);
+      sign.set('marks', [
+        {'page': 1, 'x': 0.5, 'y': 0.5, 'w': 0.3, 'image': '/s.png'},
+      ]);
+      expect(sign.problem(id, 'id'), isNull);
+      expect(sign.jobOptions(id)['name'], 'Kontrak_hasil');
+
+      final protect = flow('img.protect')..addFiles([photo('KTP.jpg')]);
+      expect(protect.problem(id, 'id'), id.prNothing);
+      protect.set('boxes', [
+        [0.1, 0.1, 0.4, 0.2],
+      ]);
+      expect(protect.problem(id, 'id'), isNull);
+
+      final passport = flow('img.passport')..addFiles([photo('Saya.jpg')]);
+      expect(passport.problem(id, 'id'), id.ppFinding);
+      passport
+        ..set('mask', '/m.png')
+        ..set('view', [0.0, 0.0, 1.0]);
+      expect(passport.problem(id, 'id'), isNull);
+
+      final video = flow('med.compress_video')..addFiles([clip('Wisuda.mp4')]);
+      expect(video.problem(id, 'id'), isNull);
+      expect(video.jobOptions(id)['target_mb'], 16.0);
+      video.restart();
+      expect(sign.options['marks'], isNotEmpty);
     });
 
     test('a single-file tool replaces its file instead of stacking', () {

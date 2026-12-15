@@ -80,8 +80,8 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
+      # Without the right key, people could not update over the version they have. Better no release.
       - name: Siapkan kunci tanda tangan
-        id: key
         working-directory: ctool/android
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -89,41 +89,41 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::warning::Secret KEYSTORE_BASE64 belum diisi. APK memakai kunci uji."
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name belum diisi di Settings > Secrets and variables > Actions"
+              exit 1
+            fi
+          done
+          if ! printf '%s' "$KEYSTORE_BASE64" | base64 -di > upload.jks; then
+            echo "::error::KEYSTORE_BASE64 bukan base64 yang utuh. Salin ulang dengan: base64 -w0 ctool-upload.jks"
+            exit 1
           fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > upload.jks
+          if ! keytool -list -keystore upload.jks -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null; then
+            echo "::error::Kunci tidak bisa dibuka. Periksa KEYSTORE_PASSWORD dan KEY_ALIAS."
+            exit 1
+          fi
           {
             echo "storeFile=upload.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "storePassword=$(printf '%s' "$KEYSTORE_PASSWORD" | sed 's/\\/\\\\/g')"
             echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyPassword=$(printf '%s' "$KEY_PASSWORD" | sed 's/\\/\\\\/g')"
           } > key.properties
-          echo "signed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Bangun APK
+      - name: Bangun APK dan AAB
         working-directory: ctool
         run: |
           flutter pub get --enforce-lockfile
           flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64
-
-      # Play rejects bundles signed with a test key, so one is only made when it can be used.
-      - name: Bangun AAB
-        if: steps.key.outputs.signed == 'true'
-        working-directory: ctool
-        run: flutter build appbundle --release
+          flutter build appbundle --release
 
       - name: Susun file dan catatan
-        env:
-          SIGNED: ${{ steps.key.outputs.signed }}
         run: |
           mkdir dist
           out=ctool/build/app/outputs
           cp "$out/flutter-apk/app-arm64-v8a-release.apk" "dist/C-Tool-$VERSION-arm64.apk"
           cp "$out/flutter-apk/app-armeabi-v7a-release.apk" "dist/C-Tool-$VERSION-armv7.apk"
-          if [ "$SIGNED" = true ]; then cp "$out/bundle/release/app-release.aab" "dist/C-Tool-$VERSION.aab"; fi
+          cp "$out/bundle/release/app-release.aab" "dist/C-Tool-$VERSION.aab"
 
           awk -v v="$VERSION" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
           if ! grep -q '[^[:space:]]' notes.md; then
@@ -135,13 +135,9 @@ jobs:
             echo "## Cara memasang"
             echo "- \`C-Tool-$VERSION-arm64.apk\`: hampir semua HP keluaran beberapa tahun terakhir."
             echo "- \`C-Tool-$VERSION-armv7.apk\`: HP lama 32-bit."
+            echo "- \`C-Tool-$VERSION.aab\`: hanya untuk diunggah ke Play Console, tidak bisa dipasang di HP."
             echo
             echo "Butuh Android 8.0 atau lebih baru."
-            if [ "$SIGNED" != true ]; then
-              echo
-              echo "> **Versi uji.** APK ini memakai kunci tanda tangan sementara. Versi berikutnya mungkin"
-              echo "> baru bisa dipasang setelah versi ini dihapus, jadi simpan dulu hasilmu ke HP."
-            fi
           } >> notes.md
 
       - name: Buat tag dan rilis

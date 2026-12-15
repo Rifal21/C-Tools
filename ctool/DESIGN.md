@@ -21,12 +21,12 @@ warna yang sama, lalu warna itu dipakai sampai hasil keluar.
 
 | Nama | Hex | Dipakai untuk |
 |---|---|---|
-| Kunyit | `#FFC52E` | Merek, Beranda, navigasi aktif |
-| Tomat | `#FF7A66` | Kompres PDF, Konversi |
-| Langit | `#6BA6FF` | Gabung, PDF ke gambar |
-| Daun | `#3FD08A` | Gambar ke PDF, Resize |
+| Kunyit | `#FFC52E` | Merek, Beranda, navigasi aktif, Scan dokumen, Lindungi KTP |
+| Tomat | `#FF7A66` | Kompres PDF, Konversi, Kompres video |
+| Langit | `#6BA6FF` | Gabung, PDF ke gambar, Pas foto |
+| Daun | `#3FD08A` | Gambar ke PDF, Resize, QR |
 | Jambu | `#FF94CB` | Hapus background, Atur halaman |
-| Toska | `#43D5DF` | Pisah, Kompres gambar |
+| Toska | `#43D5DF` | Pisah, Tanda tangan, Kompres gambar, Video ke audio |
 | Tinta | `#14183A` | Semua teks dan garis di atas warna |
 
 Aturan tunggal: **teks di atas warna selalu Tinta, tidak pernah putih.** Semua kombinasi lolos WCAG AA

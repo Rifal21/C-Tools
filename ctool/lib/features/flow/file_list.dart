@@ -129,9 +129,12 @@ class _FileRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final detail = file.kind == FileKind.pdf
-        ? l.donePages(file.pages ?? 0, formatBytes(file.size, locale))
-        : '${file.width} x ${file.height}, ${formatBytes(file.size, locale)}';
+    final size = formatBytes(file.size, locale);
+    final detail = switch (file.kind) {
+      FileKind.pdf => l.donePages(file.pages ?? 0, size),
+      FileKind.video => '${formatSeconds(file.seconds ?? 0)}, ${file.width} x ${file.height}, $size',
+      _ => '${file.width} x ${file.height}, $size',
+    };
     final turnable = flow.tool.id == 'doc.image_to_pdf' || flow.tool.id == 'doc.scan';
     final turns = flow.turns[file.path] ?? 0;
     return Padding(
@@ -146,12 +149,15 @@ class _FileRow extends StatelessWidget {
         },
         child: Squish(
           color: context.tone.card,
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => ViewerScreen(path: file.path, name: file.name, pages: file.pages),
-            ),
-          ),
+          // Videos have no built-in viewer; their first frame is already in the row.
+          onTap: file.kind == FileKind.video
+              ? null
+              : () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ViewerScreen(path: file.path, name: file.name, pages: file.pages),
+                  ),
+                ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
             child: Row(

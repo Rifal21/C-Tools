@@ -18,7 +18,7 @@ class L10nId extends L10n {
   String get navSettings => 'Setelan';
 
   @override
-  String get searchHint => 'Cari tool, misal gabung pdf';
+  String get searchHint => 'Cari tool';
 
   @override
   String get searchClear => 'Hapus pencarian';
@@ -1039,4 +1039,434 @@ class L10nId extends L10n {
 
   @override
   String get viewerError => 'Halaman tidak bisa ditampilkan.';
+
+  @override
+  String get catMedia => 'Video & Audio';
+
+  @override
+  String get catUtility => 'Alat harian';
+
+  @override
+  String get toolSign => 'Tanda tangan PDF';
+
+  @override
+  String get toolSignTag => 'Bubuhkan tanda tanganmu langsung di halaman.';
+
+  @override
+  String get toolSignDo => 'Simpan PDF';
+
+  @override
+  String get toolSignBusy => 'Menempelkan tanda tangan';
+
+  @override
+  String get toolPassport => 'Pas foto';
+
+  @override
+  String get toolPassportTag =>
+      'Latar merah atau biru, ukuran pas, siap upload dan cetak.';
+
+  @override
+  String get toolPassportDo => 'Buat pas foto';
+
+  @override
+  String get toolPassportBusy => 'Menyiapkan pas foto';
+
+  @override
+  String get toolProtect => 'Lindungi KTP';
+
+  @override
+  String get toolProtectTag =>
+      'Beri cap tujuan dan tutup data sebelum dikirim.';
+
+  @override
+  String get toolProtectDo => 'Simpan versi aman';
+
+  @override
+  String get toolProtectBusy => 'Memberi cap pada foto';
+
+  @override
+  String get toolVideo => 'Kompres video';
+
+  @override
+  String get toolVideoTag => 'Kecilkan video supaya cepat dikirim.';
+
+  @override
+  String get toolVideoDo => 'Kompres video';
+
+  @override
+  String get toolVideoBusy => 'Mengecilkan video';
+
+  @override
+  String get toolAudio => 'Video ke audio';
+
+  @override
+  String get toolAudioTag => 'Ambil suaranya saja dari rekaman atau kuliah.';
+
+  @override
+  String get toolAudioDo => 'Ambil suara';
+
+  @override
+  String get toolAudioBusy => 'Mengambil suara dari video';
+
+  @override
+  String get toolAudioNote =>
+      'Hasilnya M4A, bisa diputar di semua HP dan WhatsApp.';
+
+  @override
+  String get toolQr => 'Scan & buat QR';
+
+  @override
+  String get toolQrTag => 'Baca QR dan barcode, atau buat sendiri.';
+
+  @override
+  String get toolQrBusy => 'Menggambar kode QR';
+
+  @override
+  String get pickVideo => 'Pilih video';
+
+  @override
+  String get videoQualityHint => 'Pilih ketajaman';
+
+  @override
+  String get videoTargetHint => 'Cocok untuk WhatsApp dan email';
+
+  @override
+  String get video1080 => '1080p';
+
+  @override
+  String get video1080Hint => 'Tajam untuk layar besar';
+
+  @override
+  String get video720 => '720p';
+
+  @override
+  String get video720Hint => 'Pas untuk HP';
+
+  @override
+  String get video480 => '480p';
+
+  @override
+  String get video480Hint => 'Paling kecil';
+
+  @override
+  String get errNoAudio => 'Video ini tidak punya suara.';
+
+  @override
+  String get errCamera =>
+      'Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakai kamera.';
+
+  @override
+  String get errCameraDenied =>
+      'Izin kamera belum diberikan. Aktifkan di pengaturan aplikasi HP.';
+
+  @override
+  String get errQrLong => 'Isinya terlalu panjang untuk satu QR.';
+
+  @override
+  String get errNoInk =>
+      'Tanda tangan tidak terlihat. Pakai kertas putih dan pulpen gelap.';
+
+  @override
+  String get qrScanTab => 'Scan';
+
+  @override
+  String get qrMakeTab => 'Buat';
+
+  @override
+  String get qrAim => 'Arahkan ke QR atau barcode';
+
+  @override
+  String get qrOpening => 'Membuka kamera';
+
+  @override
+  String get qrTorchOn => 'Nyalakan senter';
+
+  @override
+  String get qrTorchOff => 'Matikan senter';
+
+  @override
+  String get qrFromPhoto => 'Baca dari foto';
+
+  @override
+  String get qrNone => 'Tidak ada kode yang terbaca di foto ini.';
+
+  @override
+  String get qrAllowBody =>
+      'Kamera hanya dipakai saat layar ini terbuka. Gambarnya tidak disimpan.';
+
+  @override
+  String get qrAllow => 'Buka kamera';
+
+  @override
+  String get qrAgain => 'Scan lagi';
+
+  @override
+  String get qrOpenLink => 'Buka tautan';
+
+  @override
+  String get qrCopy => 'Salin';
+
+  @override
+  String get qrCopied => 'Disalin';
+
+  @override
+  String get qrCopyPassword => 'Salin sandi';
+
+  @override
+  String get qrKindUrl => 'Tautan';
+
+  @override
+  String get qrKindText => 'Teks';
+
+  @override
+  String get qrKindWifi => 'Wi-Fi';
+
+  @override
+  String get qrKindWhatsapp => 'WhatsApp';
+
+  @override
+  String get qrKindPhone => 'Nomor telepon';
+
+  @override
+  String get qrKindEmail => 'Email';
+
+  @override
+  String get qrKindContact => 'Kontak';
+
+  @override
+  String get qrKindQris => 'QRIS pembayaran';
+
+  @override
+  String get qrKindProduct => 'Kode produk';
+
+  @override
+  String get qrCall => 'Telepon';
+
+  @override
+  String get qrQrisNote =>
+      'Ini kode pembayaran. Bayar lewat aplikasi bank atau dompet digital, dan cocokkan nama penerimanya.';
+
+  @override
+  String get qrLinkCare =>
+      'Periksa alamatnya dulu. Jangan isi sandi atau OTP bila situsnya asing.';
+
+  @override
+  String get qrWifiName => 'Nama Wi-Fi';
+
+  @override
+  String get qrWifiPassword => 'Kata sandi';
+
+  @override
+  String get qrWifiOpen => 'Tanpa kata sandi';
+
+  @override
+  String get qrFieldLink => 'Alamat tautan';
+
+  @override
+  String get qrFieldText => 'Teks';
+
+  @override
+  String get qrFieldWa => 'Nomor WhatsApp';
+
+  @override
+  String get qrFieldWaHint => 'Contoh 0812 3456 7890';
+
+  @override
+  String get qrFieldMessage => 'Pesan pembuka (boleh kosong)';
+
+  @override
+  String get qrFieldName => 'Nama';
+
+  @override
+  String get qrFieldPhone => 'Nomor telepon';
+
+  @override
+  String get qrFieldEmail => 'Email (boleh kosong)';
+
+  @override
+  String get qrColor => 'Warna kode';
+
+  @override
+  String get qrFill => 'Isi dulu supaya kodenya muncul';
+
+  @override
+  String get qrSave => 'Simpan QR';
+
+  @override
+  String get ppFinding => 'Memisahkan orang dari latar';
+
+  @override
+  String get ppWeak =>
+      'Orangnya kurang jelas. Pakai foto yang lebih terang, atau rapikan dulu lewat Hapus background.';
+
+  @override
+  String get ppHint => 'Geser dan cubit untuk mengatur posisi wajah';
+
+  @override
+  String get ppSize => 'Ukuran';
+
+  @override
+  String get ppBackdrop => 'Latar';
+
+  @override
+  String get ppMake => 'Yang dibuat';
+
+  @override
+  String get ppDigital => 'File upload';
+
+  @override
+  String get ppPrint => 'Lembar cetak';
+
+  @override
+  String get ppBoth => 'Keduanya';
+
+  @override
+  String get ppPaper => 'Kertas cetak';
+
+  @override
+  String get ppLimit => 'Batas ukuran file';
+
+  @override
+  String get ppNoLimit => 'Tanpa batas';
+
+  @override
+  String get ppRules =>
+      'Cek syarat warna dan ukuran di pengumuman resmi instansi yang kamu tuju.';
+
+  @override
+  String get ppReset => 'Atur ulang posisi';
+
+  @override
+  String get prStamp => 'Cap tujuan';
+
+  @override
+  String get prCover => 'Tutup data';
+
+  @override
+  String get prText => 'Tulisan cap';
+
+  @override
+  String get prUseFor => 'Dipakai untuk';
+
+  @override
+  String get prJob => 'lamaran kerja';
+
+  @override
+  String get prBank => 'verifikasi bank';
+
+  @override
+  String get prRent => 'sewa kendaraan';
+
+  @override
+  String get prStay => 'sewa kos';
+
+  @override
+  String get prEvent => 'pendaftaran';
+
+  @override
+  String prSentence(String date, String purpose) {
+    return 'Hanya untuk $purpose, $date';
+  }
+
+  @override
+  String get prOpacity => 'Kejelasan';
+
+  @override
+  String get prSize => 'Ukuran tulisan';
+
+  @override
+  String get prCoverHint =>
+      'Geser di atas foto untuk menutup NIK, alamat, atau wajah. Penutupnya hitam penuh, karena blur masih bisa dibaca ulang.';
+
+  @override
+  String get prUndo => 'Urungkan';
+
+  @override
+  String get prNothing => 'Isi tulisan cap atau tutup sebagian data.';
+
+  @override
+  String get prNote =>
+      'Cap membantu melacak penyalahgunaan, tetapi tidak menjamin mencegahnya.';
+
+  @override
+  String get sgNone => 'Pilih tanda tangan, lalu taruh di halaman.';
+
+  @override
+  String get sgDraw => 'Gambar baru';
+
+  @override
+  String get sgPhoto => 'Dari foto kertas';
+
+  @override
+  String get sgPad => 'Tanda tangan di sini';
+
+  @override
+  String get sgClear => 'Ulangi';
+
+  @override
+  String get sgUse => 'Pakai tanda tangan';
+
+  @override
+  String get sgBlack => 'Hitam';
+
+  @override
+  String get sgBlue => 'Biru';
+
+  @override
+  String get sgSaved => 'Tanda tangan tersimpan';
+
+  @override
+  String sgAdd(int number) {
+    return 'Pasang tanda tangan $number';
+  }
+
+  @override
+  String get sgDeleteTitle => 'Hapus tanda tangan ini?';
+
+  @override
+  String get sgDeleteBody => 'PDF yang sudah ditandatangani tidak berubah.';
+
+  @override
+  String get sgPrev => 'Halaman sebelumnya';
+
+  @override
+  String get sgNext => 'Halaman berikutnya';
+
+  @override
+  String sgPageOf(int count, int number) {
+    return '$number dari $count';
+  }
+
+  @override
+  String get sgMark => 'Tanda tangan di halaman';
+
+  @override
+  String get sgRemove => 'Lepas dari halaman';
+
+  @override
+  String get sgBigger => 'Perbesar';
+
+  @override
+  String get sgSmaller => 'Perkecil';
+
+  @override
+  String get sgNote =>
+      'Ini gambar tanda tangan, bukan tanda tangan elektronik tersertifikasi.';
+
+  @override
+  String get certBroken =>
+      'PDF ini tadinya punya tanda tangan elektronik. Karena isinya berubah, tanda tangan itu tidak berlaku lagi.';
+
+  @override
+  String get filesMedia => 'Video & audio';
+
+  @override
+  String get errVideo =>
+      'HP ini tidak bisa mengolah video ini. Coba ukuran 480p.';
+
+  @override
+  String get qrChat => 'Chat di WhatsApp';
+
+  @override
+  String get qrMail => 'Tulis email';
 }

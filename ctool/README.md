@@ -1,7 +1,7 @@
 # C-Tool
 
 by fkstudio it solution. Kotak perkakas PDF dan foto untuk Android, dibangun dari
-`PRD_Aplikasi_Toolkit_Mobile.md` (cakupan Fase 1 / MVP). Semua proses berjalan di HP.
+`PRD_Aplikasi_Toolkit_Mobile.md` (Fase 1 dan sebagian Fase 2). Semua proses berjalan di HP.
 
 ## Menjalankan
 
@@ -49,8 +49,8 @@ membangun APK, membuat tag `v<versi>`, dan menerbitkan rilis. Untuk merilis vers
 
 ### Kunci tanda tangan
 
-Tanpa kunci tetap, tiap rilis ditandatangani kunci sementara yang berbeda, sehingga versi baru tidak
-bisa dipasang menimpa versi lama. Buat satu kunci, simpan cadangannya, lalu isi secret di GitHub:
+Rilis hanya terbit bila kuncinya benar, supaya versi baru selalu bisa dipasang menimpa versi lama.
+Kuncinya dibuat satu kali. Simpan cadangannya, lalu isi secret di GitHub:
 
 ```bash
 keytool -genkeypair -v -keystore ~/ctool-upload.jks -alias ctool -keyalg RSA -keysize 4096 -validity 10000
@@ -58,8 +58,8 @@ base64 -w0 ~/ctool-upload.jks
 ```
 
 Di repo: **Settings > Secrets and variables > Actions**, tambahkan `KEYSTORE_BASE64` (hasil perintah
-kedua), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`ctool`), dan `KEY_PASSWORD`. Setelah itu rilis juga menyertakan
-AAB untuk Play Store.
+kedua), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`ctool`), dan `KEY_PASSWORD`. Rilis berisi APK dan AAB untuk
+Play Store.
 
 ## Sebelum rilis ke Play Store
 
@@ -80,6 +80,9 @@ AAB untuk Play Store.
 
 - **PDFBox-Android** (Apache 2.0) untuk mengubah PDF, **PdfRenderer** bawaan Android untuk menggambar.
 - **ONNX Runtime 1.22**, bukan versi terbaru: ukurannya separuh dan sudah mendukung page 16 KB.
+- **Media3 Transformer** untuk video, memakai encoder bawaan HP. MP3 tidak dibuat karena Android tidak punya encodernya; M4A disalin tanpa mengubah kualitas.
+- **CameraX + ZXing** untuk QR, supaya bekerja tanpa Google Play Services.
+- **Penutup data di Lindungi KTP selalu hitam penuh**, karena blur dan mosaik bisa dibaca ulang.
 - **Batas gratis** (10 file untuk Gabung) dimatikan lewat `free_limits` di `assets/config/flags.json`
   karena paket Pro baru ada di Fase 2. Batas yang berlaku sekarang 50 file dan 500 MB.
 - **Hasil disimpan di ruang aplikasi** sampai masa simpan habis. Database hanya mencatat folder hasil, tanpa nama file.

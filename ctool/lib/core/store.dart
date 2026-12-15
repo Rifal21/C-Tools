@@ -135,7 +135,7 @@ class HistoryEntry {
       outputCount: r['output_count']! as int,
       outputSize: r['output_size']! as int,
       inputSize: r['input_size']! as int,
-      kind: r['kind'] == 'pdf' ? FileKind.pdf : FileKind.image,
+      kind: FileKind.values.asNameMap()[r['kind']] ?? FileKind.image,
       files: dir.existsSync()
           ? (dir.listSync().whereType<File>().map(OutputFile.fromFile).toList()..sort(naturalOrder))
           : const [],
@@ -234,7 +234,9 @@ class HistoryNotifier extends AsyncNotifier<List<HistoryEntry>> {
     ref.read(settingsProvider.notifier).reset();
     await ref.read(settingsProvider.notifier).set({'onboarded': '1'});
     ref.invalidate(favoritesProvider);
-    await ref.read(engineProvider).clearCache();
+    final engine = ref.read(engineProvider);
+    _deleteDir((await engine.signatures()).dir);
+    await engine.clearCache();
     await refresh();
   }
 }

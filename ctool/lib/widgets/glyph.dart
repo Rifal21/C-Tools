@@ -24,7 +24,9 @@ class GlyphPainter extends CustomPainter {
     ..color = Hue.ink;
 
   Paint _f(Color c) => _fill..color = c;
-  Paint _s(double w) => _line..strokeWidth = w;
+  Paint _s(double w) => _line
+    ..strokeWidth = w
+    ..color = Hue.ink;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -56,6 +58,18 @@ class GlyphPainter extends CustomPainter {
         _resize(canvas, p);
       case GlyphKind.convert:
         _convert(canvas, v);
+      case GlyphKind.sign:
+        _sign(canvas, v);
+      case GlyphKind.passport:
+        _passport(canvas, p);
+      case GlyphKind.protect:
+        _protect(canvas, p);
+      case GlyphKind.compressVideo:
+        _compressVideo(canvas, p);
+      case GlyphKind.videoToAudio:
+        _videoToAudio(canvas, v, p);
+      case GlyphKind.qr:
+        _qr(canvas, p);
     }
     canvas.restore();
   }
@@ -276,7 +290,6 @@ class GlyphPainter extends CustomPainter {
     _photo(c, const Rect.fromLTWH(16, 20, 68, 60));
     final r = Rect.fromLTRB(28 + 8 * p, 28 - 14 * p, 72 - 8 * p, 72 + 14 * p);
     c.drawRect(r, _s(3)..color = Colors.white);
-    _line.color = Hue.ink;
     for (final o in [r.topLeft, r.topRight, r.bottomLeft, r.bottomRight]) {
       final dot = Rect.fromCenter(center: o, width: 13, height: 13);
       c.drawRRect(RRect.fromRectAndRadius(dot, const Radius.circular(4)), _f(accent));
@@ -307,6 +320,146 @@ class GlyphPainter extends CustomPainter {
     }
     c.restore();
     _photo(c, const Rect.fromLTWH(28, 31, 44, 38));
+  }
+
+  void _sign(Canvas c, double v) {
+    _sheet(c, const Rect.fromLTWH(22, 12, 54, 76), lines: 2);
+    final ink = Path()
+      ..moveTo(31, 70)
+      ..cubicTo(38, 44, 47, 52, 41, 66)
+      ..cubicTo(37, 77, 52, 70, 54, 60)
+      ..cubicTo(56, 72, 62, 74, 70, 62);
+    // Full at rest; redraws itself once while playing.
+    final t = v == 0 || v == 1 ? 1.0 : Curves.easeInOut.transform(((v - 0.08) / 0.7).clamp(0, 1));
+    final m = ink.computeMetrics().first;
+    c.drawPath(m.extractPath(0, m.length * t), _s(8)..color = accent);
+    c.drawPath(m.extractPath(0, m.length * t), _s(4)..color = Hue.ink);
+    final tip = m.getTangentForOffset(m.length * t)!.position;
+    c.save();
+    c.translate(tip.dx, tip.dy);
+    c.rotate(0.62);
+    final pen = Path()
+      ..moveTo(0, 0)
+      ..lineTo(-6, -11)
+      ..lineTo(-6, -36)
+      ..lineTo(6, -36)
+      ..lineTo(6, -11)
+      ..close();
+    c.drawPath(pen, _f(accent));
+    c.drawPath(pen, _s(4));
+    c.restore();
+  }
+
+  void _passport(Canvas c, double p) {
+    const r = Rect.fromLTWH(24, 10, 52, 72);
+    final rr = RRect.fromRectAndRadius(r, const Radius.circular(6));
+    c.save();
+    c.clipRRect(rr);
+    c.drawRect(r, _f(const Color(0xFFDB1514)));
+    // The blue backdrop slides over the red one.
+    c.drawRect(Rect.fromLTWH(24, 10, 52 * p, 72), _f(const Color(0xFF0B5ED7)));
+    c.drawCircle(const Offset(50, 38), 13, _f(Colors.white));
+    c.drawPath(
+      Path()
+        ..moveTo(28, 84)
+        ..cubicTo(28, 62, 38, 56, 50, 56)
+        ..cubicTo(62, 56, 72, 62, 72, 84)
+        ..close(),
+      _f(Colors.white),
+    );
+    c.restore();
+    c.drawRRect(rr, _s(4.5));
+    // Ruler ticks: the size is exact.
+    for (var i = 0; i < 5; i++) {
+      c.drawLine(Offset(26 + i * 12, 90), Offset(26 + i * 12, i.isEven ? 97 : 94), _s(3.6));
+    }
+  }
+
+  void _protect(Canvas c, double p) {
+    const r = Rect.fromLTWH(8, 22, 84, 56);
+    final rr = RRect.fromRectAndRadius(r, const Radius.circular(9));
+    c.drawRRect(rr, _f(Colors.white));
+    c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(62, 32, 22, 27), const Radius.circular(4)), _f(accent));
+    c.drawCircle(const Offset(73, 42), 5, _f(Hue.ink));
+    c.drawArc(const Rect.fromLTWH(65, 50, 16, 18), 3.14, 3.14, true, _f(Hue.ink));
+    c.drawLine(const Offset(18, 36), const Offset(46, 36), _s(4));
+    c.drawLine(const Offset(18, 66), const Offset(40, 66), _s(4));
+    // The bar sweeps over the number it hides.
+    c.drawLine(const Offset(18, 51), const Offset(52, 51), _s(4)..color = const Color(0xFFB9C0DC));
+    final w = 38 * (p == 0 ? 1.0 : (1 - p).clamp(0.12, 1.0));
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(16, 45, w, 12), const Radius.circular(3)), _f(Hue.ink));
+    c.drawRRect(rr, _s(4.5));
+  }
+
+  void _film(Canvas c, Rect r) {
+    final rr = RRect.fromRectAndRadius(r, const Radius.circular(9));
+    c.drawRRect(rr, _f(Colors.white));
+    for (final y in [r.top, r.bottom - 11]) {
+      c.drawRect(Rect.fromLTWH(r.left + 2, y, r.width - 4, 11), _f(Hue.ink));
+      for (var i = 0; i < 4; i++) {
+        c.drawRect(Rect.fromLTWH(r.left + 7 + i * (r.width - 8) / 4, y + 3.5, 6, 4), _f(Colors.white));
+      }
+    }
+    final o = r.center;
+    c.drawPath(
+      Path()
+        ..moveTo(o.dx - 6, o.dy - 9)
+        ..lineTo(o.dx + 10, o.dy)
+        ..lineTo(o.dx - 6, o.dy + 9)
+        ..close(),
+      _f(accent),
+    );
+    c.drawRRect(rr, _s(4.5));
+  }
+
+  void _compressVideo(Canvas c, double p) {
+    final s = 1 - 0.26 * p;
+    c.save();
+    c.translate(50, 50);
+    c.scale(s, 1 + 0.06 * p);
+    _film(c, const Rect.fromLTWH(-29, -26, 58, 52));
+    c.restore();
+    for (final sign in [-1.0, 1.0]) {
+      final x = 50 + sign * (36 * s + 3);
+      c.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 50), width: 8, height: 54), const Radius.circular(4)),
+        _f(Hue.ink),
+      );
+      c.drawLine(Offset(x, 50), Offset(x + sign * 7, 50), _s(7));
+    }
+  }
+
+  void _videoToAudio(Canvas c, double v, double p) {
+    c.save();
+    c.translate(-2.0 * p, 0);
+    _film(c, const Rect.fromLTWH(8, 14, 52, 48));
+    c.restore();
+    for (var i = 0; i < 5; i++) {
+      final wave = 0.5 + 0.5 * math.sin(v * 4 * math.pi + i * 1.3);
+      final h = const [16.0, 30.0, 22.0, 36.0, 18.0][i] * (1 - 0.45 * p * wave);
+      final bar = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(42 + i * 11.5, 70), width: 8, height: h + 5),
+        const Radius.circular(4),
+      );
+      c.drawRRect(bar, _f(i.isOdd ? accent : Colors.white));
+      c.drawRRect(bar, _s(3.6));
+    }
+  }
+
+  void _qr(Canvas c, double p) {
+    const r = Rect.fromLTWH(14, 14, 72, 72);
+    final rr = RRect.fromRectAndRadius(r, const Radius.circular(11));
+    c.drawRRect(rr, _f(Colors.white));
+    for (final o in const [Offset(22, 22), Offset(57, 22), Offset(22, 57)]) {
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(o.dx + 2, o.dy + 2, 17, 17), const Radius.circular(4)), _s(4.5));
+      c.drawRect(Rect.fromLTWH(o.dx + 7, o.dy + 7, 7, 7), _f(Hue.ink));
+    }
+    const dots = [(0, 0), (1, 1), (2, 0), (3, 2), (0, 3), (2, 3), (3, 3), (1, 2)];
+    for (final (i, (x, y)) in dots.indexed) {
+      c.drawRect(Rect.fromLTWH(56 + x * 6, 56 + y * 6, 6, 6), _f(i % 3 == 0 ? accent : Hue.ink));
+    }
+    c.drawRRect(rr, _s(4.5));
+    if (p > 0) c.drawLine(Offset(8, 18 + 64 * p), Offset(92, 18 + 64 * p), _s(6)..color = accent);
   }
 
   @override

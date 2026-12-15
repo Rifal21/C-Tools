@@ -27,6 +27,8 @@ class _SharedSheet extends ConsumerWidget {
       ref.watch(flagsProvider),
     ).where((t) => t.source == ToolSource.files && t.accepts(files.map((f) => f.kind))).toList();
     final single = files.length == 1 && files.single.error == null ? files.single : null;
+    // The built-in viewer shows pages and pictures, not moving video.
+    final viewable = single != null && single.kind != FileKind.video;
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.7,
@@ -44,7 +46,7 @@ class _SharedSheet extends ConsumerWidget {
             style: context.type.bodyMedium!.copyWith(color: context.tone.muted),
           ),
           const SizedBox(height: 16),
-          if (single != null)
+          if (viewable)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: BigButton(

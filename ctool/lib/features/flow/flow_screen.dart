@@ -153,6 +153,12 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
         if (both) (l.pickPhotos, Icons.photo_library_rounded, () => _engine.pickImages(multiple: many)),
       ];
     }
+    if (tool.inputs.contains(FileKind.video)) {
+      return [
+        (l.pickVideo, Icons.video_library_rounded, _engine.pickVideo),
+        (l.pickFromFiles, Icons.folder_open_rounded, () => _engine.pickDocuments(types: ['video/*'], multiple: false)),
+      ];
+    }
     return [
       (many ? l.pickPhotos : l.pickPhoto, Icons.photo_library_rounded, () => _engine.pickImages(multiple: many)),
       (l.takePhoto, Icons.photo_camera_rounded, _engine.takePhoto),

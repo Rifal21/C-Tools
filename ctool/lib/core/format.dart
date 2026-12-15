@@ -9,6 +9,14 @@ String formatBytes(int bytes, String locale) {
   return '${NumberFormat(mb < 10 ? '0.0#' : '#,##0.#', locale).format(mb)} MB';
 }
 
+/// 75 becomes "1:15".
+String formatSeconds(double seconds) {
+  final s = seconds.round();
+  final rest = (s % 60).toString().padLeft(2, '0');
+  final m = s ~/ 60;
+  return m < 60 ? '$m:$rest' : '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}:$rest';
+}
+
 String baseName(String name) {
   final dot = name.lastIndexOf('.');
   return dot > 0 ? name.substring(0, dot) : name;
@@ -23,7 +31,8 @@ String cleanName(String name) => name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'
 
 /// FR-C07: `NamaAsli_hasil` for one input, `NamaTool_YYYYMMDD_HHmm` for several.
 String defaultOutputName({required List<String> inputs, required String tool, required DateTime now}) {
-  if (inputs.length == 1) return '${baseName(inputs.single)}_hasil';
+  // A result passed on to the next tool keeps one suffix, however long the chain.
+  if (inputs.length == 1) return '${baseName(inputs.single).replaceFirst(RegExp(r'_hasil$'), '')}_hasil';
   return '${cleanName(tool).replaceAll(' ', '_')}_${DateFormat('yyyyMMdd_HHmm').format(now)}';
 }
 

@@ -18,7 +18,7 @@ class L10nEn extends L10n {
   String get navSettings => 'Settings';
 
   @override
-  String get searchHint => 'Search tools, e.g. merge pdf';
+  String get searchHint => 'Search tools';
 
   @override
   String get searchClear => 'Clear search';
@@ -1071,4 +1071,433 @@ class L10nEn extends L10n {
 
   @override
   String get viewerError => 'This page cannot be shown.';
+
+  @override
+  String get catMedia => 'Video & audio';
+
+  @override
+  String get catUtility => 'Everyday tools';
+
+  @override
+  String get toolSign => 'Sign PDF';
+
+  @override
+  String get toolSignTag => 'Put your signature right on the page.';
+
+  @override
+  String get toolSignDo => 'Save PDF';
+
+  @override
+  String get toolSignBusy => 'Placing the signature';
+
+  @override
+  String get toolPassport => 'ID photo';
+
+  @override
+  String get toolPassportTag =>
+      'Red or blue backdrop, exact size, ready to upload and print.';
+
+  @override
+  String get toolPassportDo => 'Make ID photo';
+
+  @override
+  String get toolPassportBusy => 'Preparing the ID photo';
+
+  @override
+  String get toolProtect => 'Protect ID card';
+
+  @override
+  String get toolProtectTag =>
+      'Stamp the purpose and cover data before you send it.';
+
+  @override
+  String get toolProtectDo => 'Save the safe copy';
+
+  @override
+  String get toolProtectBusy => 'Stamping the photo';
+
+  @override
+  String get toolVideo => 'Compress video';
+
+  @override
+  String get toolVideoTag => 'Shrink a video so it sends quickly.';
+
+  @override
+  String get toolVideoDo => 'Compress video';
+
+  @override
+  String get toolVideoBusy => 'Shrinking the video';
+
+  @override
+  String get toolAudio => 'Video to audio';
+
+  @override
+  String get toolAudioTag => 'Keep only the sound from a recording or lecture.';
+
+  @override
+  String get toolAudioDo => 'Extract the sound';
+
+  @override
+  String get toolAudioBusy => 'Pulling the sound out of the video';
+
+  @override
+  String get toolAudioNote =>
+      'The result is M4A, which plays on any phone and in WhatsApp.';
+
+  @override
+  String get toolQr => 'Scan & make QR';
+
+  @override
+  String get toolQrTag => 'Read QR codes and barcodes, or make your own.';
+
+  @override
+  String get toolQrBusy => 'Drawing the QR code';
+
+  @override
+  String get pickVideo => 'Choose video';
+
+  @override
+  String get videoQualityHint => 'Choose a sharpness';
+
+  @override
+  String get videoTargetHint => 'Good for WhatsApp and email';
+
+  @override
+  String get video1080 => '1080p';
+
+  @override
+  String get video1080Hint => 'Sharp on big screens';
+
+  @override
+  String get video720 => '720p';
+
+  @override
+  String get video720Hint => 'Right for phones';
+
+  @override
+  String get video480 => '480p';
+
+  @override
+  String get video480Hint => 'Smallest';
+
+  @override
+  String get errNoAudio => 'This video has no sound.';
+
+  @override
+  String get errCamera =>
+      'The camera could not be opened. Close other apps that use it.';
+
+  @override
+  String get errCameraDenied =>
+      'Camera access is off. Turn it on in your phone\'s app settings.';
+
+  @override
+  String get errQrLong => 'That is too long for one QR code.';
+
+  @override
+  String get errNoInk => 'No signature found. Use white paper and a dark pen.';
+
+  @override
+  String get qrScanTab => 'Scan';
+
+  @override
+  String get qrMakeTab => 'Make';
+
+  @override
+  String get qrAim => 'Point at a QR code or barcode';
+
+  @override
+  String get qrOpening => 'Opening the camera';
+
+  @override
+  String get qrTorchOn => 'Turn the light on';
+
+  @override
+  String get qrTorchOff => 'Turn the light off';
+
+  @override
+  String get qrFromPhoto => 'Read from a photo';
+
+  @override
+  String get qrNone => 'No code could be read in this photo.';
+
+  @override
+  String get qrAllowBody =>
+      'The camera is only used while this screen is open. Nothing it sees is saved.';
+
+  @override
+  String get qrAllow => 'Open the camera';
+
+  @override
+  String get qrAgain => 'Scan again';
+
+  @override
+  String get qrOpenLink => 'Open link';
+
+  @override
+  String get qrCopy => 'Copy';
+
+  @override
+  String get qrCopied => 'Copied';
+
+  @override
+  String get qrCopyPassword => 'Copy password';
+
+  @override
+  String get qrKindUrl => 'Link';
+
+  @override
+  String get qrKindText => 'Text';
+
+  @override
+  String get qrKindWifi => 'Wi-Fi';
+
+  @override
+  String get qrKindWhatsapp => 'WhatsApp';
+
+  @override
+  String get qrKindPhone => 'Phone number';
+
+  @override
+  String get qrKindEmail => 'Email';
+
+  @override
+  String get qrKindContact => 'Contact';
+
+  @override
+  String get qrKindQris => 'QRIS payment';
+
+  @override
+  String get qrKindProduct => 'Product code';
+
+  @override
+  String get qrCall => 'Call';
+
+  @override
+  String get qrQrisNote =>
+      'This is a payment code. Pay in your bank or wallet app, and check that the name matches.';
+
+  @override
+  String get qrLinkCare =>
+      'Check the address first. Do not enter a password or OTP on a site you do not know.';
+
+  @override
+  String get qrWifiName => 'Wi-Fi name';
+
+  @override
+  String get qrWifiPassword => 'Password';
+
+  @override
+  String get qrWifiOpen => 'No password';
+
+  @override
+  String get qrFieldLink => 'Link address';
+
+  @override
+  String get qrFieldText => 'Text';
+
+  @override
+  String get qrFieldWa => 'WhatsApp number';
+
+  @override
+  String get qrFieldWaHint => 'For example 0812 3456 7890';
+
+  @override
+  String get qrFieldMessage => 'Opening message (optional)';
+
+  @override
+  String get qrFieldName => 'Name';
+
+  @override
+  String get qrFieldPhone => 'Phone number';
+
+  @override
+  String get qrFieldEmail => 'Email (optional)';
+
+  @override
+  String get qrColor => 'Code colour';
+
+  @override
+  String get qrFill => 'Fill this in to see your code';
+
+  @override
+  String get qrSave => 'Save QR';
+
+  @override
+  String get ppFinding => 'Separating the person from the backdrop';
+
+  @override
+  String get ppWeak =>
+      'The person is hard to make out. Use a brighter photo, or tidy it in Remove background first.';
+
+  @override
+  String get ppHint => 'Drag and pinch to position the face';
+
+  @override
+  String get ppSize => 'Size';
+
+  @override
+  String get ppBackdrop => 'Backdrop';
+
+  @override
+  String get ppMake => 'What to make';
+
+  @override
+  String get ppDigital => 'Upload file';
+
+  @override
+  String get ppPrint => 'Print sheet';
+
+  @override
+  String get ppBoth => 'Both';
+
+  @override
+  String get ppPaper => 'Print paper';
+
+  @override
+  String get ppLimit => 'File size limit';
+
+  @override
+  String get ppNoLimit => 'No limit';
+
+  @override
+  String get ppRules =>
+      'Check the colour and size rules in the official notice you are applying to.';
+
+  @override
+  String get ppReset => 'Reset position';
+
+  @override
+  String get prStamp => 'Purpose stamp';
+
+  @override
+  String get prCover => 'Cover data';
+
+  @override
+  String get prText => 'Stamp text';
+
+  @override
+  String get prUseFor => 'Used for';
+
+  @override
+  String get prJob => 'a job application';
+
+  @override
+  String get prBank => 'bank verification';
+
+  @override
+  String get prRent => 'vehicle rental';
+
+  @override
+  String get prStay => 'renting a room';
+
+  @override
+  String get prEvent => 'registration';
+
+  @override
+  String prSentence(String date, String purpose) {
+    return 'Only for $purpose, $date';
+  }
+
+  @override
+  String get prOpacity => 'Strength';
+
+  @override
+  String get prSize => 'Text size';
+
+  @override
+  String get prCoverHint =>
+      'Drag over the photo to cover a number, address or face. Covers are solid black, because blur can be undone.';
+
+  @override
+  String get prUndo => 'Undo';
+
+  @override
+  String get prNothing => 'Write a stamp or cover some data.';
+
+  @override
+  String get prNote =>
+      'A stamp helps trace misuse. It cannot guarantee to prevent it.';
+
+  @override
+  String get sgNone => 'Pick a signature, then place it on the page.';
+
+  @override
+  String get sgDraw => 'Draw new';
+
+  @override
+  String get sgPhoto => 'From paper';
+
+  @override
+  String get sgPad => 'Sign here';
+
+  @override
+  String get sgClear => 'Start over';
+
+  @override
+  String get sgUse => 'Use signature';
+
+  @override
+  String get sgBlack => 'Black';
+
+  @override
+  String get sgBlue => 'Blue';
+
+  @override
+  String get sgSaved => 'Saved signatures';
+
+  @override
+  String sgAdd(int number) {
+    return 'Place signature $number';
+  }
+
+  @override
+  String get sgDeleteTitle => 'Delete this signature?';
+
+  @override
+  String get sgDeleteBody => 'PDFs you already signed do not change.';
+
+  @override
+  String get sgPrev => 'Previous page';
+
+  @override
+  String get sgNext => 'Next page';
+
+  @override
+  String sgPageOf(int count, int number) {
+    return '$number of $count';
+  }
+
+  @override
+  String get sgMark => 'Signature on the page';
+
+  @override
+  String get sgRemove => 'Remove from page';
+
+  @override
+  String get sgBigger => 'Bigger';
+
+  @override
+  String get sgSmaller => 'Smaller';
+
+  @override
+  String get sgNote =>
+      'This is a picture of a signature, not a certified electronic signature.';
+
+  @override
+  String get certBroken =>
+      'This PDF had an electronic signature. It is no longer valid because the contents changed.';
+
+  @override
+  String get filesMedia => 'Video & audio';
+
+  @override
+  String get errVideo =>
+      'This phone cannot process this video. Try the 480p size.';
+
+  @override
+  String get qrChat => 'Chat on WhatsApp';
+
+  @override
+  String get qrMail => 'Write email';
 }

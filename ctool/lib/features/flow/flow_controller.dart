@@ -46,6 +46,21 @@ class FlowController extends ChangeNotifier {
           'target_kb': 200.0,
           'rasterize': false,
         });
+      case 'med.compress_video':
+        options.addAll({'mode': 'target', 'target_mb': 16.0});
+      case 'img.passport':
+        options.addAll({
+          'width_mm': 30.0,
+          'height_mm': 40.0,
+          'color': 0xFFDB1514,
+          'output': 'both',
+          'paper': '4r',
+          'target_kb': 200.0,
+        });
+      case 'img.protect':
+        options.addAll({'text': '', 'opacity': 0.5, 'size': 0.04, 'boxes': <List<double>>[]});
+      case 'doc.sign_pdf':
+        options['marks'] = <Map<String, Object?>>[];
       case 'img.compress':
         options.addAll({
           'mode': 'target',
@@ -167,6 +182,14 @@ class FlowController extends ChangeNotifier {
         if (options['mode'] == 'target' && ((options['target_kb'] as double?) ?? 0) <= 0) return l.targetInvalid;
       case 'img.remove_bg':
         if (options['mask'] == null) return l.bgFinding;
+      case 'img.passport':
+        if (options['mask'] == null || options['view'] == null) return l.ppFinding;
+      case 'img.protect':
+        if ((options['text']! as String).trim().isEmpty && (options['boxes']! as List).isEmpty) return l.prNothing;
+      case 'doc.sign_pdf':
+        if ((options['marks']! as List).isEmpty) return l.sgNone;
+      case 'med.compress_video':
+        if (options['mode'] == 'target' && ((options['target_mb'] as double?) ?? 0) <= 0) return l.targetInvalid;
       case 'img.resize':
         for (final k in ['width', 'height']) {
           final v = options[k] as int?;
@@ -274,13 +297,28 @@ class FlowController extends ChangeNotifier {
     result = null;
     session?.dispose();
     session = null;
-    for (final k in ['selected', 'ranges_text', 'width', 'height', 'crop', 'rotate', 'strokes', 'mask']) {
+    for (final k in [
+      'selected',
+      'ranges_text',
+      'width',
+      'height',
+      'crop',
+      'rotate',
+      'strokes',
+      'mask',
+      'view',
+      'text',
+      'boxes',
+      'marks',
+    ]) {
       if (options.containsKey(k)) {
-        options[k] = k == 'selected'
-            ? <int>{}
-            : k == 'ranges_text'
-            ? ''
-            : null;
+        options[k] = switch (k) {
+          'selected' => <int>{},
+          'ranges_text' || 'text' => '',
+          'boxes' => <List<double>>[],
+          'marks' => <Map<String, Object?>>[],
+          _ => null,
+        };
       }
     }
     stage = Stage.idle;
