@@ -37,11 +37,34 @@ Arah desain ada di `DESIGN.md`.
 4. Bila opsinya tidak cukup dengan `ChoiceOption`, tambah panel di `features/tools/panels.dart`.
 5. Tambah tes di `EngineTest.kt`.
 
+## Rilis otomatis
+
+Setiap push ke `main` diuji oleh GitHub Actions. Bila versinya belum punya tag, GitHub langsung
+membangun APK, membuat tag `v<versi>`, dan menerbitkan rilis. Untuk merilis versi baru:
+
+1. Naikkan `version` di `pubspec.yaml`, termasuk angka setelah `+` (contoh `1.0.1+2`).
+2. Samakan `appVersion` di `lib/core/app_info.dart`.
+3. Tambah bagian `## 1.0.1` di `CHANGELOG.md` (folder utama repo).
+4. Push ke `main`.
+
+### Kunci tanda tangan
+
+Tanpa kunci tetap, tiap rilis ditandatangani kunci sementara yang berbeda, sehingga versi baru tidak
+bisa dipasang menimpa versi lama. Buat satu kunci, simpan cadangannya, lalu isi secret di GitHub:
+
+```bash
+keytool -genkeypair -v -keystore ~/ctool-upload.jks -alias ctool -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 ~/ctool-upload.jks
+```
+
+Di repo: **Settings > Secrets and variables > Actions**, tambahkan `KEYSTORE_BASE64` (hasil perintah
+kedua), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`ctool`), dan `KEY_PASSWORD`. Setelah itu rilis juga menyertakan
+AAB untuk Play Store.
+
 ## Sebelum rilis ke Play Store
 
-- [ ] **Kunci tanda tangan.** Build saat ini memakai kunci debug. Buat keystore, lalu isi
-      `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
-      Simpan cadangannya. Jangan masukkan ke git.
+- [ ] **Kunci tanda tangan**, lihat bagian di atas. Untuk build di laptop, isi `android/key.properties`
+      (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Jangan masukkan ke git.
 - [ ] **ID aplikasi** `id.fkstudio.ctool` tidak bisa diganti setelah terbit. Pastikan sudah sesuai.
 - [ ] **Logo** kunci pas adalah draf dan perlu persetujuan. Cek juga nama C-Tool di Play Store dan merek dagang (Q8).
 - [ ] **Email dukungan**: isi `supportEmail` di `lib/core/app_info.dart`.
