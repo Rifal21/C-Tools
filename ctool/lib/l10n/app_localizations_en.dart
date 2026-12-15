@@ -1,0 +1,1074 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class L10nEn extends L10n {
+  L10nEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navFiles => 'My files';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get searchHint => 'Search tools, e.g. merge pdf';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get recent => 'Recently used';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get favAdd => 'Add to favorites';
+
+  @override
+  String get favRemove => 'Remove from favorites';
+
+  @override
+  String get catDocument => 'Documents & PDF';
+
+  @override
+  String get catImage => 'Photos & images';
+
+  @override
+  String searchEmpty(String query) {
+    return 'No tool for \"$query\" yet';
+  }
+
+  @override
+  String get searchEmptyHint =>
+      'Try another word, such as compress, jpg or pages.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get toolMerge => 'Merge PDF';
+
+  @override
+  String get toolMergeTag =>
+      'Join PDFs and photos into one file, in the order you want.';
+
+  @override
+  String toolMergeDo(int count) {
+    return 'Merge $count files';
+  }
+
+  @override
+  String get toolMergeBusy => 'Merging pages';
+
+  @override
+  String get toolSplit => 'Split PDF';
+
+  @override
+  String get toolSplitTag =>
+      'Take only the pages you need, or break it into several files.';
+
+  @override
+  String get toolSplitDo => 'Split PDF';
+
+  @override
+  String get toolSplitBusy => 'Splitting pages';
+
+  @override
+  String get toolImg2Pdf => 'Image to PDF';
+
+  @override
+  String get toolImg2PdfTag => 'Turn photos into a tidy A4, F4 or Letter PDF.';
+
+  @override
+  String toolImg2PdfDo(int count) {
+    return 'Make a $count-page PDF';
+  }
+
+  @override
+  String get toolImg2PdfBusy => 'Laying photos onto pages';
+
+  @override
+  String get toolCompressPdf => 'Compress PDF';
+
+  @override
+  String get toolCompressPdfTag =>
+      'Shrink it to fit an upload limit, such as 200 KB.';
+
+  @override
+  String get toolCompressPdfDo => 'Compress PDF';
+
+  @override
+  String get toolCompressPdfBusy => 'Shrinking pictures inside the PDF';
+
+  @override
+  String get toolPdf2Img => 'PDF to image';
+
+  @override
+  String get toolPdf2ImgTag => 'Save each page as a JPG or PNG.';
+
+  @override
+  String get toolPdf2ImgDo => 'Convert to images';
+
+  @override
+  String get toolPdf2ImgBusy => 'Rendering pages';
+
+  @override
+  String get toolOrganize => 'Organize pages';
+
+  @override
+  String get toolOrganizeTag => 'Rotate, move, duplicate or drop pages.';
+
+  @override
+  String get toolOrganizeDo => 'Save this order';
+
+  @override
+  String get toolOrganizeBusy => 'Rearranging pages';
+
+  @override
+  String get toolScan => 'Scan document';
+
+  @override
+  String get toolScanTag =>
+      'Photograph paper, edges are straightened for you, and get a PDF.';
+
+  @override
+  String toolScanDo(int count) {
+    return 'Make a $count-page PDF';
+  }
+
+  @override
+  String get toolScanBusy => 'Assembling the scan';
+
+  @override
+  String get toolRemoveBg => 'Remove background';
+
+  @override
+  String get toolRemoveBgTag =>
+      'Cut the subject out, then put it on a colour or another photo.';
+
+  @override
+  String get toolRemoveBgDo => 'Create image';
+
+  @override
+  String get toolRemoveBgBusy => 'Applying the cut-out to the full photo';
+
+  @override
+  String get toolCompressImg => 'Compress image';
+
+  @override
+  String get toolCompressImgTag =>
+      'Shrink a photo to the KB size you were asked for.';
+
+  @override
+  String get toolCompressImgDo => 'Compress image';
+
+  @override
+  String get toolCompressImgBusy => 'Finding the best quality';
+
+  @override
+  String get toolResize => 'Resize & crop';
+
+  @override
+  String get toolResizeTag =>
+      'Set pixels, crop to a ratio, or use a ready-made size.';
+
+  @override
+  String get toolResizeDo => 'Resize image';
+
+  @override
+  String get toolResizeBusy => 'Cropping and resizing';
+
+  @override
+  String get toolConvert => 'Convert format';
+
+  @override
+  String get toolConvertTag => 'Change to JPG, PNG, WebP, HEIC, BMP or GIF.';
+
+  @override
+  String toolConvertDo(String format) {
+    return 'Convert to $format';
+  }
+
+  @override
+  String get toolConvertBusy => 'Writing the new format';
+
+  @override
+  String get onDevice => 'Processed on this phone. Nothing is uploaded.';
+
+  @override
+  String get pickPdf => 'Choose PDF';
+
+  @override
+  String get pickPdfs => 'Choose PDF files';
+
+  @override
+  String get pickPhotos => 'Choose photos';
+
+  @override
+  String get pickPhoto => 'Choose photo';
+
+  @override
+  String get pickFromFiles => 'Pick from Files';
+
+  @override
+  String get takePhoto => 'Use the camera';
+
+  @override
+  String get startScan => 'Start scanning';
+
+  @override
+  String get opening => 'Opening files';
+
+  @override
+  String get addMore => 'Add';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dragHint => 'Hold and drag to reorder';
+
+  @override
+  String removeFile(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String rotateFile(String name) {
+    return 'Rotate $name';
+  }
+
+  @override
+  String minFiles(int count) {
+    return 'Add at least $count files';
+  }
+
+  @override
+  String maxFiles(int count) {
+    return 'Up to $count files at a time. The rest were not added.';
+  }
+
+  @override
+  String maxBytes(String size) {
+    return 'The files add up to more than $size. Remove a few.';
+  }
+
+  @override
+  String get passwordTitle => 'This PDF is locked';
+
+  @override
+  String passwordBody(String name) {
+    return 'Enter the password for $name. It is not stored.';
+  }
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordWrong => 'Wrong password. Try again.';
+
+  @override
+  String get passwordOpen => 'Unlock';
+
+  @override
+  String get passwordSkip => 'Skip this file';
+
+  @override
+  String get optName => 'Output file name';
+
+  @override
+  String get optMore => 'More options';
+
+  @override
+  String get optPageSize => 'Page size';
+
+  @override
+  String get optFit => 'Fit image';
+
+  @override
+  String get optOrientation => 'Orientation';
+
+  @override
+  String get optAuto => 'Auto';
+
+  @override
+  String get optPortrait => 'Portrait';
+
+  @override
+  String get optLandscape => 'Landscape';
+
+  @override
+  String get optMargin => 'Margin';
+
+  @override
+  String get optNone => 'None';
+
+  @override
+  String get optSmall => 'Small';
+
+  @override
+  String get optLarge => 'Large';
+
+  @override
+  String get optQuality => 'Quality';
+
+  @override
+  String get optHigh => 'High';
+
+  @override
+  String get optMedium => 'Medium';
+
+  @override
+  String get optLow => 'Low';
+
+  @override
+  String get optFormat => 'Format';
+
+  @override
+  String get optDpi => 'Sharpness';
+
+  @override
+  String get optDpiScreen => 'Screen, 96 DPI';
+
+  @override
+  String get optDpiNormal => 'General, 150 DPI';
+
+  @override
+  String get optDpiPrint => 'Print, 300 DPI';
+
+  @override
+  String get optPages => 'Pages';
+
+  @override
+  String get optAllPages => 'All pages';
+
+  @override
+  String get optSomePages => 'Choose pages';
+
+  @override
+  String get optBackground => 'Colour behind transparent areas';
+
+  @override
+  String get modeTarget => 'Target size';
+
+  @override
+  String get modeTargetHint => 'For sites that limit upload size';
+
+  @override
+  String get modeLight => 'Light';
+
+  @override
+  String get modeLightHint => 'Pictures stay sharp';
+
+  @override
+  String get modeMedium => 'Medium';
+
+  @override
+  String get modeMediumHint => 'Good for sending and reading on screen';
+
+  @override
+  String get modeStrong => 'Strong';
+
+  @override
+  String get modeStrongHint => 'Smallest, pictures visibly softer';
+
+  @override
+  String get modeQuality => 'Set quality';
+
+  @override
+  String get targetMax => 'At most';
+
+  @override
+  String get targetInvalid => 'Enter a number above 0.';
+
+  @override
+  String get rasterize => 'Turn pages into pictures';
+
+  @override
+  String get rasterizeHint =>
+      'Can get much smaller, but text can no longer be selected or searched.';
+
+  @override
+  String get splitEach => 'Every page';
+
+  @override
+  String splitEachHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages become $count files',
+      one: '1 page becomes 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get splitRanges => 'By range';
+
+  @override
+  String get splitPick => 'Choose pages';
+
+  @override
+  String get splitPickHint => 'The chosen pages become one PDF';
+
+  @override
+  String get rangesLabel => 'Page ranges';
+
+  @override
+  String get rangesHelp => 'Example 1-3, 5, 8-10. Each part becomes one file.';
+
+  @override
+  String rangesInvalid(int count) {
+    return 'Write it like 1-3, 5. This file has pages 1 to $count.';
+  }
+
+  @override
+  String pagesSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages chosen',
+      one: '1 page chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pagesNone => 'Choose at least one page';
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get selectNone => 'Clear';
+
+  @override
+  String pageN(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get pageSelected => 'selected';
+
+  @override
+  String get orgHint => 'Tap a page to change it. Hold and drag to move it.';
+
+  @override
+  String get orgRotate => 'Rotate';
+
+  @override
+  String get orgDuplicate => 'Duplicate';
+
+  @override
+  String get orgLeft => 'Move earlier';
+
+  @override
+  String get orgRight => 'Move later';
+
+  @override
+  String get orgUndo => 'Undo';
+
+  @override
+  String get resizePixels => 'Pixels';
+
+  @override
+  String get resizePercent => 'Percent';
+
+  @override
+  String get resizePreset => 'Ready-made';
+
+  @override
+  String get resizeWidth => 'Width';
+
+  @override
+  String get resizeHeight => 'Height';
+
+  @override
+  String get resizeLock => 'Lock ratio';
+
+  @override
+  String get resizeInvalid => 'Enter 1 to 12000 pixels.';
+
+  @override
+  String resizeOut(int height, int width) {
+    return 'Result $width x $height pixels';
+  }
+
+  @override
+  String get cropRatio => 'Crop ratio';
+
+  @override
+  String get cropFree => 'Free';
+
+  @override
+  String get cropRotate => 'Rotate 90 degrees';
+
+  @override
+  String get cropArea => 'Crop area';
+
+  @override
+  String get presetSquare => 'Square';
+
+  @override
+  String get presetFeed => 'Portrait feed';
+
+  @override
+  String get presetStory => 'Story';
+
+  @override
+  String get presetMarket => 'Marketplace';
+
+  @override
+  String get presetWide => 'Widescreen';
+
+  @override
+  String get bgFinding => 'Finding the subject';
+
+  @override
+  String get bgWeak =>
+      'The subject is hard to make out here. Tidy it with the brush below.';
+
+  @override
+  String get bgReduced => 'Photos above 12 MP are reduced to 12 MP.';
+
+  @override
+  String get bgTabBackdrop => 'Backdrop';
+
+  @override
+  String get bgTabBrush => 'Brush';
+
+  @override
+  String get bgTabEdge => 'Edge';
+
+  @override
+  String get bgTransparent => 'Transparent';
+
+  @override
+  String get bgBlur => 'Blur the original';
+
+  @override
+  String get bgPhoto => 'Photo from gallery';
+
+  @override
+  String bgColor(String name) {
+    return '$name colour';
+  }
+
+  @override
+  String bgGradient(String name) {
+    return '$name gradient';
+  }
+
+  @override
+  String get bgErase => 'Erase';
+
+  @override
+  String get bgRestore => 'Restore';
+
+  @override
+  String get bgMove => 'Move & zoom';
+
+  @override
+  String get bgBrushSize => 'Brush size';
+
+  @override
+  String get bgBrushHint => 'Use two fingers to zoom';
+
+  @override
+  String get bgUndo => 'Undo';
+
+  @override
+  String get bgRedo => 'Redo';
+
+  @override
+  String get bgSoftness => 'Edge softness';
+
+  @override
+  String get bgModel => 'Mode';
+
+  @override
+  String get bgFast => 'Fast';
+
+  @override
+  String get bgHd => 'HD';
+
+  @override
+  String get bgHdTitle => 'Download HD mode?';
+
+  @override
+  String bgHdBody(String size) {
+    return '$size, once. After that it works offline. Your photo is not sent.';
+  }
+
+  @override
+  String bgHdDownload(String size) {
+    return 'Download $size';
+  }
+
+  @override
+  String get bgHdDownloading => 'Downloading HD mode';
+
+  @override
+  String get bgDownloadPaused =>
+      'The download stopped. Tap HD again to resume.';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorBlack => 'Black';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorGrey => 'Grey';
+
+  @override
+  String get gradSunset => 'Sunset';
+
+  @override
+  String get gradSea => 'Sea';
+
+  @override
+  String get gradMint => 'Mint';
+
+  @override
+  String get cancelled => 'Cancelled. No files were left behind.';
+
+  @override
+  String get leaveTitle => 'Stop this job?';
+
+  @override
+  String get leaveBody => 'Your original is safe, but no result will be made.';
+
+  @override
+  String get leaveStay => 'Keep going';
+
+  @override
+  String get leaveStop => 'Stop job';
+
+  @override
+  String get doneTitle => 'Done';
+
+  @override
+  String doneSaved(int percent) {
+    return '$percent% smaller';
+  }
+
+  @override
+  String doneFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files ready',
+      one: '1 file ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String donePages(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0, $size';
+  }
+
+  @override
+  String get before => 'Before';
+
+  @override
+  String get after => 'After';
+
+  @override
+  String get compareHint => 'Slide to compare';
+
+  @override
+  String get keptOriginal =>
+      'This file is already as small as it gets. The compressed version came out larger, so you get the original.';
+
+  @override
+  String alreadySmall(String size) {
+    return 'This file is already under $size, so it was left alone.';
+  }
+
+  @override
+  String targetMissed(String size) {
+    return 'Could not reach $size. This is the smallest we could make.';
+  }
+
+  @override
+  String get tryRaster => 'Try turning pages into pictures';
+
+  @override
+  String get rasterized =>
+      'Text in this result cannot be selected because the pages are now pictures.';
+
+  @override
+  String get reduced => 'The image was reduced to fit this phone\'s memory.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saving => 'Saving';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String savedTo(String folder) {
+    return 'Saved in $folder';
+  }
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get openWith => 'Open with';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get renameInvalid => 'The name cannot be empty.';
+
+  @override
+  String get preview => 'View';
+
+  @override
+  String get noApp => 'No app can open this file.';
+
+  @override
+  String get continueWith => 'Continue with';
+
+  @override
+  String get deleteResultTitle => 'Delete this result?';
+
+  @override
+  String get deleteResultBody =>
+      'Copies you already saved to the phone stay there.';
+
+  @override
+  String get again => 'Do another file';
+
+  @override
+  String get privateNote =>
+      'Private mode is on. This result is deleted when you leave this screen.';
+
+  @override
+  String get keptNote => 'You can also find this in My files.';
+
+  @override
+  String get errTitle => 'That did not work';
+
+  @override
+  String get errUnsupported => 'This file format is not supported yet.';
+
+  @override
+  String errCorrupt(String name) {
+    return '\"$name\" cannot be read. Try another file.';
+  }
+
+  @override
+  String errPassword(String name) {
+    return '\"$name\" is password protected.';
+  }
+
+  @override
+  String get errStorage =>
+      'Not enough storage. Free up some space and try again.';
+
+  @override
+  String get errOom =>
+      'The file is too big for this phone. Try a lower quality.';
+
+  @override
+  String get errNetwork => 'No internet connection. Reconnect and try again.';
+
+  @override
+  String get errOutput =>
+      'This phone cannot create that format. Pick another one.';
+
+  @override
+  String get errScanner =>
+      'The scanner needs an up-to-date Google Play services. You can still take photos with the camera.';
+
+  @override
+  String get errUnknown =>
+      'Something failed while processing. Try again, or use another file.';
+
+  @override
+  String get errBack => 'Change settings';
+
+  @override
+  String get errRetry => 'Try again';
+
+  @override
+  String get sharedTitle => 'What should we do with this?';
+
+  @override
+  String get sharedNone => 'No tool fits this mix of files yet.';
+
+  @override
+  String interrupted(String tool) {
+    return '$tool stopped because the app was closed. Your original is safe.';
+  }
+
+  @override
+  String get filesAll => 'All';
+
+  @override
+  String get filesPdf => 'PDF';
+
+  @override
+  String get filesImage => 'Images';
+
+  @override
+  String get filesEmpty => 'Your first result will show up here';
+
+  @override
+  String get filesEmptyHint => 'Pick a tool on Home to begin.';
+
+  @override
+  String get filesEmptyFilter => 'Nothing of this kind yet';
+
+  @override
+  String get filesPrivate => 'Private mode is on, so results are not recorded.';
+
+  @override
+  String get filesGoHome => 'Go to Home';
+
+  @override
+  String get filesMissing => 'File not found';
+
+  @override
+  String get filesClean => 'Clear missing entries';
+
+  @override
+  String get filesLoadError => 'The history could not be opened.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get setAppearance => 'Appearance';
+
+  @override
+  String get setTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'Match phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get setLanguage => 'Language';
+
+  @override
+  String get langSystem => 'Match phone';
+
+  @override
+  String get setResults => 'Results';
+
+  @override
+  String get setFolder => 'Save folder';
+
+  @override
+  String get setFolderDefault => 'Download/C-Tool';
+
+  @override
+  String get setFolderAsk => 'Choose a folder first';
+
+  @override
+  String get setFolderReset => 'Use the default';
+
+  @override
+  String get setPdfQuality => 'Default document quality';
+
+  @override
+  String get setImageQuality => 'Default image quality';
+
+  @override
+  String get setRetention => 'Keep history';
+
+  @override
+  String get keep7 => '7 days';
+
+  @override
+  String get keep30 => '30 days';
+
+  @override
+  String get keepForever => 'Forever';
+
+  @override
+  String get keepPrivate => 'Private mode';
+
+  @override
+  String get keepPrivateHint =>
+      'Results are not recorded and are deleted once you are done.';
+
+  @override
+  String get setPrivacy => 'Privacy & storage';
+
+  @override
+  String get setNotify => 'Progress notification';
+
+  @override
+  String get setNotifyHint => 'Shown while a long job runs in the background';
+
+  @override
+  String get setNotifyOn => 'On';
+
+  @override
+  String get setNotifyOff => 'Not allowed yet. Tap to allow.';
+
+  @override
+  String get setStats => 'Allow anonymous statistics';
+
+  @override
+  String get setStatsHint =>
+      'Only tool names and error codes, never file names or contents. This version does not send any data yet.';
+
+  @override
+  String get setCache => 'Clear cache';
+
+  @override
+  String setCacheSize(String size) {
+    return '$size of temporary files';
+  }
+
+  @override
+  String get setCacheDone => 'Cache cleared';
+
+  @override
+  String get setWipe => 'Delete all data';
+
+  @override
+  String get setWipeHint => 'History, results, favorites and settings';
+
+  @override
+  String get setWipeTitle => 'Delete all C-Tool data?';
+
+  @override
+  String get setWipeBody =>
+      'History and results you have not saved to the phone will be gone. Originals and saved copies stay.';
+
+  @override
+  String get setWipeDone => 'All data deleted';
+
+  @override
+  String get setAbout => 'About';
+
+  @override
+  String get setPolicy => 'Privacy policy';
+
+  @override
+  String get setLicenses => 'Open source licences';
+
+  @override
+  String get setSupport => 'Contact support';
+
+  @override
+  String setVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get onbTitle1 => 'File chores, done on your phone';
+
+  @override
+  String get onbBody1 =>
+      'Merge, compress, scan and cut out backgrounds. Pick a tool, pick a file, done.';
+
+  @override
+  String get onbTitle2 => 'Your documents stay here';
+
+  @override
+  String get onbBody2 =>
+      'IDs, certificates and payslips are processed on this phone. C-Tool only opens files you pick and never asks for access to all your storage.';
+
+  @override
+  String get onbTitle3 => 'Can we keep you posted?';
+
+  @override
+  String get onbBody3 =>
+      'For big files, progress can show in a notification so you can switch apps. You can skip this.';
+
+  @override
+  String get onbNext => 'Continue';
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbAllow => 'Allow notifications';
+
+  @override
+  String get onbStart => 'Continue without them';
+
+  @override
+  String get viewerError => 'This page cannot be shown.';
+}

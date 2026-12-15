@@ -1,0 +1,4 @@
+<paths>
+    <files-path name="results" path="results/" />
+    <cache-path name="input" path="input/" />
+</paths>

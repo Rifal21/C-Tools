@@ -1,0 +1,552 @@
+{
+  "@@locale": "id",
+  "navHome": "Beranda",
+  "navFiles": "File Saya",
+  "navSettings": "Setelan",
+  "searchHint": "Cari tool, misal gabung pdf",
+  "searchClear": "Hapus pencarian",
+  "recent": "Terakhir dipakai",
+  "favorites": "Favorit",
+  "favAdd": "Tambah ke favorit",
+  "favRemove": "Hapus dari favorit",
+  "catDocument": "Dokumen & PDF",
+  "catImage": "Foto & Gambar",
+  "searchEmpty": "Belum ada tool untuk \"{query}\"",
+  "@searchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEmptyHint": "Coba kata lain, misal kompres, jpg, atau halaman.",
+  "back": "Kembali",
+  "close": "Tutup",
+  "cancel": "Batal",
+  "ok": "OK",
+  "delete": "Hapus",
+  "toolMerge": "Gabung PDF",
+  "toolMergeTag": "Satukan beberapa PDF dan foto jadi satu file, urut sesuai maumu.",
+  "toolMergeDo": "Gabung {count} file",
+  "@toolMergeDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolMergeBusy": "Menggabungkan halaman",
+  "toolSplit": "Pisah PDF",
+  "toolSplitTag": "Ambil halaman yang perlu saja, atau pecah jadi beberapa file.",
+  "toolSplitDo": "Pisahkan PDF",
+  "toolSplitBusy": "Memisahkan halaman",
+  "toolImg2Pdf": "Gambar ke PDF",
+  "toolImg2PdfTag": "Foto berkas jadi PDF rapi ukuran A4, F4, atau Letter.",
+  "toolImg2PdfDo": "Buat PDF {count} halaman",
+  "@toolImg2PdfDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolImg2PdfBusy": "Menyusun foto jadi halaman",
+  "toolCompressPdf": "Kompres PDF",
+  "toolCompressPdfTag": "Kecilkan sampai muat batas upload, misal 200 KB.",
+  "toolCompressPdfDo": "Kompres PDF",
+  "toolCompressPdfBusy": "Mengecilkan gambar di dalam PDF",
+  "toolPdf2Img": "PDF ke gambar",
+  "toolPdf2ImgTag": "Simpan tiap halaman sebagai JPG atau PNG.",
+  "toolPdf2ImgDo": "Ubah jadi gambar",
+  "toolPdf2ImgBusy": "Menggambar halaman",
+  "toolOrganize": "Atur halaman",
+  "toolOrganizeTag": "Putar, pindahkan, gandakan, atau buang halaman.",
+  "toolOrganizeDo": "Simpan susunan",
+  "toolOrganizeBusy": "Menyusun ulang halaman",
+  "toolScan": "Scan dokumen",
+  "toolScanTag": "Foto kertas, tepinya dirapikan otomatis, langsung jadi PDF.",
+  "toolScanDo": "Buat PDF {count} halaman",
+  "@toolScanDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolScanBusy": "Menyusun hasil scan",
+  "toolRemoveBg": "Hapus background",
+  "toolRemoveBgTag": "Potong objek dari latarnya, lalu ganti dengan warna atau foto lain.",
+  "toolRemoveBgDo": "Buat gambar",
+  "toolRemoveBgBusy": "Memasang latar pada foto asli",
+  "toolCompressImg": "Kompres gambar",
+  "toolCompressImgTag": "Kecilkan foto ke ukuran KB yang diminta.",
+  "toolCompressImgDo": "Kompres gambar",
+  "toolCompressImgBusy": "Mencari kualitas terbaik",
+  "toolResize": "Resize & potong",
+  "toolResizeTag": "Atur piksel, potong rasio, atau pakai ukuran siap pakai.",
+  "toolResizeDo": "Ubah ukuran",
+  "toolResizeBusy": "Memotong dan mengubah ukuran",
+  "toolConvert": "Konversi format",
+  "toolConvertTag": "Ubah ke JPG, PNG, WebP, HEIC, BMP, atau GIF.",
+  "toolConvertDo": "Ubah ke {format}",
+  "@toolConvertDo": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "toolConvertBusy": "Menulis format baru",
+  "onDevice": "Diproses di HP ini. File tidak diunggah.",
+  "pickPdf": "Pilih PDF",
+  "pickPdfs": "Pilih file PDF",
+  "pickPhotos": "Pilih foto",
+  "pickPhoto": "Pilih foto",
+  "pickFromFiles": "Ambil dari File",
+  "takePhoto": "Ambil dengan kamera",
+  "startScan": "Mulai scan",
+  "opening": "Membuka file",
+  "addMore": "Tambah",
+  "filesCount": "{count} file",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesCount": "{count} halaman",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dragHint": "Tahan dan geser untuk mengurutkan",
+  "removeFile": "Keluarkan {name}",
+  "@removeFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rotateFile": "Putar {name}",
+  "@rotateFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "minFiles": "Tambah minimal {count} file",
+  "@minFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maxFiles": "Maksimal {count} file per proses. Sisanya tidak ditambahkan.",
+  "@maxFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maxBytes": "Total file melebihi {size}. Kurangi beberapa file.",
+  "@maxBytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordTitle": "PDF ini dikunci",
+  "passwordBody": "Masukkan kata sandi untuk {name}. Sandi tidak disimpan.",
+  "@passwordBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordLabel": "Kata sandi",
+  "passwordWrong": "Kata sandi salah. Coba lagi.",
+  "passwordOpen": "Buka kunci",
+  "passwordSkip": "Lewati file ini",
+  "optName": "Nama file hasil",
+  "optMore": "Atur lainnya",
+  "optPageSize": "Ukuran halaman",
+  "optFit": "Sesuai gambar",
+  "optOrientation": "Orientasi",
+  "optAuto": "Otomatis",
+  "optPortrait": "Potret",
+  "optLandscape": "Lanskap",
+  "optMargin": "Margin",
+  "optNone": "Tanpa",
+  "optSmall": "Kecil",
+  "optLarge": "Besar",
+  "optQuality": "Kualitas",
+  "optHigh": "Tinggi",
+  "optMedium": "Sedang",
+  "optLow": "Rendah",
+  "optFormat": "Format",
+  "optDpi": "Ketajaman",
+  "optDpiScreen": "Layar, 96 DPI",
+  "optDpiNormal": "Umum, 150 DPI",
+  "optDpiPrint": "Cetak, 300 DPI",
+  "optPages": "Halaman",
+  "optAllPages": "Semua halaman",
+  "optSomePages": "Pilih halaman",
+  "optBackground": "Warna pengganti area transparan",
+  "modeTarget": "Target ukuran",
+  "modeTargetHint": "Cocok untuk portal yang membatasi ukuran",
+  "modeLight": "Ringan",
+  "modeLightHint": "Gambar tetap tajam",
+  "modeMedium": "Sedang",
+  "modeMediumHint": "Pas untuk dikirim dan dibaca di layar",
+  "modeStrong": "Tinggi",
+  "modeStrongHint": "Paling kecil, gambar terlihat turun",
+  "modeQuality": "Atur kualitas",
+  "targetMax": "Maksimal",
+  "targetInvalid": "Isi angka lebih dari 0.",
+  "rasterize": "Ubah halaman jadi gambar",
+  "rasterizeHint": "Bisa jauh lebih kecil, tetapi teks tidak bisa dipilih atau dicari lagi.",
+  "splitEach": "Per halaman",
+  "splitEachHint": "{count} halaman jadi {count} file",
+  "@splitEachHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitRanges": "Per rentang",
+  "splitPick": "Pilih halaman",
+  "splitPickHint": "Halaman terpilih jadi satu PDF",
+  "rangesLabel": "Rentang halaman",
+  "rangesHelp": "Contoh 1-3, 5, 8-10. Tiap bagian jadi satu file.",
+  "rangesInvalid": "Tulis seperti 1-3, 5. Halaman yang ada: 1 sampai {count}.",
+  "@rangesInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesSelected": "{count} halaman dipilih",
+  "@pagesSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesNone": "Pilih minimal satu halaman",
+  "selectAll": "Pilih semua",
+  "selectNone": "Kosongkan",
+  "pageN": "Halaman {number}",
+  "@pageN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pageSelected": "dipilih",
+  "orgHint": "Ketuk halaman untuk mengubahnya. Tahan dan geser untuk memindah.",
+  "orgRotate": "Putar",
+  "orgDuplicate": "Gandakan",
+  "orgLeft": "Geser maju",
+  "orgRight": "Geser mundur",
+  "orgUndo": "Urungkan",
+  "resizePixels": "Piksel",
+  "resizePercent": "Persen",
+  "resizePreset": "Siap pakai",
+  "resizeWidth": "Lebar",
+  "resizeHeight": "Tinggi",
+  "resizeLock": "Kunci rasio",
+  "resizeInvalid": "Isi 1 sampai 12000 piksel.",
+  "resizeOut": "Hasil {width} x {height} piksel",
+  "@resizeOut": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      },
+      "width": {
+        "type": "int"
+      }
+    }
+  },
+  "cropRatio": "Rasio potong",
+  "cropFree": "Bebas",
+  "cropRotate": "Putar 90 derajat",
+  "cropArea": "Area potong",
+  "presetSquare": "Persegi",
+  "presetFeed": "Feed potret",
+  "presetStory": "Story",
+  "presetMarket": "Marketplace",
+  "presetWide": "Layar lebar",
+  "bgFinding": "Mencari objek utama",
+  "bgWeak": "Objek di foto ini kurang jelas. Rapikan dengan kuas di bawah.",
+  "bgReduced": "Foto di atas 12 MP diperkecil ke 12 MP.",
+  "bgTabBackdrop": "Latar",
+  "bgTabBrush": "Kuas",
+  "bgTabEdge": "Tepi",
+  "bgTransparent": "Transparan",
+  "bgBlur": "Blur latar asli",
+  "bgPhoto": "Foto dari galeri",
+  "bgColor": "Warna {name}",
+  "@bgColor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bgGradient": "Gradien {name}",
+  "@bgGradient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bgErase": "Hapus",
+  "bgRestore": "Pulihkan",
+  "bgMove": "Geser & zoom",
+  "bgBrushSize": "Ukuran kuas",
+  "bgBrushHint": "Dua jari untuk zoom",
+  "bgUndo": "Urungkan",
+  "bgRedo": "Ulangi",
+  "bgSoftness": "Kehalusan tepi",
+  "bgModel": "Mode",
+  "bgFast": "Cepat",
+  "bgHd": "HD",
+  "bgHdTitle": "Unduh mode HD?",
+  "bgHdBody": "Ukuran {size}, cukup sekali. Setelah itu tetap bekerja tanpa internet. Fotomu tidak ikut dikirim.",
+  "@bgHdBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "bgHdDownload": "Unduh {size}",
+  "@bgHdDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "bgHdDownloading": "Mengunduh mode HD",
+  "bgDownloadPaused": "Unduhan berhenti. Ketuk HD lagi untuk melanjutkan.",
+  "colorWhite": "putih",
+  "colorBlack": "hitam",
+  "colorRed": "merah",
+  "colorBlue": "biru",
+  "colorYellow": "kuning",
+  "colorGreen": "hijau",
+  "colorPink": "merah muda",
+  "colorGrey": "abu-abu",
+  "gradSunset": "senja",
+  "gradSea": "laut",
+  "gradMint": "mint",
+  "cancelled": "Proses dibatalkan. Tidak ada file yang tersisa.",
+  "leaveTitle": "Batalkan proses?",
+  "leaveBody": "File aslimu tetap aman, tetapi hasilnya tidak jadi dibuat.",
+  "leaveStay": "Lanjutkan proses",
+  "leaveStop": "Batalkan proses",
+  "doneTitle": "Selesai",
+  "doneSaved": "Hemat {percent}%",
+  "@doneSaved": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "doneFiles": "Jadi {count} file",
+  "@doneFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "donePages": "{count} halaman, {size}",
+  "@donePages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "before": "Sebelum",
+  "after": "Sesudah",
+  "compareHint": "Geser untuk membandingkan",
+  "keptOriginal": "File ini sudah sekecil mungkin. Versi kompres malah lebih besar, jadi kami berikan file aslinya.",
+  "alreadySmall": "File ini sudah di bawah {size}, jadi tidak diubah.",
+  "@alreadySmall": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "targetMissed": "Target {size} belum tercapai. Ini ukuran terkecil yang bisa dibuat.",
+  "@targetMissed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "tryRaster": "Coba ubah halaman jadi gambar",
+  "rasterized": "Teks di hasil ini tidak bisa dipilih karena halaman diubah jadi gambar.",
+  "reduced": "Gambar diperkecil supaya muat di memori HP.",
+  "save": "Simpan",
+  "saving": "Menyimpan",
+  "saved": "Tersimpan",
+  "savedTo": "Tersimpan di {folder}",
+  "@savedTo": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "share": "Bagikan",
+  "openWith": "Buka dengan",
+  "rename": "Ganti nama",
+  "renameInvalid": "Nama tidak boleh kosong.",
+  "preview": "Lihat",
+  "noApp": "Tidak ada aplikasi yang bisa membuka file ini.",
+  "continueWith": "Lanjutkan dengan",
+  "deleteResultTitle": "Hapus hasil ini?",
+  "deleteResultBody": "File yang sudah kamu simpan ke HP tidak ikut terhapus.",
+  "again": "Proses file lain",
+  "privateNote": "Mode Privat aktif. Hasil dihapus saat kamu keluar dari layar ini.",
+  "keptNote": "Hasil juga ada di File Saya.",
+  "errTitle": "Belum berhasil",
+  "errUnsupported": "Format file ini belum didukung.",
+  "errCorrupt": "\"{name}\" tidak bisa dibaca. Coba file lain.",
+  "@errCorrupt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errPassword": "\"{name}\" dikunci kata sandi.",
+  "@errPassword": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errStorage": "Ruang penyimpanan tidak cukup. Kosongkan sedikit ruang lalu coba lagi.",
+  "errOom": "File terlalu besar untuk HP ini. Coba kualitas lebih rendah.",
+  "errNetwork": "Internet terputus. Sambungkan lagi lalu coba ulang.",
+  "errOutput": "HP ini tidak bisa membuat format itu. Pilih format lain.",
+  "errScanner": "Pemindai butuh layanan Google Play versi terbaru. Kamu tetap bisa memotret dengan kamera.",
+  "errUnknown": "Ada yang gagal saat memproses. Coba lagi, atau pakai file lain.",
+  "errBack": "Ubah pengaturan",
+  "errRetry": "Coba lagi",
+  "sharedTitle": "Mau diapakan file ini?",
+  "sharedNone": "Belum ada tool yang cocok untuk gabungan file ini.",
+  "interrupted": "{tool} terhenti karena aplikasi ditutup. File aslimu aman.",
+  "@interrupted": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "filesAll": "Semua",
+  "filesPdf": "PDF",
+  "filesImage": "Gambar",
+  "filesEmpty": "Hasil pertamamu akan muncul di sini",
+  "filesEmptyHint": "Pilih satu tool di Beranda untuk memulai.",
+  "filesEmptyFilter": "Belum ada hasil jenis ini",
+  "filesPrivate": "Mode Privat aktif, jadi hasil tidak dicatat.",
+  "filesGoHome": "Buka Beranda",
+  "filesMissing": "File tidak ditemukan",
+  "filesClean": "Bersihkan yang hilang",
+  "filesLoadError": "Riwayat tidak bisa dibuka.",
+  "today": "Hari ini",
+  "yesterday": "Kemarin",
+  "setAppearance": "Tampilan",
+  "setTheme": "Tema",
+  "themeSystem": "Ikuti HP",
+  "themeLight": "Terang",
+  "themeDark": "Gelap",
+  "setLanguage": "Bahasa",
+  "langSystem": "Ikuti HP",
+  "setResults": "Hasil",
+  "setFolder": "Folder simpan",
+  "setFolderDefault": "Download/C-Tool",
+  "setFolderAsk": "Pilih folder dulu",
+  "setFolderReset": "Kembalikan ke bawaan",
+  "setPdfQuality": "Kualitas awal dokumen",
+  "setImageQuality": "Kualitas awal gambar",
+  "setRetention": "Simpan riwayat",
+  "keep7": "7 hari",
+  "keep30": "30 hari",
+  "keepForever": "Selamanya",
+  "keepPrivate": "Mode Privat",
+  "keepPrivateHint": "Hasil tidak dicatat dan langsung dihapus setelah kamu selesai.",
+  "setPrivacy": "Privasi & penyimpanan",
+  "setNotify": "Notifikasi progres",
+  "setNotifyHint": "Tampil saat proses lama berjalan di belakang",
+  "setNotifyOn": "Aktif",
+  "setNotifyOff": "Belum diizinkan. Ketuk untuk mengizinkan.",
+  "setStats": "Izinkan statistik anonim",
+  "setStatsHint": "Hanya nama tool dan kode error, tanpa nama atau isi file. Versi ini belum mengirim data ke mana pun.",
+  "setCache": "Bersihkan cache",
+  "setCacheSize": "{size} file sementara",
+  "@setCacheSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setCacheDone": "Cache dibersihkan",
+  "setWipe": "Hapus semua data",
+  "setWipeHint": "Riwayat, hasil, favorit, dan setelan",
+  "setWipeTitle": "Hapus semua data C-Tool?",
+  "setWipeBody": "Riwayat dan hasil yang belum disimpan ke HP akan hilang. File asli dan yang sudah disimpan tetap ada.",
+  "setWipeDone": "Semua data sudah dihapus",
+  "setAbout": "Tentang",
+  "setPolicy": "Kebijakan privasi",
+  "setLicenses": "Lisensi open source",
+  "setSupport": "Hubungi dukungan",
+  "setVersion": "Versi {version}",
+  "@setVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "onbTitle1": "Urusan file, beres di HP",
+  "onbBody1": "Gabung, kompres, scan, dan hapus background. Pilih tool, pilih file, selesai.",
+  "onbTitle2": "Dokumenmu tidak diunggah",
+  "onbBody2": "KTP, ijazah, dan slip gaji diproses di HP ini. C-Tool hanya membuka file yang kamu pilih, tanpa meminta akses ke seluruh penyimpanan.",
+  "onbTitle3": "Boleh beri kabar?",
+  "onbBody3": "Untuk file besar, progresnya bisa tampil di notifikasi, jadi kamu bebas pindah aplikasi. Boleh dilewati.",
+  "onbNext": "Lanjut",
+  "onbSkip": "Lewati",
+  "onbAllow": "Izinkan notifikasi",
+  "onbStart": "Masuk tanpa notifikasi",
+  "viewerError": "Halaman tidak bisa ditampilkan."
+}

@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../../widgets/common.dart';
+
+/// PRD 13.2. Describes what this build really does; review with legal counsel before release and
+/// update it together with any analytics, ads or server features.
+class PolicyScreen extends StatelessWidget {
+  const PolicyScreen({super.key});
+
+  static const _id = [
+    ('Ringkasnya', 'C-Tool memproses file di HP kamu. File tidak diunggah, dan aplikasi ini tidak butuh akun.'),
+    (
+      'File yang kamu buka',
+      'C-Tool hanya menerima file yang kamu pilih, potret, scan, atau bagikan ke aplikasi ini. Kami membuat salinan sementara untuk diproses. File asli tidak diubah. Salinan dihapus otomatis setelah paling lama 24 jam, saat aplikasi dibuka lagi.',
+    ),
+    (
+      'Hasil dan riwayat',
+      'Hasil disimpan di ruang khusus aplikasi selama 30 hari, atau sesuai pilihanmu di Setelan. Riwayat hanya mencatat nama tool, waktu, jumlah file, dan ukuran. Dalam Mode Privat, tidak ada yang dicatat dan hasil dihapus saat kamu keluar dari layar hasil.',
+    ),
+    ('Kata sandi PDF', 'Kata sandi dipakai sekali untuk membuka file, lalu dilupakan. Tidak disimpan dan tidak dicatat.'),
+    (
+      'Kapan internet dipakai',
+      'Hanya saat kamu setuju mengunduh mode HD untuk Hapus background. Aplikasi mengambil file model dari GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Foto tidak ikut dikirim.',
+    ),
+    (
+      'Pemindai dokumen',
+      'Scan dokumen memakai pemindai dari layanan Google Play. Pemindaian berjalan di HP. Google dapat mengumpulkan data diagnostik tentang pemakaian layanannya sesuai kebijakan Google.',
+    ),
+    (
+      'Statistik',
+      'Versi ini tidak mengirim statistik atau laporan crash ke mana pun. Jika nanti ditambahkan, pengiriman hanya berjalan bila kamu mengizinkannya di Setelan, dan tidak pernah berisi nama atau isi file.',
+    ),
+    (
+      'Kendali kamu',
+      'Kamu bisa menghapus satu hasil, membersihkan cache, atau menghapus semua data dari Setelan. Menghapus aplikasi juga menghapus semua datanya, kecuali file yang sudah kamu simpan ke folder HP.',
+    ),
+  ];
+
+  static const _en = [
+    ('In short', 'C-Tool processes files on your phone. Files are not uploaded, and no account is needed.'),
+    (
+      'Files you open',
+      'C-Tool only receives files you pick, photograph, scan or share to it. We make a temporary copy to work on. Your original is not changed. Copies older than 24 hours are deleted the next time the app opens.',
+    ),
+    (
+      'Results and history',
+      'Results are kept in the app\'s private storage for 30 days, or as you choose in Settings. History records only the tool name, time, number of files and size. In Private mode nothing is recorded and results are deleted when you leave the result screen.',
+    ),
+    ('PDF passwords', 'A password is used once to open the file and then forgotten. It is never stored or logged.'),
+    (
+      'When the internet is used',
+      'Only when you agree to download HD mode for Remove background. The app fetches the model file from GitHub and, as with any web visit, GitHub can see your IP address. Your photos are not sent.',
+    ),
+    (
+      'Document scanner',
+      'Scan document uses the scanner from Google Play services. Scanning happens on the phone. Google may collect diagnostic data about the use of its services under its own policy.',
+    ),
+    (
+      'Statistics',
+      'This version sends no statistics or crash reports anywhere. If they are added later, they will only be sent if you allow it in Settings, and will never include file names or contents.',
+    ),
+    (
+      'Your control',
+      'You can delete a single result, clear the cache, or delete all data in Settings. Uninstalling the app also removes its data, except files you saved to a folder on your phone.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final sections = Localizations.localeOf(context).languageCode == 'id' ? _id : _en;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(20, 6, 20, 32 + MediaQuery.paddingOf(context).bottom),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Transform.translate(
+                    offset: const Offset(-12, 0),
+                    child: RoundIcon(icon: Icons.arrow_back_rounded, label: l.back, onTap: () => Navigator.pop(context)),
+                  ),
+                ),
+                Text(l.setPolicy, style: context.type.displayMedium),
+                for (final (title, body) in sections) ...[
+                  const SizedBox(height: 24),
+                  Semantics(header: true, child: Text(title, style: context.type.titleLarge)),
+                  const SizedBox(height: 6),
+                  Text(body, style: context.type.bodyLarge),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

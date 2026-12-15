@@ -1,0 +1,62 @@
+# C-Tool
+
+by fkstudio it solution. Kotak perkakas PDF dan foto untuk Android, dibangun dari
+`PRD_Aplikasi_Toolkit_Mobile.md` (cakupan Fase 1 / MVP). Semua proses berjalan di HP.
+
+## Menjalankan
+
+```bash
+flutter pub get
+flutter run                                  # HP atau emulator yang terhubung
+flutter test                                 # logika dan semua layar
+flutter build apk --release --split-per-abi  # APK untuk dibagikan langsung
+flutter build appbundle --release            # AAB untuk Play Store
+```
+
+Tes engine butuh perangkat: `cd android && ./gradlew :app:connectedDebugAndroidTest`.
+Untuk menyimpan gambar semua layar: `SHOTS=/tmp/shots flutter test test/screens_test.dart`.
+
+## Isi
+
+| Folder | Isi |
+|---|---|
+| `lib/registry` | Daftar tool (manifest PRD 11.2). Beranda, pencarian, batas, dan menu bagikan membaca dari sini |
+| `lib/features/flow` | Alur bersama: pilih, atur, proses, hasil |
+| `lib/features/tools` | Panel khusus per tool |
+| `lib/widgets/glyph.dart` | Gambar tool yang bergerak |
+| `lib/l10n` | Teks Indonesia dan Inggris |
+| `android/.../ctool/*.kt` | Engine native: PDF, gambar, hapus background, job, file |
+
+Arah desain ada di `DESIGN.md`.
+
+### Menambah tool
+
+1. Tambah entri di `lib/registry/tools.dart`.
+2. Tambah satu baris di `Tools.execute` (`Jobs.kt`) dan fungsi engine-nya.
+3. Tambah teks di `app_id.arb` dan `app_en.arb`.
+4. Bila opsinya tidak cukup dengan `ChoiceOption`, tambah panel di `features/tools/panels.dart`.
+5. Tambah tes di `EngineTest.kt`.
+
+## Sebelum rilis ke Play Store
+
+- [ ] **Kunci tanda tangan.** Build saat ini memakai kunci debug. Buat keystore, lalu isi
+      `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
+      Simpan cadangannya. Jangan masukkan ke git.
+- [ ] **ID aplikasi** `id.fkstudio.ctool` tidak bisa diganti setelah terbit. Pastikan sudah sesuai.
+- [ ] **Logo** kunci pas adalah draf dan perlu persetujuan. Cek juga nama C-Tool di Play Store dan merek dagang (Q8).
+- [ ] **Email dukungan**: isi `supportEmail` di `lib/core/app_info.dart`.
+- [ ] **Analytics dan crash**: sambungkan Firebase atau lainnya ke `Analytics(sink: ...)` di `main.dart`.
+      Saat ini tidak ada data yang dikirim. Perbarui kebijakan privasi bila ini berubah.
+- [ ] **Kebijakan privasi** di aplikasi perlu ditinjau hukum dan dipasang di alamat web untuk Play Console.
+- [ ] **Scan dokumen** perlu dicoba di HP dengan Google Play Services terbaru.
+- [ ] **Model HD** diunduh dari rilis GitHub proyek rembg. Pindahkan ke server sendiri, dan pastikan
+      lisensi model `silueta` dan `u2netp` cocok untuk pemakaian komersial.
+- [ ] Uji di HP nyata RAM 2 sampai 3 GB, Android 8 sampai 16.
+
+## Keputusan
+
+- **PDFBox-Android** (Apache 2.0) untuk mengubah PDF, **PdfRenderer** bawaan Android untuk menggambar.
+- **ONNX Runtime 1.22**, bukan versi terbaru: ukurannya separuh dan sudah mendukung page 16 KB.
+- **Batas gratis** (10 file untuk Gabung) dimatikan lewat `free_limits` di `assets/config/flags.json`
+  karena paket Pro baru ada di Fase 2. Batas yang berlaku sekarang 50 file dan 500 MB.
+- **Hasil disimpan di ruang aplikasi** sampai masa simpan habis. Database hanya mencatat folder hasil, tanpa nama file.

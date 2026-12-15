@@ -1,0 +1,307 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import '../../core/analytics.dart';
+import '../../core/engine.dart';
+import '../../core/flags.dart';
+import '../../core/format.dart';
+import '../../core/store.dart';
+import '../../l10n/app_localizations.dart';
+import '../../registry/tool.dart';
+
+/// PRD 6.3. A cancelled job returns to [configuring] with everything as it was.
+enum Stage { idle, selecting, configuring, processing, success, error }
+
+/// One page in the "organize" panel.
+@immutable
+class PageEdit {
+  const PageEdit(this.key, this.page, [this.rotate = 0]);
+
+  final int key, page, rotate;
+}
+
+/// State shared by every tool: files, options, the running job and its outcome.
+class FlowController extends ChangeNotifier {
+  FlowController({
+    required this.tool,
+    required this.engine,
+    required this.flags,
+    required this.analytics,
+    required Settings settings,
+    this.onSuccess,
+    DateTime Function()? clock,
+  }) : _now = clock ?? DateTime.now {
+    for (final o in tool.options) {
+      options[o.key] = o.initial;
+    }
+    switch (tool.id) {
+      case 'doc.compress_pdf':
+        options.addAll({
+          'mode': switch (settings.pdfQuality) {
+            'high' => 'light',
+            'low' => 'strong',
+            _ => 'medium',
+          },
+          'target_kb': 200.0,
+          'rasterize': false,
+        });
+      case 'img.compress':
+        options.addAll({
+          'mode': 'target',
+          'target_kb': 200.0,
+          'quality': switch (settings.imageQuality) {
+            'high' => 90,
+            'low' => 55,
+            _ => 75,
+          },
+        });
+      case 'doc.split_pdf':
+        options.addAll({'mode': 'ranges', 'ranges_text': '', 'selected': <int>{}});
+      case 'doc.pdf_to_image':
+        options.addAll({'pages_mode': 'all', 'selected': <int>{}});
+      case 'img.convert':
+        options['background'] = 0xFFFFFFFF;
+      case 'doc.image_to_pdf' || 'doc.scan':
+        options['quality'] = settings.pdfQuality;
+    }
+  }
+
+  final Tool tool;
+  final Engine engine;
+  final Flags flags;
+  final Analytics analytics;
+  final Future<void> Function(List<PickedFile> files, JobResult result)? onSuccess;
+  final DateTime Function() _now;
+
+  Stage stage = Stage.idle;
+  final List<PickedFile> files = [];
+  final Map<String, Object?> options = {};
+
+  /// Quarter turns per input path, for image to PDF.
+  final Map<String, int> turns = {};
+  List<PageEdit> pages = [];
+  String? customName;
+
+  /// Work a full-screen editor wants back after a cancelled or failed job.
+  ChangeNotifier? session;
+  double progress = 0;
+  JobResult? result;
+  EngineError? error;
+  String? _jobId;
+  bool _disposed = false;
+
+  int get maxFiles => flags.freeLimits ? tool.maxFree : tool.maxPro;
+  int get maxBytes => flags.freeLimits ? tool.maxBytesFree : tool.maxBytesPro;
+  int get totalBytes => files.fold(0, (a, f) => a + f.size);
+
+  T get<T>(String key) => options[key] as T;
+
+  void set(String key, Object? value) {
+    options[key] = value;
+    notifyListeners();
+  }
+
+  void edit(VoidCallback change) {
+    change();
+    notifyListeners();
+  }
+
+  void beginSelecting() {
+    stage = Stage.selecting;
+    notifyListeners();
+  }
+
+  void cancelSelecting() {
+    stage = files.isEmpty ? Stage.idle : Stage.configuring;
+    notifyListeners();
+  }
+
+  /// Adds readable files up to the limit. Returns how many did not fit.
+  int addFiles(List<PickedFile> picked) {
+    if (!tool.multiple && picked.isNotEmpty) files.clear();
+    final room = maxFiles - files.length;
+    files.addAll(picked.take(room));
+    if (picked.isNotEmpty) {
+      analytics.log('files_selected', {
+        'tool_id': tool.id,
+        'count': files.length,
+        'size': Analytics.sizeBucket(totalBytes),
+        'types': files.map((f) => f.kind.name).toSet().join('+'),
+      });
+    }
+    if (tool.id == 'doc.organize_pdf' && files.isNotEmpty) {
+      pages = [for (var i = 1; i <= (files.single.pages ?? 0); i++) PageEdit(i, i)];
+    }
+    stage = files.isEmpty ? Stage.idle : Stage.configuring;
+    notifyListeners();
+    return picked.length > room ? picked.length - room : 0;
+  }
+
+  void removeFile(PickedFile file) {
+    files.remove(file);
+    if (files.isEmpty) stage = Stage.idle;
+    notifyListeners();
+  }
+
+  /// [to] is the position in the list once the file has been lifted out.
+  void reorder(int from, int to) {
+    files.insert(to, files.removeAt(from));
+    notifyListeners();
+  }
+
+  /// Why the job cannot start yet, in words, or null when it can.
+  String? problem(L10n l, String locale) {
+    if (files.length < tool.min) return l.minFiles(tool.min);
+    if (totalBytes > maxBytes) return l.maxBytes(formatBytes(maxBytes, locale));
+    final count = files.first.pages ?? 0;
+    switch (tool.id) {
+      case 'doc.split_pdf':
+        if (options['mode'] == 'ranges' && parseRanges(get('ranges_text'), count) == null) return l.rangesInvalid(count);
+        if (options['mode'] == 'pick' && get<Set<int>>('selected').isEmpty) return l.pagesNone;
+      case 'doc.pdf_to_image':
+        if (options['pages_mode'] == 'some' && get<Set<int>>('selected').isEmpty) return l.pagesNone;
+      case 'doc.organize_pdf':
+        if (pages.isEmpty) return l.pagesNone;
+      case 'doc.compress_pdf' || 'img.compress':
+        if (options['mode'] == 'target' && ((options['target_kb'] as double?) ?? 0) <= 0) return l.targetInvalid;
+      case 'img.remove_bg':
+        if (options['mask'] == null) return l.bgFinding;
+      case 'img.resize':
+        for (final k in ['width', 'height']) {
+          final v = options[k] as int?;
+          if (v == null || v < 1 || v > 12000) return l.resizeInvalid;
+        }
+    }
+    return null;
+  }
+
+  /// What the native engine receives: the panel state, reduced to what the job needs.
+  Map<String, Object?> jobOptions(L10n l) {
+    final out = {...options}..removeWhere((k, v) => v is Set || k == 'ranges_text' || k == 'pages_mode' || v == null);
+    final names = [for (final f in files) f.name];
+    final plain = tool.multipleOutputs && options['mode'] != 'pick';
+    final chosen = cleanName(customName ?? '');
+    out['name'] = chosen.isNotEmpty
+        ? chosen
+        : plain
+        ? baseName(names.first)
+        : defaultOutputName(inputs: names, tool: tool.title(l), now: _now());
+    List<int> selected() => get<Set<int>>('selected').toList()..sort();
+    switch (tool.id) {
+      case 'doc.split_pdf':
+        if (options['mode'] == 'ranges') {
+          out['ranges'] = [
+            for (final (a, b) in parseRanges(get('ranges_text'), files.first.pages!)!) [a, b],
+          ];
+        }
+        if (options['mode'] == 'pick') out['pages'] = selected();
+      case 'doc.pdf_to_image':
+        out['pages'] = options['pages_mode'] == 'some' ? selected() : const <int>[];
+      case 'doc.organize_pdf':
+        out['pages'] = [
+          for (final p in pages) {'page': p.page, 'rotate': p.rotate * 90},
+        ];
+      case 'doc.image_to_pdf' || 'doc.scan':
+        out['rotations'] = [for (final f in files) (turns[f.path] ?? 0) * 90];
+    }
+    return out;
+  }
+
+  /// Runs the job. Returns false when the user cancelled it.
+  Future<bool> run(L10n l) async {
+    stage = Stage.processing;
+    progress = 0;
+    error = null;
+    notifyListeners();
+    final props = {'tool_id': tool.id, if (options['mode'] case final String m) 'mode': m};
+    analytics.log('process_start', props);
+    try {
+      final done = await engine.run(
+        tool: tool.id,
+        inputs: files,
+        options: jobOptions(l),
+        notice: tool.busy(l),
+        l10n: l,
+        onStarted: (id) => _jobId = id,
+        onProgress: (v) {
+          progress = v;
+          notifyListeners();
+        },
+      );
+      if (_disposed) return true;
+      result = done;
+      analytics.log('process_success', {
+        ...props,
+        'ms': done.duration.inMilliseconds,
+        'in': Analytics.sizeBucket(totalBytes),
+        'out': Analytics.sizeBucket(done.outputs.fold(0, (a, f) => a + f.size)),
+        'engine': 'L',
+      });
+      await onSuccess?.call(files, done);
+      stage = Stage.success;
+    } on EngineError catch (e) {
+      if (e.code == 'E_CANCELLED') {
+        analytics.log('process_cancel', {'tool_id': tool.id});
+        stage = Stage.configuring;
+        notifyListeners();
+        return false;
+      }
+      analytics.log('process_error', {'tool_id': tool.id, 'code': e.code});
+      error = e;
+      stage = Stage.error;
+    } finally {
+      _jobId = null;
+    }
+    notifyListeners();
+    return true;
+  }
+
+  void cancel() {
+    if (_jobId case final id?) engine.cancel(id);
+  }
+
+  void backToOptions() {
+    stage = Stage.configuring;
+    notifyListeners();
+  }
+
+  void restart() {
+    files.clear();
+    turns.clear();
+    pages = [];
+    customName = null;
+    result = null;
+    session?.dispose();
+    session = null;
+    for (final k in ['selected', 'ranges_text', 'width', 'height', 'crop', 'rotate', 'strokes', 'mask']) {
+      if (options.containsKey(k)) {
+        options[k] = k == 'selected'
+            ? <int>{}
+            : k == 'ranges_text'
+            ? ''
+            : null;
+      }
+    }
+    stage = Stage.idle;
+    notifyListeners();
+  }
+
+  /// Private mode: the result goes as soon as the user leaves.
+  void discardResult() {
+    final dir = result?.dir;
+    if (dir != null && Directory(dir).existsSync()) Directory(dir).deleteSync(recursive: true);
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    session?.dispose();
+    super.dispose();
+  }
+}

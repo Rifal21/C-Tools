@@ -1,0 +1,233 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:ctool/app.dart';
+import 'package:ctool/core/store.dart';
+import 'package:ctool/registry/tools.dart';
+import 'package:ctool/features/flow/result_view.dart';
+import 'package:ctool/widgets/common.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'fakes.dart';
+
+class _Settings extends SettingsNotifier {
+  _Settings(super.initial);
+  @override
+  Future<void> set(Map<String, String> changes) async => state = Settings({...state.values, ...changes});
+}
+
+class _History extends HistoryNotifier {
+  @override
+  Future<List<HistoryEntry>> build() async => const [];
+  @override
+  Future<void> add(toolId, inputs, result) async {}
+}
+
+class _Favorites extends FavoritesNotifier {
+  @override
+  Future<Set<String>> build() async => {'img.remove_bg'};
+}
+
+/// Set SHOTS to a folder to keep a picture of every screen.
+final _shots = Platform.environment['SHOTS'];
+
+void main() {
+  setUpAll(() async {
+    Future<void> load(String family, List<String> files) async {
+      final loader = FontLoader(family);
+      for (final f in files) {
+        loader.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
+      }
+      await loader.load();
+    }
+
+    await load('Gabarito', ['assets/fonts/Gabarito-600.ttf', 'assets/fonts/Gabarito-800.ttf']);
+    await load('PlusJakartaSans', [
+      for (final w in [400, 600, 700]) 'assets/fonts/PlusJakartaSans-$w.ttf',
+    ]);
+    final icons = File(
+      '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    );
+    if (icons.existsSync()) await load('MaterialIcons', [icons.path]);
+  });
+
+  for (final (label, size, theme, scale, locale) in [
+    ('light', const Size(360, 760), 'light', 1.0, 'id'),
+    ('dark', const Size(400, 860), 'dark', 1.0, 'en'),
+    ('bigtext', const Size(320, 600), 'light', 2.0, 'id'),
+    ('tablet', const Size(800, 1180), 'light', 1.0, 'id'),
+  ]) {
+    group(label, () {
+      late FakeEngine engine;
+
+      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = ''}) async {
+        tester.view.physicalSize = size * 2;
+        tester.view.devicePixelRatio = 2;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        engine = FakeEngine();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              engineProvider.overrideWithValue(engine),
+              settingsProvider.overrideWith(
+                () => _Settings({if (onboarded) 'onboarded': '1', 'theme': theme, 'locale': locale, 'recent': recent}),
+              ),
+              historyProvider.overrideWith(_History.new),
+              favoritesProvider.overrideWith(_Favorites.new),
+            ],
+            child: const RepaintBoundary(child: CToolApp()),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> shot(WidgetTester tester, String name) async {
+        expect(tester.takeException(), isNull, reason: name);
+        if (_shots == null) return;
+        await tester.runAsync(() async {
+          final box = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+          final image = await box.toImage(pixelRatio: 1.5);
+          final data = await image.toByteData(format: ui.ImageByteFormat.png);
+          File('$_shots/$label-$name.png')
+            ..parent.createSync(recursive: true)
+            ..writeAsBytesSync(data!.buffer.asUint8List());
+        });
+      }
+
+      Future<void> openTool(WidgetTester tester, String id) async {
+        final l = toolById(id)!;
+        final tile = find.byWidgetPredicate(
+          (w) => w.key == null && w.runtimeType.toString() == 'ToolTile' && (w as dynamic).tool == l,
+        );
+        await tester.scrollUntilVisible(tile, 120, scrollable: find.byType(Scrollable).first);
+        await tester.ensureVisible(tile);
+        await tester.pumpAndSettle();
+        await tester.tap(tile);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> tapFirst(WidgetTester tester, Finder f) async {
+        await tester.ensureVisible(f.first);
+        await tester.pumpAndSettle();
+        await tester.tap(f.first);
+      }
+
+      testWidgets('onboarding', (tester) async {
+        await open(tester, onboarded: false);
+        await shot(tester, '01-onboard1');
+        await tester.tap(find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await shot(tester, '02-onboard2');
+        await tester.tap(find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await shot(tester, '03-onboard3');
+        await tester.tap(find.byType(TextButton));
+        await tester.pumpAndSettle();
+        expect(find.text('by fkstudio it solution'), findsWidgets);
+      });
+
+      testWidgets('home, search, files and settings', (tester) async {
+        await open(tester, recent: 'doc.merge_pdf,doc.compress_pdf');
+        await shot(tester, '10-home');
+        await tester.drag(find.byType(ListView).first, const Offset(0, -620));
+        await tester.pumpAndSettle();
+        await shot(tester, '11-home-down');
+        await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).first, 'jpg');
+        await tester.pumpAndSettle();
+        await shot(tester, '12-search');
+        await tester.enterText(find.byType(TextField).first, 'zzz');
+        await tester.pumpAndSettle();
+        await shot(tester, '13-search-empty');
+        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.tap(find.byIcon(Icons.folder_rounded));
+        await tester.pumpAndSettle();
+        await shot(tester, '14-files');
+        await tester.tap(find.byIcon(Icons.tune_rounded));
+        await tester.pumpAndSettle();
+        await shot(tester, '15-settings');
+      });
+
+      testWidgets('merge, from picking to result', (tester) async {
+        await open(tester);
+        await openTool(tester, 'doc.merge_pdf');
+        await shot(tester, '20-start');
+        engine.picks = [
+          pdf('Surat Lamaran Kerja 2026.pdf', 2),
+          pdf('CV.pdf', 3),
+          pdf('Ijazah dan transkrip nilai lengkap.pdf', 12),
+        ];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await shot(tester, '21-setup');
+        engine.hold = Completer();
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 700));
+        await shot(tester, '22-busy');
+        engine.hold!.complete();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 80));
+        }
+        await shot(tester, '23-done-mid');
+        await tester.pumpAndSettle();
+        await shot(tester, '24-done');
+        expect(find.byType(ResultView), findsOneWidget);
+      });
+
+      testWidgets('compress to a target that cannot be reached', (tester) async {
+        await open(tester);
+        await openTool(tester, 'doc.compress_pdf');
+        await shot(tester, '30-start');
+        engine.picks = [pdf('Berkas CPNS.pdf', 8, size: 9 << 20)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byType(Choice));
+        await tester.pumpAndSettle();
+        await shot(tester, '31-setup');
+        engine.extra = {'target_missed': true, 'target': 200 * 1024};
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        await shot(tester, '32-done');
+      });
+
+      testWidgets('split, organize, resize and convert panels', (tester) async {
+        for (final (id, n) in [
+          ('doc.split_pdf', 40),
+          ('doc.organize_pdf', 41),
+          ('doc.image_to_pdf', 42),
+          ('img.resize', 43),
+          ('img.convert', 44),
+          ('img.compress', 45),
+          ('doc.pdf_to_image', 46),
+        ]) {
+          await open(tester);
+          await openTool(tester, id);
+          final image = toolById(id)!.inputs.contains(pdf('x', 1).kind) == false;
+          engine.picks = [if (image) photo('IMG_20261215.jpg') else pdf('Laporan.pdf', 7)];
+          await tapFirst(tester, find.byType(BigButton));
+          await tester.pumpAndSettle();
+          if (id == 'doc.organize_pdf') {
+            await tester.tap(find.text('2'));
+            await tester.pumpAndSettle();
+            await tester.tap(find.byIcon(Icons.rotate_90_degrees_cw_rounded));
+            await tester.pumpAndSettle();
+          }
+          await shot(tester, '$n-${id.split('.').last}');
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    });
+  }
+}
