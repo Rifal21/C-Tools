@@ -67,7 +67,7 @@ class EngineTest {
     private var counter = 0
     private fun job(inputs: List<File>, options: Map<String, Any?>, onProgress: (Double) -> Unit = {}) = JobContext(
         context, "t-${System.nanoTime()}-${counter++}", inputs.map { InputFile(it.path, it.name) },
-        mapOf("name" to "hasil") + options, onProgress,
+        mapOf("name" to "hasil") + options, null, onProgress,
     )
 
     /** Photo-like: smooth gradients, shapes and sensor noise. */
@@ -604,14 +604,14 @@ class EngineTest {
         assertTrue(t, t.contains("Rina Wati") && t.contains("Hormat saya") && t.contains("Lamaran kerja"))
         assertTrue("long letters continue on a new page", pages(letter.single()) >= 2)
         val item = mapOf("title" to "Kasir", "place" to "Toko Jaya", "period" to "2023 - 2025", "lines" to listOf("Melayani pelanggan", long))
-        for (template in listOf("plain", "side")) {
+        for (template in listOf("plain", "side", "band", "timeline", "classic")) {
             val (cv, _) = run("job.cv", emptyList(), mapOf(
                 "template" to template, "accent" to Color.rgb(107, 166, 255), "full_name" to "Rina Wati", "headline" to "Akuntansi", "contact_title" to "Kontak",
                 "contacts" to listOf("0812", "rina@contoh.id"), "photo" to jpeg("f.jpg", 600, 800).path,
                 "sections" to listOf(mapOf("title" to "Pengalaman kerja", "items" to List(6) { item }), mapOf("title" to "Keahlian", "text" to "Excel", "side" to true)),
             ))
             val c = text(cv.single())
-            assertTrue("$template: $c", listOf("Rina Wati", "Toko Jaya", "2023 - 2025", "Excel", "rina@contoh.id").all { it in c })
+            assertTrue("$template: $c", listOf("Rina Wati", "Toko Jaya", "2023 - 2025", "Excel", "rina@contoh.id").all { c.contains(it, ignoreCase = true) })
             assertTrue(pages(cv.single()) >= 2)
         }
     }
@@ -720,5 +720,18 @@ class EngineTest {
         val (read, readExtra) = run("doc.pdf_to_word", listOf(scan), mapOf("name" to "scan"))
         assertTrue(words(read.single()), words(read.single()).contains("Dokumen"))
         assertEquals(true, readExtra["scanned"])
+    }
+
+    @Test
+    fun batchesNameEachResultAndSurviveABadFile() {
+        val broken = File(dir, "rusak.pdf").also { it.writeText("bukan pdf") }
+        val (out, extra) = run("doc.compress_pdf", listOf(textPdf("a.pdf", 2, "AAA"), broken, textPdf("b.pdf", 3, "BBB")), mapOf("mode" to "medium"))
+        assertEquals(listOf("a_hasil.pdf", "b_hasil.pdf"), out.map { it.name })
+        assertEquals(3, pages(out[1]))
+        assertEquals(listOf("rusak.pdf"), extra["failed"])
+        val (photos, _) = run("img.compress", List(3) { jpeg("f$it.jpg", 1600, 1200) }, mapOf("mode" to "target", "target_kb" to 60.0))
+        assertEquals(3, photos.size)
+        assertTrue(photos.all { it.length() <= 60 * 1024 })
+        assertTrue(code { run("doc.compress_pdf", listOf(broken, broken), mapOf("mode" to "medium")) } != "none")
     }
 }

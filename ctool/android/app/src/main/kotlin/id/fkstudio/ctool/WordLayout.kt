@@ -83,8 +83,8 @@ class Document(val w: Double, val h: Double, val area: Box, val sections: List<S
 class Line(val glyphs: List<Glyph>) {
     var rule: Rule? = null
     var shade = -1
-    val style = glyphs.filter { !it.blank }.groupingBy { it.style.copy(bold = false, italic = false, color = 0, underline = false, shift = 0) }.eachCount().maxBy { it.value }.key
-    val size get() = style.size
+    /** The size most of its letters have. */
+    val size = glyphs.filter { !it.blank }.groupingBy { it.style.size }.eachCount().maxBy { it.value }.key
     val x0 = glyphs.first { !it.blank }.x0
     val x1 = glyphs.last { !it.blank }.x1
     val base = glyphs.filter { !it.blank && it.style.shift == 0 }.map { it.base }.ifEmpty { listOf(glyphs.first { !it.blank }.base) }.let { it.sorted()[it.size / 2] }
@@ -252,6 +252,29 @@ class WordLayout(private val pages: List<PageContent>) {
 
     // Letters to lines
 
+    /** Letters on one line, with its measures kept up to date instead of worked out again and again. */
+    private class Row(val glyphs: MutableList<Glyph>) {
+        var size = 0.0
+        var x0 = Double.MAX_VALUE
+        var x1 = -Double.MAX_VALUE
+        val base = glyphs.first { !it.blank }.base
+
+        init {
+            glyphs.forEach(::measure)
+        }
+
+        private fun measure(g: Glyph) {
+            if (!g.blank && g.style.size > size) size = g.style.size
+            if (g.x0 < x0) x0 = g.x0
+            if (g.x1 > x1) x1 = g.x1
+        }
+
+        fun add(other: Row) {
+            glyphs += other.glyphs
+            other.glyphs.forEach(::measure)
+        }
+    }
+
     private fun lines(glyphs: List<Glyph>): List<Line> {
         val sorted = glyphs.sortedBy { it.order }
         val runs = mutableListOf<MutableList<Glyph>>()
@@ -261,31 +284,35 @@ class WordLayout(private val pages: List<PageContent>) {
             if (last != null && abs(g.base - last.base) < size * 0.08 && g.x0 - last.x1 in -0.5 * size..(if (last.blank || g.blank) 3.2 else 0.9) * size) runs.last() += g
             else runs += mutableListOf(g)
         }
-        val solid = runs.filter { r -> r.any { !it.blank } }
-        fun size(r: List<Glyph>) = r.filter { !it.blank }.maxOf { it.style.size }
+        val solid = runs.filter { r -> r.any { !it.blank } }.map { Row(it) }
         // Big letters first, so small raised or lowered ones find a line to belong to.
-        val rows = mutableListOf<MutableList<Glyph>>()
-        val median = solid.map { size(it) }.sorted().let { if (it.isEmpty()) 10.0 else it[it.size / 2] }
-        for (run in solid.sortedWith(compareBy({ if (size(it) < median * 0.9) 1 else 0 }, { it.first().x0 }))) {
-            val s = size(run)
-            val x0 = run.first().x0
-            val x1 = run.last().x1
-            val host = rows.filter { row ->
-                val rs = size(row)
-                val d = abs(row.first { !it.blank }.base - run.first().base)
-                val near = x0 - row.maxOf { it.x1 } in -0.6 * rs..0.6 * rs || row.minOf { it.x0 } - x1 in -0.6 * rs..0.6 * rs ||
-                    (x0 >= row.minOf { it.x0 } - 1 && x1 <= row.maxOf { it.x1 } + 1)
+        val rows = mutableListOf<Row>()
+        val median = solid.map { it.size }.sorted().let { if (it.isEmpty()) 10.0 else it[it.size / 2] }
+        for (run in solid.sortedWith(compareBy({ if (it.size < median * 0.9) 1 else 0 }, { it.glyphs.first().x0 }))) {
+            val s = run.size
+            val x0 = run.glyphs.first().x0
+            val x1 = run.glyphs.last().x1
+            var host: Row? = null
+            var distance = Double.MAX_VALUE
+            for (row in rows) {
+                val d = abs(row.base - run.base)
+                val rs = row.size
+                if (d >= distance || d >= rs * 0.62) continue
+                val near = x0 - row.x1 in -0.6 * rs..0.6 * rs || row.x0 - x1 in -0.6 * rs..0.6 * rs || x0 >= row.x0 - 1 && x1 <= row.x1 + 1
                 // A raised or lowered letter has a place of its own; a small line under a big title does not.
-                near && (d < rs * 0.12 || s < rs * 0.87 && d < rs * 0.62 && row.none { !it.blank && it.cx > x0 && it.cx < x1 })
-            }.minByOrNull { row -> abs(row.first { !it.blank }.base - run.first().base) }
-            if (host == null) rows += run.toMutableList() else {
-                val rs = size(host)
-                val d = host.first { !it.blank }.base - run.first().base
-                if (s < rs * 0.87 && abs(d) > rs * 0.1) for (g in run) g.style = g.style.copy(shift = if (d > 0) 1 else -1, size = rs)
-                host += run
+                if (near && (d < rs * 0.12 || s < rs * 0.87 && row.glyphs.none { !it.blank && it.cx > x0 && it.cx < x1 })) {
+                    host = row
+                    distance = d
+                }
+            }
+            if (host == null) rows += run else {
+                val rs = host.size
+                val d = host.base - run.base
+                if (s < rs * 0.87 && abs(d) > rs * 0.1) for (g in run.glyphs) g.style = g.style.copy(shift = if (d > 0) 1 else -1, size = rs)
+                host.add(run)
             }
         }
-        return rows.map { Line(it.sortedBy { g -> g.x0 }) }.sortedWith(compareBy({ it.base }, { it.x0 }))
+        return rows.map { row -> Line(row.glyphs.sortedBy { it.x0 }) }.sortedWith(compareBy({ it.base }, { it.x0 }))
     }
 
     /** Lines that share a baseline, left to right. */
@@ -837,8 +864,9 @@ class WordLayout(private val pages: List<PageContent>) {
         val tall = g.rules.filter { !it.flat }
         fun right(c: Int, r: Int) = tall.any { abs(it.box.cx - g.xs[c + 1]) < 3.2 && it.box.t < (g.ys[r] + g.ys[r + 1]) / 2 && it.box.b > (g.ys[r] + g.ys[r + 1]) / 2 }
         fun under(c: Int, r: Int) = flat.any { abs(it.box.cy - g.ys[r + 1]) < 3.2 && it.box.l < (g.xs[c] + g.xs[c + 1]) / 2 && it.box.r > (g.xs[c] + g.xs[c + 1]) / 2 }
-        val within = page.glyphs.filter { !it.blank && g.box.has(it.cx, it.cy) }
-        val pad = within.minOfOrNull { t ->
+        // Looked up once here, not once for every cell.
+        val inside = page.glyphs.filter { g.box.grow(1.0).has(it.cx, it.cy) }
+        val pad = inside.filter { !it.blank && g.box.has(it.cx, it.cy) }.minOfOrNull { t ->
             min(g.xs.filter { it <= t.cx }.maxOrNull()?.let { t.x0 - it } ?: PAD, g.xs.filter { it >= t.cx }.minOrNull()?.let { it - t.x1 } ?: PAD)
         }?.let { (it - 0.3).coerceIn(0.0, PAD) } ?: PAD
         val used = Array(rows) { BooleanArray(cols) }
@@ -855,7 +883,7 @@ class WordLayout(private val pages: List<PageContent>) {
             cell.edges[1] = if (r == 0) flat.any { abs(it.box.cy - g.ys[0]) < 3.2 && it.box.l < cell.box.cx && it.box.r > cell.box.cx } else under(c, r - 1)
             cell.edges[2] = right(c + cw - 1, r)
             cell.edges[3] = under(c, r + ch - 1)
-            fillCell(cell, page, pad)
+            fillCell(cell, page, inside, pad)
             cells += cell
         }
         return Table(g.xs.zipWithNext { a, b -> b - a }, g.ys.zipWithNext { a, b -> b - a }, cells).also {
@@ -864,8 +892,8 @@ class WordLayout(private val pages: List<PageContent>) {
         }
     }
 
-    private fun fillCell(cell: Cell, page: PageContent, pad: Double) {
-        val lines = lines(page.glyphs.filter { cell.box.has(it.cx, it.cy) })
+    private fun fillCell(cell: Cell, page: PageContent, glyphs: List<Glyph>, pad: Double) {
+        val lines = lines(glyphs.filter { cell.box.has(it.cx, it.cy) })
         page.fills.lastOrNull { it.color != WordReader.WHITE && it.box.clip(cell.box).let { c -> c.w > cell.box.w * 0.8 && c.h > cell.box.h * 0.8 } }?.let { cell.fill = it.color }
         val pictures = page.images.filter { it.within(cell.box.grow(2.0)) && it.w > 8 && it.h > 8 }
         val inner = Box(cell.box.l + pad, cell.box.t, cell.box.r - pad, cell.box.b)

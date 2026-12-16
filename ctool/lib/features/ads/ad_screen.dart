@@ -26,7 +26,7 @@ bool alwaysHeavy(Tool tool) => tool.id == 'doc.pdf_to_word';
 
 /// The work a free user pays for with a few seconds of attention. Everything else stays free of ads.
 bool heavyWork(Tool tool, List<PickedFile> files, Map<String, Object?> options) => switch (tool.id) {
-  _ when alwaysHeavy(tool) => true,
+  _ when alwaysHeavy(tool) || tool.batch && files.length > 1 => true,
   'doc.pdf_to_image' => options['dpi'] == '300',
   'med.compress_video' => options['mode'] == '1080',
   // Pages caught by the scanner arrive one by one, not as a batch.

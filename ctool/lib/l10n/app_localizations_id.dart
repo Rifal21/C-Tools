@@ -2059,7 +2059,7 @@ class L10nId extends L10n {
   String get proMany => 'Banyak file sekaligus';
 
   @override
-  String get proManyHint => 'Lebih dari 10 file sekali proses, tanpa iklan.';
+  String get proManyHint => 'Sampai 20 PDF atau foto dalam sekali proses.';
 
   @override
   String proPhones(int count) {
@@ -2292,4 +2292,55 @@ class L10nId extends L10n {
   @override
   String get ad3Body =>
       'Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang.';
+
+  @override
+  String batchDo(String action, int count) {
+    return '$action, $count file';
+  }
+
+  @override
+  String batchFailed(int count, String names) {
+    return '$count file tidak bisa diproses: $names';
+  }
+
+  @override
+  String get ltBand => 'Pita warna';
+
+  @override
+  String get ltBandHint => 'Nama dan foto menonjol di bagian atas.';
+
+  @override
+  String get ltTimeline => 'Garis waktu';
+
+  @override
+  String get ltTimelineHint =>
+      'Tahun di kiri, jadi perjalanan kariermu mudah diikuti.';
+
+  @override
+  String get ltClassic => 'Klasik formal';
+
+  @override
+  String get ltClassicHint =>
+      'Hitam putih dan huruf resmi, cocok untuk instansi dan perbankan.';
+
+  @override
+  String get ltLetterPlain => 'Resmi biasa';
+
+  @override
+  String get ltLetterPlainHint =>
+      'Bentuk yang paling umum diterima perusahaan.';
+
+  @override
+  String get ltModern => 'Modern';
+
+  @override
+  String get ltModernHint =>
+      'Nama dan kontakmu jadi kop surat, dengan garis warna pilihanmu.';
+
+  @override
+  String get proLooks => 'Tampilan CV dan surat khusus';
+
+  @override
+  String get proLooksHint =>
+      'Pita warna, Garis waktu, Klasik formal, dan surat Modern.';
 }

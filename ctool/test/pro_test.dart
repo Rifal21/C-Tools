@@ -115,6 +115,11 @@ void main() {
     expect(heavy('doc.image_to_pdf', files: 10), isFalse);
     expect(heavy('doc.scan', files: 30), isFalse);
     expect(heavy('doc.compress_pdf', options: {'mode': 'target'}), isFalse);
+    // One at a time stays free; several in one go is the Pro part.
+    for (final id in ['doc.compress_pdf', 'img.compress', 'img.convert']) {
+      expect(heavy(id), isFalse, reason: id);
+      expect(heavy(id, files: 2), isTrue, reason: id);
+    }
   });
 
   test('checks emails and writes rupiah', () {

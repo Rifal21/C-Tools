@@ -216,6 +216,11 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                         (_flag('scanned'), l.wordScanned),
                       ])
                         if (on) Padding(padding: const EdgeInsets.only(bottom: 12), child: Notice(text)),
+                      if (widget.extra['failed'] case final List<Object?> names when names.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Notice(l.batchFailed(names.length, names.join(', ')), icon: Icons.warning_amber_rounded),
+                        ),
                       if (_flag('target_missed'))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),

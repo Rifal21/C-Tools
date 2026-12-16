@@ -174,10 +174,12 @@ final List<Tool> allTools = [
     title: (l) => l.toolWord,
     tagline: (l) => l.toolWordTag,
     busy: (l) => l.toolWordBusy,
-    action: (l, _, _) => l.toolWordDo,
+    action: (l, n, _) => n > 1 ? l.batchDo(l.toolWordDo, n) : l.toolWordDo,
     keywords: ['word', 'docx', 'doc', 'edit', 'ubah', 'ketik', 'pdf ke word', 'skripsi', 'convert', 'office'],
     inputs: _pdf,
     outputs: {FileKind.word},
+    batch: true,
+    maxPro: 20,
   ),
   Tool(
     id: 'doc.compress_pdf',
@@ -188,10 +190,12 @@ final List<Tool> allTools = [
     title: (l) => l.toolCompressPdf,
     tagline: (l) => l.toolCompressPdfTag,
     busy: (l) => l.toolCompressPdfBusy,
-    action: (l, _, _) => l.toolCompressPdfDo,
+    action: (l, n, _) => n > 1 ? l.batchDo(l.toolCompressPdfDo, n) : l.toolCompressPdfDo,
     keywords: ['kompres', 'kecilkan', 'perkecil', 'ukuran', 'kb', 'mb', 'compress', 'shrink', 'reduce', 'size', 'portal', 'cpns'],
     inputs: _pdf,
     outputs: _pdf,
+    batch: true,
+    maxPro: 20,
     chainTo: ['doc.merge_pdf', 'doc.split_pdf', 'doc.pdf_to_image'],
   ),
   Tool(
@@ -406,10 +410,12 @@ final List<Tool> allTools = [
     title: (l) => l.toolCompressImg,
     tagline: (l) => l.toolCompressImgTag,
     busy: (l) => l.toolCompressImgBusy,
-    action: (l, _, _) => l.toolCompressImgDo,
+    action: (l, n, _) => n > 1 ? l.batchDo(l.toolCompressImgDo, n) : l.toolCompressImgDo,
     keywords: ['kompres', 'kecilkan', 'foto', 'kb', 'compress', 'shrink', 'photo', 'size', 'ukuran', 'jpg'],
     inputs: _image,
     outputs: _image,
+    batch: true,
+    maxPro: 20,
     chainTo: ['img.resize', 'img.convert', 'doc.image_to_pdf'],
   ),
   Tool(
@@ -455,10 +461,15 @@ final List<Tool> allTools = [
     title: (l) => l.toolConvert,
     tagline: (l) => l.toolConvertTag,
     busy: (l) => l.toolConvertBusy,
-    action: (l, _, o) => l.toolConvertDo(_formatName('${o['format']}')),
+    action: (l, n, o) {
+      final label = l.toolConvertDo(_formatName('${o['format']}'));
+      return n > 1 ? l.batchDo(label, n) : label;
+    },
     keywords: ['konversi', 'ubah', 'jpg', 'png', 'webp', 'heic', 'bmp', 'gif', 'convert', 'format'],
     inputs: _image,
     outputs: _image,
+    batch: true,
+    maxPro: 20,
     options: [
       ChoiceOption(
         key: 'format',

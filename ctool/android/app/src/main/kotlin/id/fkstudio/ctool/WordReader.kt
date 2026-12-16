@@ -44,7 +44,7 @@ data class TextStyle(
 )
 
 class Glyph(val text: String, val x0: Double, val x1: Double, val base: Double, var style: TextStyle, val order: Int) {
-    val blank get() = text.isBlank()
+    val blank = text.isBlank()
     val cx get() = (x0 + x1) / 2
     val cy get() = base - style.size * 0.3
 }
@@ -76,6 +76,7 @@ class WordReader(private val page: PDPage) : PDFGraphicsStreamEngine(page) {
     private val sheet = Box(0.0, 0.0, out.w, out.h)
 
     private var style = TextStyle("", 0.0)
+    private val looks = java.util.IdentityHashMap<PDFont, TextStyle>()
     private var order = 0
     private val clips = ArrayDeque<Box>()
     private var clip = sheet
@@ -136,9 +137,11 @@ class WordReader(private val page: PDPage) : PDFGraphicsStreamEngine(page) {
         if (a[0] < -2 || a[0] > out.w + 2 || a[1] < -2 || a[1] > out.h + 2) return
         val state = graphicsState
         val color = if (state.textState.renderingMode == RenderingMode.STROKE) rgb(state.strokingColor) else rgb(state.nonStrokingColor)
-        val fresh = TextStyle(FontNames.family(font), size, FontNames.bold(font), FontNames.italic(font), color)
+        val look = looks.getOrPut(font) { TextStyle(FontNames.family(font), 0.0, FontNames.bold(font), FontNames.italic(font)) }
+        val fresh = if (style.size == size && style.color == color && style.family == look.family && style.bold == look.bold && style.italic == look.italic) style
+        else look.copy(size = size, color = color)
         // A long document has hundreds of thousands of letters in a handful of styles.
-        val style = if (fresh == style) style else fresh.also { style = it }
+        val style = fresh.also { style = it }
         // Some programs fake bold by printing a letter twice, a hair apart.
         val twin = twin(text, a, size)
         if (twin != null) {

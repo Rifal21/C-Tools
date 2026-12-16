@@ -296,7 +296,7 @@ void main() {
     });
 
     test('a single-file tool replaces its file instead of stacking', () {
-      final f = flow('img.compress')
+      final f = flow('doc.split_pdf')
         ..addFiles([photo('a.jpg')])
         ..addFiles([photo('b.jpg')]);
       expect(f.files.single.name, 'b.jpg');

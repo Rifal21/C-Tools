@@ -1,5 +1,10 @@
 /// Everything the form remembers, and the letters written from it.
 class LetterProfile {
+  static const templates = ['plain', 'side', 'band', 'timeline', 'classic'];
+
+  /// Looks that wear the PRO badge.
+  static const proLooks = {'band', 'timeline', 'classic', 'modern'};
+
   LetterProfile([Map<String, Object?>? json]) {
     if (json == null) return;
     for (final k in fields.keys.toList()) {
@@ -8,7 +13,8 @@ class LetterProfile {
     work = _entries(json['work']);
     school = _entries(json['school']);
     skilled = json['skilled'] == true;
-    template = json['template'] == 'side' ? 'side' : 'plain';
+    template = templates.contains(json['template']) ? json['template']! as String : 'plain';
+    style = json['style'] == 'modern' ? 'modern' : 'plain';
     accent = (json['accent'] as num?)?.toInt() ?? accent;
     attachments = [if (json['attachments'] case final List<Object?> a) ...a.whereType<String>()];
   }
@@ -24,7 +30,7 @@ class LetterProfile {
   /// Each entry: title, place, period, lines.
   List<Map<String, String>> work = [], school = [];
   bool skilled = false;
-  String template = 'plain';
+  String template = 'plain', style = 'plain';
   int accent = 0xFF6BA6FF;
   List<String> attachments = [];
 
@@ -41,6 +47,7 @@ class LetterProfile {
     'school': school,
     'skilled': skilled,
     'template': template,
+    'style': style,
     'accent': accent,
     'attachments': attachments,
   };

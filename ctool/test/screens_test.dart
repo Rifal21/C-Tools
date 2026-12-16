@@ -11,6 +11,7 @@ import 'package:ctool/registry/tools.dart';
 import 'package:ctool/core/engine.dart';
 import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/result_view.dart';
+import 'package:ctool/features/letter/look_card.dart';
 import 'package:ctool/features/pro/pro_screen.dart';
 import 'package:ctool/widgets/common.dart';
 import 'package:flutter/material.dart';
@@ -374,6 +375,54 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await tester.pumpAndSettle();
         expect(engine.lastOptions, isNotNull);
+      });
+
+      testWidgets('several files at once, and looks for CVs', (tester) async {
+        await open(tester);
+        engine.outputs = [for (final n in ['a', 'b']) OutputFile(path: '/out/x/${n}_hasil.pdf', name: '${n}_hasil.pdf', size: 90000)];
+        engine.extra = {
+          'failed': ['rusak.pdf'],
+        };
+        await openTool(tester, 'doc.compress_pdf');
+        engine.picks = [pdf('a.pdf', 2)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        expect(find.descendant(of: find.byType(BigButton), matching: find.text('PRO')), findsNothing);
+        engine.picks = [pdf('b.pdf', 3), pdf('rusak.pdf', 1)];
+        await tapFirst(tester, find.byIcon(Icons.add_rounded));
+        await tester.pumpAndSettle();
+        expect(find.descendant(of: find.byType(BigButton), matching: find.text('PRO')), findsOneWidget);
+        await shot(tester, '90-batch');
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byIcon(Icons.play_arrow_rounded));
+        for (var i = 0; i < 90; i++) {
+          await tester.pump(const Duration(milliseconds: 250));
+        }
+        await tester.tap(find.descendant(of: find.byType(AdScreen), matching: find.byType(BigButton)).last);
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(find.byType(ResultView), findsOneWidget);
+        // 293 KB each for the two that worked, against 176 KB of results.
+        expect(find.textContaining('70%'), findsOneWidget);
+        await shot(tester, '91-batch-done');
+
+        await tester.pumpWidget(const SizedBox());
+        await open(tester);
+        await openTool(tester, 'job.letter');
+        await tester.tap(find.byType(Choice).at(1));
+        await tester.pumpAndSettle();
+        final looks = find.byType(LookCard, skipOffstage: false);
+        for (var i = 0; i < 30 && find.byType(LookCard).evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(looks.at(3));
+        await tester.pumpAndSettle();
+        await tester.tap(looks.at(3));
+        await tester.pumpAndSettle();
+        await shot(tester, '92-looks');
+        expect(find.descendant(of: find.byType(BigButton).last, matching: find.text('PRO')), findsOneWidget);
       });
 
       testWidgets('Pro: offer, pay, wait and own', (tester) async {

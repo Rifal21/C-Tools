@@ -3898,7 +3898,7 @@ abstract class L10n {
   /// No description provided for @proManyHint.
   ///
   /// In id, this message translates to:
-  /// **'Lebih dari 10 file sekali proses, tanpa iklan.'**
+  /// **'Sampai 20 PDF atau foto dalam sekali proses.'**
   String get proManyHint;
 
   /// No description provided for @proPhones.
@@ -4302,6 +4302,90 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang.'**
   String get ad3Body;
+
+  /// No description provided for @batchDo.
+  ///
+  /// In id, this message translates to:
+  /// **'{action}, {count} file'**
+  String batchDo(String action, int count);
+
+  /// No description provided for @batchFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} file tidak bisa diproses: {names}'**
+  String batchFailed(int count, String names);
+
+  /// No description provided for @ltBand.
+  ///
+  /// In id, this message translates to:
+  /// **'Pita warna'**
+  String get ltBand;
+
+  /// No description provided for @ltBandHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama dan foto menonjol di bagian atas.'**
+  String get ltBandHint;
+
+  /// No description provided for @ltTimeline.
+  ///
+  /// In id, this message translates to:
+  /// **'Garis waktu'**
+  String get ltTimeline;
+
+  /// No description provided for @ltTimelineHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tahun di kiri, jadi perjalanan kariermu mudah diikuti.'**
+  String get ltTimelineHint;
+
+  /// No description provided for @ltClassic.
+  ///
+  /// In id, this message translates to:
+  /// **'Klasik formal'**
+  String get ltClassic;
+
+  /// No description provided for @ltClassicHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitam putih dan huruf resmi, cocok untuk instansi dan perbankan.'**
+  String get ltClassicHint;
+
+  /// No description provided for @ltLetterPlain.
+  ///
+  /// In id, this message translates to:
+  /// **'Resmi biasa'**
+  String get ltLetterPlain;
+
+  /// No description provided for @ltLetterPlainHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk yang paling umum diterima perusahaan.'**
+  String get ltLetterPlainHint;
+
+  /// No description provided for @ltModern.
+  ///
+  /// In id, this message translates to:
+  /// **'Modern'**
+  String get ltModern;
+
+  /// No description provided for @ltModernHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama dan kontakmu jadi kop surat, dengan garis warna pilihanmu.'**
+  String get ltModernHint;
+
+  /// No description provided for @proLooks.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilan CV dan surat khusus'**
+  String get proLooks;
+
+  /// No description provided for @proLooksHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pita warna, Garis waktu, Klasik formal, dan surat Modern.'**
+  String get proLooksHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

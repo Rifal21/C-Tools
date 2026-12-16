@@ -953,7 +953,7 @@
   "proQuality": "Kualitas tinggi",
   "proQualityHint": "Background HD, video 1080p, dan gambar 300 DPI tanpa iklan.",
   "proMany": "Banyak file sekaligus",
-  "proManyHint": "Lebih dari 10 file sekali proses, tanpa iklan.",
+  "proManyHint": "Sampai 20 PDF atau foto dalam sekali proses.",
   "proPhones": "Bisa dipakai di {count} HP milikmu.",
   "@proPhones": {
     "placeholders": {
@@ -1072,5 +1072,39 @@
   "ad2Step3": "Bayar DP dulu atau langsung lunas",
   "ad2Step4": "Pantau pengerjaannya dari akunmu",
   "ad3Title": "Butuh yang lebih khusus?",
-  "ad3Body": "Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang."
+  "ad3Body": "Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang.",
+  "batchDo": "{action}, {count} file",
+  "@batchDo": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchFailed": "{count} file tidak bisa diproses: {names}",
+  "@batchFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ltBand": "Pita warna",
+  "ltBandHint": "Nama dan foto menonjol di bagian atas.",
+  "ltTimeline": "Garis waktu",
+  "ltTimelineHint": "Tahun di kiri, jadi perjalanan kariermu mudah diikuti.",
+  "ltClassic": "Klasik formal",
+  "ltClassicHint": "Hitam putih dan huruf resmi, cocok untuk instansi dan perbankan.",
+  "ltLetterPlain": "Resmi biasa",
+  "ltLetterPlainHint": "Bentuk yang paling umum diterima perusahaan.",
+  "ltModern": "Modern",
+  "ltModernHint": "Nama dan kontakmu jadi kop surat, dengan garis warna pilihanmu.",
+  "proLooks": "Tampilan CV dan surat khusus",
+  "proLooksHint": "Pita warna, Garis waktu, Klasik formal, dan surat Modern."
 }

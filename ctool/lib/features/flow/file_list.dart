@@ -22,7 +22,8 @@ class FileList extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final many = flow.tool.multiple;
-    final sortable = many && flow.files.length > 1;
+    // The order of a batch changes nothing.
+    final sortable = many && !flow.tool.batch && flow.files.length > 1;
     return SliverMainAxisGroup(
       slivers: [
         if (many)
@@ -54,6 +55,7 @@ class FileList extends StatelessWidget {
                             const Icon(Icons.add_rounded, color: Hue.ink, size: 22),
                             const SizedBox(width: 5),
                             Text(l.addMore, style: context.type.labelLarge!.copyWith(color: Hue.ink, height: 1.3)),
+                            if (flow.tool.batch) const ProBadge(padding: EdgeInsets.only(left: 8)),
                           ],
                         ),
                       ),

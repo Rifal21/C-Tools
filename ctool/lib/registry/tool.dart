@@ -78,6 +78,7 @@ class Tool {
     this.source = ToolSource.files,
     this.options = const [],
     this.multipleOutputs = false,
+    this.batch = false,
     this.chainTo = const [],
   });
 
@@ -98,6 +99,9 @@ class Tool {
 
   /// The tool may write several files, named after the page they came from.
   final bool multipleOutputs;
+
+  /// Takes several files and treats each on its own, as if run once per file.
+  final bool batch;
   final List<String> chainTo;
 
   bool get multiple => maxPro > 1;

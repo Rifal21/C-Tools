@@ -17,10 +17,12 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../registry/tools.dart';
 import '../../widgets/common.dart';
+import '../ads/ad_screen.dart';
 import '../flow/flow_screen.dart';
 import '../flow/standalone.dart';
 import '../tools/panels.dart';
 import 'letter_text.dart';
+import 'look_card.dart';
 
 /// Application letter and CV from one form. What is typed stays on the phone for next time.
 class LetterScreen extends ConsumerStatefulWidget {
@@ -110,6 +112,8 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
   Future<void> _make() async {
     final l = L10n.of(context);
     FocusManager.instance.primaryFocus?.unfocus();
+    if (LetterProfile.proLooks.contains(_cv ? _p.template : _p.style) && !await passAd(context, ref, _tool)) return;
+    if (!mounted) return;
     setState(() => _busy = true);
     _store();
     await runStandalone(
@@ -141,6 +145,12 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
     final extras = _p.attachments;
     return {
       'name': cleanName('Surat Lamaran ${_p['name']}'),
+      'style': _p.style,
+      'accent': _p.accent,
+      'contacts': [
+        for (final k in const ['phone', 'email', 'address'])
+          if (_p[k].isNotEmpty) _p[k],
+      ],
       'place_date': [if (_p['city'].isNotEmpty) _p['city'], date].join(', '),
       'head': [
         [
@@ -262,6 +272,9 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                   BigButton(
                     label: _cv ? l.ltMakeCv : l.ltMakeLetter,
                     color: _tool.color,
+                    badge: LetterProfile.proLooks.contains(_cv ? _p.template : _p.style)
+                        ? const ProBadge(padding: EdgeInsets.only(left: 10))
+                        : null,
                     busy: _busy,
                     onTap: missing.isEmpty ? _make : null,
                   ),
@@ -383,6 +396,8 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                 ],
               ),
       ),
+      _looks(l, _p.style, (v) => _p.style = v, [('plain', l.ltLetterPlain, l.ltLetterPlainHint), ('modern', l.ltModern, l.ltModernHint)]),
+      if (_p.style == 'modern') _accents(l),
       OptionGroup(
         label: l.ltSign,
         child: _signatures.isEmpty
@@ -467,47 +482,72 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
         ],
       ),
     ),
-    OptionGroup(
-      label: l.ltLook,
-      child: Column(
-        children: [
-          for (final (v, label, hint) in [('plain', l.ltPlain, l.ltPlainHint), ('side', l.ltSide, l.ltSideHint)])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Choice(
-                label: label,
-                hint: hint,
-                selected: _p.template == v,
-                color: _tool.color,
-                onTap: () => _changed(() => _p.template = v),
-              ),
-            ),
-        ],
-      ),
-    ),
-    OptionGroup(
-      label: l.ltAccent,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final (c, name) in [
-            (Hue.sky, l.colorBlue),
-            (Hue.leaf, l.colorGreen),
-            (Hue.sun, l.colorYellow),
-            (Hue.pink, l.colorPink),
-            (const Color(0xFFD9DCE6), l.colorGrey),
-          ])
-            Swatch(
-              label: l.bgColor(name),
-              selected: _p.accent == c.toARGB32(),
-              onTap: () => _changed(() => _p.accent = c.toARGB32()),
-              child: ColoredBox(color: c),
-            ),
-        ],
-      ),
-    ),
+    _looks(l, _p.template, (v) => _p.template = v, [
+      ('plain', l.ltPlain, l.ltPlainHint),
+      ('side', l.ltSide, l.ltSideHint),
+      ('band', l.ltBand, l.ltBandHint),
+      ('timeline', l.ltTimeline, l.ltTimelineHint),
+      ('classic', l.ltClassic, l.ltClassicHint),
+    ]),
+    if (_p.template != 'classic') _accents(l),
   ];
+
+  Widget _looks(L10n l, String chosen, void Function(String) pick, List<(String, String, String)> looks) => OptionGroup(
+    label: l.ltLook,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LayoutBuilder(
+          builder: (context, box) {
+            final across = largeText(context) ? 2 : (box.maxWidth / 104).floor().clamp(2, 5);
+            return Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final (v, label, _) in looks)
+                  SizedBox(
+                    width: (box.maxWidth - 10 * (across - 1)) / across,
+                    child: LookCard(
+                      look: v,
+                      label: label,
+                      accent: Color(_p.accent),
+                      pro: LetterProfile.proLooks.contains(v),
+                      selected: chosen == v,
+                      onTap: () => _changed(() => pick(v)),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 8),
+        Text(looks.firstWhere((e) => e.$1 == chosen).$3, style: context.type.bodySmall),
+      ],
+    ),
+  );
+
+  Widget _accents(L10n l) => OptionGroup(
+    label: l.ltAccent,
+    child: Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final (c, name) in [
+          (Hue.sky, l.colorBlue),
+          (Hue.leaf, l.colorGreen),
+          (Hue.sun, l.colorYellow),
+          (Hue.pink, l.colorPink),
+          (const Color(0xFFD9DCE6), l.colorGrey),
+        ])
+          Swatch(
+            label: l.bgColor(name),
+            selected: _p.accent == c.toARGB32(),
+            onTap: () => _changed(() => _p.accent = c.toARGB32()),
+            child: ColoredBox(color: c),
+          ),
+      ],
+    ),
+  );
 
   Widget _entriesGroup(String title, List<Map<String, String>> list, String first, String second, String lines, L10n l) =>
       OptionGroup(

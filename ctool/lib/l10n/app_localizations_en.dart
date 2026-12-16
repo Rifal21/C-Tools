@@ -2087,7 +2087,7 @@ class L10nEn extends L10n {
   String get proMany => 'Many files at once';
 
   @override
-  String get proManyHint => 'More than 10 files in one go, without ads.';
+  String get proManyHint => 'Up to 20 PDFs or photos in one go.';
 
   @override
   String proPhones(int count) {
@@ -2317,4 +2317,54 @@ class L10nEn extends L10n {
   @override
   String get ad3Body =>
       'Business systems, mobile apps, or a website with special features. Tell us what you need and we will plan it with you.';
+
+  @override
+  String batchDo(String action, int count) {
+    return '$action, $count files';
+  }
+
+  @override
+  String batchFailed(int count, String names) {
+    return '$count could not be processed: $names';
+  }
+
+  @override
+  String get ltBand => 'Colour band';
+
+  @override
+  String get ltBandHint => 'Name and photo stand out at the top.';
+
+  @override
+  String get ltTimeline => 'Timeline';
+
+  @override
+  String get ltTimelineHint =>
+      'Years on the left, so your career is easy to follow.';
+
+  @override
+  String get ltClassic => 'Formal classic';
+
+  @override
+  String get ltClassicHint =>
+      'Black on white in a formal typeface, for government offices and banks.';
+
+  @override
+  String get ltLetterPlain => 'Standard';
+
+  @override
+  String get ltLetterPlainHint => 'The form most companies expect.';
+
+  @override
+  String get ltModern => 'Modern';
+
+  @override
+  String get ltModernHint =>
+      'Your name and contacts become a letterhead, with a bar in your colour.';
+
+  @override
+  String get proLooks => 'Extra CV and letter looks';
+
+  @override
+  String get proLooksHint =>
+      'Colour band, Timeline, Formal classic and the Modern letter.';
 }

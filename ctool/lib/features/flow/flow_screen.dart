@@ -262,13 +262,16 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
                     tool: tool,
                     outputs: _flow.result!.outputs,
                     dir: _flow.result!.dir,
-                    inputSize: _flow.totalBytes,
+                    // Files that failed have no result to compare with.
+                    inputSize: _flow.files
+                        .where((f) => !((_flow.result!.extra['failed'] as List?)?.contains(f.name) ?? false))
+                        .fold(0, (a, f) => a + f.size),
                     extra: _flow.result!.extra,
-                    compareWith: tool.id == 'img.compress' ? _flow.files.single.path : null,
+                    compareWith: tool.id == 'img.compress' && _flow.files.length == 1 ? _flow.files.single.path : null,
                     private: _private,
                     celebrate: true,
                     onAgain: _flow.restart,
-                    onRasterize: tool.id == 'doc.compress_pdf' && _flow.options['rasterize'] != true
+                    onRasterize: tool.id == 'doc.compress_pdf' && _flow.files.length == 1 && _flow.options['rasterize'] != true
                         ? () {
                             _flow.options['rasterize'] = true;
                             _run();

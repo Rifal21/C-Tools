@@ -43,10 +43,20 @@ class JobContext(
     val id: String,
     val inputs: List<InputFile>,
     val options: Map<String, Any?>,
+    private val parent: JobContext? = null,
     private val onProgress: (Double) -> Unit,
 ) {
     @Volatile
-    var cancelled = false
+    private var stopped = false
+
+    /** Stopping a batch stops whichever file it is working on. */
+    var cancelled: Boolean
+        get() = stopped || parent?.cancelled == true
+        set(value) { stopped = value }
+
+    /** One file of a batch. Shares this job's folders, so its results land with the others. */
+    fun child(input: InputFile, options: Map<String, Any?>, onProgress: (Double) -> Unit) =
+        JobContext(context, id, listOf(input), options, this, onProgress)
 
     /** Scratch space, removed when the job ends however it ends. */
     val workDir: File = File(context.cacheDir, "jobs/$id").apply { mkdirs() }
@@ -249,7 +259,42 @@ val naturalOrder = Comparator<String> { a, b ->
 
 /** Engine side of the tool registry: one line per tool id. */
 object Tools {
-    fun execute(tool: String, job: JobContext): Map<String, Any?> = when (tool) {
+    /** Tools that take several files and treat each on its own. */
+    private val batch = setOf("doc.pdf_to_word", "doc.compress_pdf", "img.compress", "img.convert")
+
+    fun execute(tool: String, job: JobContext): Map<String, Any?> =
+        if (tool in batch && job.inputs.size > 1) each(tool, job) else one(tool, job)
+
+    /** One bad file does not spoil the rest: it is named at the end, and the others are done. */
+    private fun each(tool: String, job: JobContext): Map<String, Any?> {
+        val failed = ArrayList<String>()
+        val notes = HashMap<String, Any?>()
+        var first: Throwable? = null
+        job.inputs.forEachIndexed { i, input ->
+            job.progress(i.toDouble() / job.inputs.size)
+            val before = job.outDir.list().orEmpty().toSet()
+            val options = job.options + ("name" to "${input.baseName}_hasil")
+            try {
+                val extra = one(tool, job.child(input, options, job.step(i.toDouble() / job.inputs.size, (i + 1.0) / job.inputs.size)))
+                // Worth knowing when true of any file; the rest only makes sense about a single one.
+                for (key in listOf("target_missed", "reduced", "scanned", "rasterized")) if (extra[key] == true) notes[key] = true
+                extra["target"]?.let { notes["target"] = it }
+            } catch (t: Throwable) {
+                job.check()
+                // With the storage full every next file would fail the same way.
+                if (t is ToolException && t.code == ErrorCode.STORAGE_FULL || "ENOSPC" in t.message.orEmpty()) throw t
+                android.util.Log.w("CTool", "one of a batch failed", t)
+                job.outDir.listFiles().orEmpty().filter { it.name !in before }.forEach { it.delete() }
+                failed += input.name
+                first = first ?: t
+            }
+            job.workDir.listFiles()?.forEach { it.deleteRecursively() }
+        }
+        if (failed.size == job.inputs.size) throw first!!
+        return notes + ("failed" to failed)
+    }
+
+    private fun one(tool: String, job: JobContext): Map<String, Any?> = when (tool) {
         "doc.merge_pdf" -> PdfEngine.merge(job)
         "doc.split_pdf" -> PdfEngine.split(job)
         "doc.image_to_pdf", "doc.scan" -> PdfEngine.imagesToPdf(job)

@@ -3,6 +3,23 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.4.0
+
+Banyak file sekaligus dan tampilan CV baru. Keduanya fitur Pro, dan tetap bisa dipakai gratis dengan menonton iklan.
+
+**Banyak file sekaligus**
+- PDF ke Word, Kompres PDF, Kompres foto, dan Ubah format sekarang menerima sampai 20 file dalam sekali proses.
+- Kalau ada satu file yang rusak, file lainnya tetap selesai dan kamu diberi tahu mana yang gagal.
+- Memproses satu file tetap seperti biasa.
+
+**PDF ke Word**
+- Jauh lebih cepat, terutama untuk dokumen dengan banyak tabel.
+
+**Surat lamaran & CV**
+- Tiga tampilan CV baru: Pita warna, Garis waktu, dan Klasik formal.
+- Surat lamaran bergaya Modern, dengan nama dan kontakmu sebagai kop surat.
+- Tampilan sekarang dipilih lewat gambar kecil, jadi kelihatan bentuknya sebelum dibuat.
+
 ## 1.3.1
 
 - Tanda **PRO** di tool dan pilihan yang termasuk fitur Pro.
