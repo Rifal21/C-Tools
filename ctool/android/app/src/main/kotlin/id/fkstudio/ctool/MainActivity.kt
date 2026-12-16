@@ -157,6 +157,8 @@ class MainActivity : FlutterFragmentActivity() {
                 QrEngine.readImage(InputFile(path, File(path).name))
             }
             "openLink" -> open(result) { Intent(Intent.ACTION_VIEW, Uri.parse(call.argument("url")!!)) }
+            "device" -> result.success(mapOf("id" to License.device(applicationContext), "name" to License.deviceName()))
+            "verifyLicense" -> result.success(License.valid(call.argument("license")!!, License.device(applicationContext)))
             "shareText" -> open(result) {
                 Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.argument<String>("text")), null)
             }
@@ -314,7 +316,8 @@ class MainActivity : FlutterFragmentActivity() {
             Intent.ACTION_SEND_MULTIPLE -> intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty()
             else -> return
         }
-        if (uris.isEmpty()) return
+        // ctool://pro only brings the app to the front; the Pro screen checks the payment by itself.
+        if (uris.isEmpty() || uris.first().scheme == "ctool") return
         val source = if (intent?.action == Intent.ACTION_VIEW) "open_with" else "share"
         // A rotated or restored activity must not import the same files twice.
         intent?.action = Intent.ACTION_MAIN

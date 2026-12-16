@@ -2054,4 +2054,219 @@ class L10nEn extends L10n {
 
   @override
   String get upFailed => 'Could not check. Look at your connection.';
+
+  @override
+  String get proTagline => 'Pay once, keep it forever.';
+
+  @override
+  String get proActiveShort => 'Active on this phone. Thank you!';
+
+  @override
+  String get proOnce => 'no monthly bill';
+
+  @override
+  String get proNoAds => 'No ads';
+
+  @override
+  String get proNoAdsHint => 'Every tool starts right away, no waiting.';
+
+  @override
+  String get proWord => 'PDF to Word';
+
+  @override
+  String get proWordHint => 'Convert as many as you need, without ads.';
+
+  @override
+  String get proQuality => 'High quality';
+
+  @override
+  String get proQualityHint =>
+      'HD background, 1080p video and 300 DPI images without ads.';
+
+  @override
+  String get proMany => 'Many files at once';
+
+  @override
+  String get proManyHint => 'More than 10 files in one go, without ads.';
+
+  @override
+  String proPhones(int count) {
+    return 'Works on $count of your phones.';
+  }
+
+  @override
+  String get proBuy => 'Get Pro';
+
+  @override
+  String get proRestore => 'Already bought it? Restore';
+
+  @override
+  String get proClosed =>
+      'Pro is not on sale yet. If you already have a code, you can still restore it.';
+
+  @override
+  String get proRetry => 'Try again';
+
+  @override
+  String get proEmail => 'Email';
+
+  @override
+  String get proEmailHint =>
+      'Your Pro code goes here. You need it when you change phones.';
+
+  @override
+  String get proEmailBad => 'Check the email address.';
+
+  @override
+  String get proPayWith => 'Pay with';
+
+  @override
+  String get proGroupQris => 'QRIS';
+
+  @override
+  String get proQrisHint => 'From any bank or e-wallet app';
+
+  @override
+  String get proGroupWallet => 'E-wallet';
+
+  @override
+  String get proGroupVa => 'Virtual account transfer';
+
+  @override
+  String get proGroupRetail => 'Pay at a store';
+
+  @override
+  String proPay(String price) {
+    return 'Pay $price';
+  }
+
+  @override
+  String get proPickMethod => 'Choose how to pay first.';
+
+  @override
+  String get proWaitingTitle => 'Waiting for payment';
+
+  @override
+  String proWaitingBody(String method, String time) {
+    return 'Finish paying with $method before $time. Pro turns on by itself once the money arrives.';
+  }
+
+  @override
+  String get proOpenPay => 'Open payment page';
+
+  @override
+  String get proCheck => 'I have paid';
+
+  @override
+  String get proNotYet =>
+      'The payment has not arrived yet. Wait a moment, then check again.';
+
+  @override
+  String get proChange => 'Pay another way';
+
+  @override
+  String get proExpired => 'That payment has closed. You can start again.';
+
+  @override
+  String get proThanks => 'Pro is active. Thank you!';
+
+  @override
+  String get proCode => 'Your Pro code';
+
+  @override
+  String proCodeHint(String email) {
+    return 'Keep this code. On another phone, choose Restore and enter $email with the code.';
+  }
+
+  @override
+  String get proCopied => 'Code copied.';
+
+  @override
+  String get proRestoreTitle => 'Restore Pro';
+
+  @override
+  String get proRestoreBody =>
+      'Enter the email you bought with and your Pro code.';
+
+  @override
+  String get proCodeField => 'Pro code, like CTP-XXXX-XXXX-XXXX';
+
+  @override
+  String get proRestoreDo => 'Restore';
+
+  @override
+  String get proSendCode => 'Forgot the code? Email it';
+
+  @override
+  String get proCodeSent =>
+      'If that email ever bought Pro, the code is on its way.';
+
+  @override
+  String get proErrNetwork => 'Could not reach fkstudio. Check your internet.';
+
+  @override
+  String get proErrNotFound => 'The email or code does not match. Check both.';
+
+  @override
+  String get proErrDevices =>
+      'This Pro is already active on as many phones as it allows. Contact fkstudio to move it.';
+
+  @override
+  String get proErrAlready =>
+      'This email already has Pro. Restore it, no need to pay again.';
+
+  @override
+  String get proErrPay =>
+      'The payment could not be created. Try again or pay another way.';
+
+  @override
+  String get proErrMany => 'Too many tries. Wait a minute.';
+
+  @override
+  String get proErrServer =>
+      'The fkstudio server has a problem. Try again later.';
+
+  @override
+  String get toolWord => 'PDF to Word';
+
+  @override
+  String get toolWordTag =>
+      'Make a PDF editable again, tables and pictures included.';
+
+  @override
+  String get toolWordDo => 'Convert to Word';
+
+  @override
+  String get toolWordBusy => 'Building the Word file';
+
+  @override
+  String get filesWord => 'Word';
+
+  @override
+  String get wordScanned =>
+      'This PDF is a scan, so the words were read off the picture. Check spelling, numbers and layout.';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String get adTitle => 'No website for your business yet?';
+
+  @override
+  String get adBody =>
+      'We design and build websites that look right on phones and laptops. Every package shows its price, and you can start with a down payment.';
+
+  @override
+  String get adOpen => 'See website packages';
+
+  @override
+  String get adContinue => 'Continue';
+
+  @override
+  String adWait(int seconds) {
+    return 'Continue in $seconds';
+  }
+
+  @override
+  String get adPro => 'Remove ads with Pro';
 }

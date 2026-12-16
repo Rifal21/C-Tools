@@ -942,5 +942,107 @@
   "upSettingHint": "Mengecek halaman rilis di GitHub paling banyak sekali sehari",
   "upCheck": "Cek versi baru",
   "upLatest": "Kamu sudah memakai versi terbaru.",
-  "upFailed": "Belum bisa mengecek. Periksa internetmu."
+  "upFailed": "Belum bisa mengecek. Periksa internetmu.",
+  "proTagline": "Sekali bayar, dipakai selamanya.",
+  "proActiveShort": "Aktif di HP ini. Terima kasih!",
+  "proOnce": "tanpa tagihan bulanan",
+  "proNoAds": "Tanpa iklan",
+  "proNoAdsHint": "Semua tool langsung jalan, tidak perlu menunggu.",
+  "proWord": "PDF ke Word",
+  "proWordHint": "Ubah sebanyak yang kamu perlu, tanpa iklan.",
+  "proQuality": "Kualitas tinggi",
+  "proQualityHint": "Background HD, video 1080p, dan gambar 300 DPI tanpa iklan.",
+  "proMany": "Banyak file sekaligus",
+  "proManyHint": "Lebih dari 10 file sekali proses, tanpa iklan.",
+  "proPhones": "Bisa dipakai di {count} HP milikmu.",
+  "@proPhones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proBuy": "Beli Pro",
+  "proRestore": "Sudah pernah beli? Pulihkan",
+  "proClosed": "Pembelian Pro belum dibuka. Kalau sudah punya kode, kamu tetap bisa memulihkannya.",
+  "proRetry": "Coba lagi",
+  "proEmail": "Email",
+  "proEmailHint": "Kode Pro dikirim ke sini. Dipakai kalau kamu ganti HP.",
+  "proEmailBad": "Periksa lagi alamat emailnya.",
+  "proPayWith": "Bayar pakai",
+  "proGroupQris": "QRIS",
+  "proQrisHint": "Dari aplikasi bank atau e-wallet mana pun",
+  "proGroupWallet": "E-wallet",
+  "proGroupVa": "Transfer virtual account",
+  "proGroupRetail": "Bayar di gerai",
+  "proPay": "Bayar {price}",
+  "@proPay": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proPickMethod": "Pilih cara bayar dulu.",
+  "proWaitingTitle": "Menunggu pembayaran",
+  "proWaitingBody": "Selesaikan pembayaran lewat {method} sebelum {time}. Pro aktif sendiri begitu uangnya masuk.",
+  "@proWaitingBody": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proOpenPay": "Buka halaman bayar",
+  "proCheck": "Saya sudah bayar",
+  "proNotYet": "Pembayarannya belum masuk. Tunggu sebentar, lalu cek lagi.",
+  "proChange": "Ganti cara bayar",
+  "proExpired": "Pembayaran tadi sudah ditutup. Kamu bisa mulai lagi.",
+  "proThanks": "Pro sudah aktif. Terima kasih!",
+  "proCode": "Kode Pro kamu",
+  "proCodeHint": "Simpan kode ini. Di HP lain, pilih Pulihkan lalu masukkan {email} dan kodenya.",
+  "@proCodeHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopied": "Kode disalin.",
+  "proRestoreTitle": "Pulihkan Pro",
+  "proRestoreBody": "Masukkan email yang dipakai saat membeli dan kode Pro kamu.",
+  "proCodeField": "Kode Pro, contoh CTP-XXXX-XXXX-XXXX",
+  "proRestoreDo": "Pulihkan",
+  "proSendCode": "Lupa kode? Kirim ke email",
+  "proCodeSent": "Kalau email itu pernah membeli Pro, kodenya sudah dikirim.",
+  "proErrNetwork": "Belum terhubung ke fkstudio. Periksa internetmu.",
+  "proErrNotFound": "Email atau kodenya tidak cocok. Periksa lagi keduanya.",
+  "proErrDevices": "Pro ini sudah aktif di HP lain sampai batasnya. Hubungi fkstudio untuk memindahkannya.",
+  "proErrAlready": "Email ini sudah punya Pro. Pulihkan saja, tidak perlu bayar lagi.",
+  "proErrPay": "Pembayaran belum bisa dibuat. Coba lagi atau pilih cara lain.",
+  "proErrMany": "Terlalu sering mencoba. Tunggu satu menit.",
+  "proErrServer": "Server fkstudio sedang bermasalah. Coba lagi nanti.",
+  "toolWord": "PDF ke Word",
+  "toolWordTag": "Jadikan PDF bisa diedit lagi, lengkap dengan tabel dan gambarnya.",
+  "toolWordDo": "Ubah ke Word",
+  "toolWordBusy": "Menyusun dokumen Word",
+  "filesWord": "Word",
+  "wordScanned": "PDF ini hasil scan, jadi tulisannya dibaca dari gambar. Periksa lagi ejaan, angka, dan susunannya.",
+  "adLabel": "Iklan",
+  "adTitle": "Usahamu belum punya website?",
+  "adBody": "Kami merancang dan membangun website yang rapi dibuka di HP maupun laptop. Harga tertera di tiap paket, dan bisa bayar DP dulu.",
+  "adOpen": "Lihat paket website",
+  "adContinue": "Lanjutkan",
+  "adWait": "Lanjut dalam {seconds}",
+  "adPro": "Hilangkan iklan dengan Pro",
+  "@adWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  }
 }

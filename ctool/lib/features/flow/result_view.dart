@@ -159,7 +159,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
   }
 
   void _view(OutputFile f) {
-    if (const {FileKind.video, FileKind.audio, FileKind.text}.contains(f.kind)) {
+    if (const {FileKind.video, FileKind.audio, FileKind.text, FileKind.word}.contains(f.kind)) {
       ref.read(engineProvider).openWith(f.path);
       return;
     }
@@ -213,6 +213,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                         (_flag('rasterized'), tool.id == 'job.application' ? l.apRaster : l.rasterized),
                         (_flag('reduced'), l.reduced),
                         (_flag('certificate_broken'), l.certBroken),
+                        (_flag('scanned'), l.wordScanned),
                       ])
                         if (on) Padding(padding: const EdgeInsets.only(bottom: 12), child: Notice(text)),
                       if (_flag('target_missed'))

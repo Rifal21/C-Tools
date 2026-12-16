@@ -224,7 +224,8 @@ class HistoryNotifier extends AsyncNotifier<List<HistoryEntry>> {
     await refresh();
   }
 
-  /// Everything the app stored: history, results, favorites and settings.
+  /// Everything the app stored: history, results, favorites and settings. A bought Pro stays: it is a
+  /// purchase, not data about how the app was used.
   Future<void> wipe() async {
     for (final r in await _db.query('history')) {
       _deleteDir(r['output_uri']! as String);
@@ -232,8 +233,12 @@ class HistoryNotifier extends AsyncNotifier<List<HistoryEntry>> {
     for (final table in ['history', 'favorites', 'settings']) {
       await _db.delete(table);
     }
+    final pro = {
+      for (final e in ref.read(settingsProvider).values.entries)
+        if (e.key.startsWith('pro_')) e.key: e.value,
+    };
     ref.read(settingsProvider.notifier).reset();
-    await ref.read(settingsProvider.notifier).set({'onboarded': '1'});
+    await ref.read(settingsProvider.notifier).set({'onboarded': '1', ...pro});
     ref.invalidate(favoritesProvider);
     final engine = ref.read(engineProvider);
     _deleteDir((await engine.signatures()).dir);

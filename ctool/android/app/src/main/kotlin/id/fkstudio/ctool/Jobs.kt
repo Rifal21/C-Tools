@@ -262,6 +262,7 @@ object Tools {
         "doc.stamp_pdf" -> StampEngine.run(job)
         "doc.lock_pdf" -> LockEngine.run(job)
         "doc.ocr" -> OcrEngine.run(job)
+        "doc.pdf_to_word" -> WordEngine.run(job)
         "img.card" -> CardEngine.run(job)
         "img.collage" -> CollageEngine.run(job)
         "med.trim_video" -> MediaEngine.trim(job)

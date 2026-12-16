@@ -10,7 +10,7 @@ class PolicyScreen extends StatelessWidget {
   const PolicyScreen({super.key});
 
   static const _id = [
-    ('Ringkasnya', 'C-Tool memproses file di HP kamu. File tidak diunggah, dan aplikasi ini tidak butuh akun.'),
+    ('Ringkasnya', 'C-Tool memproses file di HP kamu. File tidak diunggah, dan aplikasi ini tidak butuh akun. Email hanya diminta kalau kamu membeli atau memulihkan Pro.'),
     (
       'File yang kamu buka',
       'C-Tool hanya menerima file yang kamu pilih, potret, scan, atau bagikan ke aplikasi ini. Kami membuat salinan sementara untuk diproses. File asli tidak diubah. Salinan dihapus otomatis setelah paling lama 24 jam, saat aplikasi dibuka lagi.',
@@ -31,7 +31,15 @@ class PolicyScreen extends StatelessWidget {
     ('Kata sandi PDF', 'Kata sandi dipakai sekali untuk membuka file, lalu dilupakan. Tidak disimpan dan tidak dicatat.'),
     (
       'Kapan internet dipakai',
-      'Ada dua: saat kamu setuju mengunduh mode HD untuk Hapus background, dan saat aplikasi mengecek versi baru, paling banyak sekali sehari. Keduanya menghubungi GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Tidak ada file atau isian yang ikut dikirim. Pengecekan versi bisa dimatikan di Setelan.',
+      'Saat kamu setuju mengunduh mode HD untuk Hapus background, saat aplikasi mengecek versi baru (paling banyak sekali sehari), dan untuk C-Tool Pro. Dua yang pertama menghubungi GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Tidak ada file atau isian yang ikut dikirim. Pengecekan versi bisa dimatikan di Setelan.',
+    ),
+    (
+      'Iklan',
+      'Tanpa Pro, aplikasi menampilkan iklan jasa fkstudio sebelum pekerjaan berat, misalnya PDF ke Word. Iklannya sudah ada di dalam aplikasi: tidak ada jaringan iklan, tidak ada pelacakan, dan tidak ada data yang dikirim. Situs fkstudio.id hanya terbuka kalau kamu menekan tombolnya.',
+    ),
+    (
+      'C-Tool Pro',
+      'Saat kamu membeli atau memulihkan Pro, aplikasi mengirim email kamu, nama tipe HP, versi aplikasi, dan kode acak pengenal HP ke server fkstudio.id. Pembayaran diproses oleh Duitku; kami tidak menerima data kartu atau rekening kamu. Data pembelian disimpan sebagai catatan transaksi dan untuk memulihkan Pro. Setelah Pro aktif, aplikasi mengecek statusnya ke fkstudio.id paling banyak sekali seminggu. Hapus semua data di Setelan tidak menghapus Pro yang sudah dibeli.',
     ),
     (
       'Surat dan CV',
@@ -52,7 +60,7 @@ class PolicyScreen extends StatelessWidget {
   ];
 
   static const _en = [
-    ('In short', 'C-Tool processes files on your phone. Files are not uploaded, and no account is needed.'),
+    ('In short', 'C-Tool processes files on your phone. Files are not uploaded, and no account is needed. Your email is only asked for when you buy or restore Pro.'),
     (
       'Files you open',
       'C-Tool only receives files you pick, photograph, scan or share to it. We make a temporary copy to work on. Your original is not changed. Copies older than 24 hours are deleted the next time the app opens.',
@@ -73,7 +81,15 @@ class PolicyScreen extends StatelessWidget {
     ('PDF passwords', 'A password is used once to open the file and then forgotten. It is never stored or logged.'),
     (
       'When the internet is used',
-      'Twice: when you agree to download HD mode for Remove background, and when the app checks for a new version, at most once a day. Both contact GitHub and, as with any web visit, GitHub can see your IP address. No files and nothing you typed are sent. You can turn the version check off in Settings.',
+      'When you agree to download HD mode for Remove background, when the app checks for a new version (at most once a day), and for C-Tool Pro. The first two contact GitHub and, as with any web visit, GitHub can see your IP address. No files and nothing you typed are sent. You can turn the version check off in Settings.',
+    ),
+    (
+      'Ads',
+      'Without Pro, the app shows an ad for fkstudio services before heavy work such as PDF to Word. The ad ships inside the app: no ad network, no tracking, and nothing is sent. The fkstudio.id site only opens when you tap its button.',
+    ),
+    (
+      'C-Tool Pro',
+      'When you buy or restore Pro, the app sends your email, phone model, app version and a random code that identifies the phone to the fkstudio.id server. Duitku handles the payment; we never receive your card or bank details. The purchase is kept as a transaction record and to restore Pro. Once Pro is active, the app checks its status with fkstudio.id at most once a week. Delete all data in Settings does not remove a Pro you have bought.',
     ),
     (
       'Letters and CVs',

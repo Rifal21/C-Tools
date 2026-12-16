@@ -3,6 +3,23 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.3.0
+
+PDF ke Word dan C-Tool Pro.
+
+**PDF ke Word**
+- Hasilnya bisa diedit lagi: paragraf, dua kolom, tabel, daftar isi, gambar, header, dan nomor halaman.
+- Diproses di HP, file tidak diunggah.
+- PDF hasil scan dibaca tulisannya dulu. Periksa lagi ejaan dan angkanya.
+
+**C-Tool Pro**
+- Sekali bayar, dipakai selamanya, di 2 HP. Beli dan pulihkan lewat Setelan.
+- Pro menghilangkan iklan.
+
+**Iklan**
+- Tanpa Pro, ada iklan 5 detik sebelum pekerjaan berat: PDF ke Word, background HD, video 1080p, gambar 300 DPI, dan lebih dari 10 file sekaligus. Tool lain tetap tanpa iklan.
+- Iklannya dari fkstudio sendiri dan sudah ada di dalam aplikasi, tanpa pelacakan.
+
 ## 1.2.0
 
 Delapan tool baru, pemberitahuan versi baru, dan Beranda yang lebih rapi. Semua tool tetap diproses di HP.

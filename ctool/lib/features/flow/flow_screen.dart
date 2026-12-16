@@ -13,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
+import '../ads/ad_screen.dart';
 import '../../widgets/glyph.dart';
 import '../tools/panels.dart';
 import 'file_list.dart';
@@ -128,12 +129,20 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
     }
   }
 
+  bool _adSeen = false;
+
   Future<void> _run() async {
     FocusManager.instance.primaryFocus?.unfocus();
     final l = L10n.of(context);
     unawaited(HapticFeedback.lightImpact());
+    if (!_adSeen && heavyWork(tool, _flow.files, _flow.options)) {
+      if (!await passAd(context, ref) || !mounted) return;
+      _adSeen = true;
+    }
     final finished = await _flow.run(l);
     if (!mounted) return;
+    // A failed or cancelled job may be tried again without another ad; the next conversion may not.
+    if (_flow.stage == Stage.success) _adSeen = false;
     if (!finished) toast(context, l.cancelled, lift: 84);
     if (_flow.stage == Stage.success) {
       unawaited(HapticFeedback.mediumImpact());

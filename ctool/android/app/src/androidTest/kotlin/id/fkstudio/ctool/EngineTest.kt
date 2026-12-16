@@ -682,4 +682,43 @@ class EngineTest {
         j.workDir.deleteRecursively(); j.outDir.deleteRecursively()
         try { j.check(); fail() } catch (_: ToolException) {}
     }
+
+    /** Signed the way the server signs, with a key made for this test. */
+    @Test
+    fun licenceOnlyCountsWhenGenuineAndForThisPhone() {
+        fun encode(b: ByteArray) = android.util.Base64.encodeToString(b, android.util.Base64.URL_SAFE or android.util.Base64.NO_PADDING or android.util.Base64.NO_WRAP)
+        val keys = java.security.KeyPairGenerator.getInstance("EC").apply { initialize(256) }.generateKeyPair()
+        val public = android.util.Base64.encodeToString(keys.public.encoded, android.util.Base64.NO_WRAP)
+        val phone = "a".repeat(64)
+        val body = encode("""{"v":1,"id":"x","dev":"$phone","iat":1}""".toByteArray())
+        val signature = java.security.Signature.getInstance("SHA256withECDSA").run {
+            initSign(keys.private)
+            update(body.toByteArray())
+            encode(sign())
+        }
+        assertTrue(License.valid("$body.$signature", phone, public))
+        assertFalse(License.valid("$body.$signature", "b".repeat(64), public))
+        assertFalse(License.valid("$body.$signature", phone))
+        val forged = encode("""{"v":1,"id":"x","dev":"${"b".repeat(64)}","iat":1}""".toByteArray())
+        assertFalse(License.valid("$forged.$signature", "b".repeat(64), public))
+        for (junk in listOf("", ".", "a.b", "a.b.c", "$body.")) assertFalse(License.valid(junk, phone, public))
+    }
+
+    @Test
+    fun pdfToWordKeepsWordsAndReadsScans() {
+        fun words(docx: File) = java.util.zip.ZipFile(docx).use { z -> z.getInputStream(z.getEntry("word/document.xml")).reader().readText() }.replace(Regex("<[^>]+>"), " ")
+        val (typed, typedExtra) = run("doc.pdf_to_word", listOf(textPdf("surat.pdf", 3, "Dokumen")), mapOf("name" to "surat"))
+        val t = words(typed.single())
+        assertEquals("surat.docx", typed.single().name)
+        assertTrue(t, (1..3).all { t.contains("Dokumen halaman $it") })
+        assertEquals(false, typedExtra["scanned"])
+
+        // The same page as a picture: no letters in the file, so they have to be read.
+        val page = PdfEngine.renderer(InputFile(textPdf("asli.pdf", 1, "Dokumen").path, "asli.pdf")).use { pdf -> pdf.openPage(0).use { PdfEngine.render(it, 200 / 72.0) } }
+        val scan = File(dir, "scan.pdf")
+        ImagePdfWriter(scan.outputStream().buffered()).use { it.addPage(ImageEngine.jpeg(page, 90, Color.WHITE), page.width, page.height, 595.0, 842.0) }
+        val (read, readExtra) = run("doc.pdf_to_word", listOf(scan), mapOf("name" to "scan"))
+        assertTrue(words(read.single()), words(read.single()).contains("Dokumen"))
+        assertEquals(true, readExtra["scanned"])
+    }
 }

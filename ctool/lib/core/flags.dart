@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 /// CORE-10. Read from a bundled file for now; a remote source can return the same JSON later.
 class Flags {
-  const Flags({this.freeLimits = false, this.hiddenTools = const {}, this.homeOrder = const [], this.updateCheck = true});
+  const Flags({this.freeLimits = false, this.hiddenTools = const {}, this.homeOrder = const [], this.updateCheck = true, this.pro = false, this.ads = false});
 
   factory Flags.parse(String source) {
     final m = jsonDecode(source) as Map<String, Object?>;
@@ -12,6 +12,8 @@ class Flags {
       freeLimits: m['free_limits'] == true,
       hiddenTools: {...(m['hidden_tools'] as List? ?? const []).cast<String>()},
       updateCheck: m['update_check'] != false,
+      pro: m['pro'] == true,
+      ads: m['ads'] == true,
       homeOrder: (m['home_order'] as List? ?? const []).cast<String>(),
     );
   }
@@ -31,4 +33,10 @@ class Flags {
 
   /// Switch off in builds for Google Play, which handles updates itself.
   final bool updateCheck;
+
+  /// Shows C-Tool Pro. Off in builds for Google Play, which only allows its own billing.
+  final bool pro;
+
+  /// Shows our own ad before heavy work to anyone without Pro.
+  final bool ads;
 }

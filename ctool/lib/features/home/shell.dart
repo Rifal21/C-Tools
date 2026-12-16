@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/engine.dart';
 import '../../core/motion.dart';
+import '../../core/pro.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../../core/update.dart';
@@ -46,6 +47,7 @@ class _ShellState extends ConsumerState<Shell> {
         ..abi = info['abi'] as String?
         ..installer = info['installer'] as String?;
       unawaited(updates.daily());
+      if (ref.read(flagsProvider).pro) unawaited(ref.read(proProvider.notifier).start());
       final tool = toolById(info['interrupted'] as String? ?? '');
       if (tool != null && mounted) {
         final l = L10n.of(context);

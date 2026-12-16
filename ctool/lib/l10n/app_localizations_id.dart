@@ -2026,4 +2026,222 @@ class L10nId extends L10n {
 
   @override
   String get upFailed => 'Belum bisa mengecek. Periksa internetmu.';
+
+  @override
+  String get proTagline => 'Sekali bayar, dipakai selamanya.';
+
+  @override
+  String get proActiveShort => 'Aktif di HP ini. Terima kasih!';
+
+  @override
+  String get proOnce => 'tanpa tagihan bulanan';
+
+  @override
+  String get proNoAds => 'Tanpa iklan';
+
+  @override
+  String get proNoAdsHint => 'Semua tool langsung jalan, tidak perlu menunggu.';
+
+  @override
+  String get proWord => 'PDF ke Word';
+
+  @override
+  String get proWordHint => 'Ubah sebanyak yang kamu perlu, tanpa iklan.';
+
+  @override
+  String get proQuality => 'Kualitas tinggi';
+
+  @override
+  String get proQualityHint =>
+      'Background HD, video 1080p, dan gambar 300 DPI tanpa iklan.';
+
+  @override
+  String get proMany => 'Banyak file sekaligus';
+
+  @override
+  String get proManyHint => 'Lebih dari 10 file sekali proses, tanpa iklan.';
+
+  @override
+  String proPhones(int count) {
+    return 'Bisa dipakai di $count HP milikmu.';
+  }
+
+  @override
+  String get proBuy => 'Beli Pro';
+
+  @override
+  String get proRestore => 'Sudah pernah beli? Pulihkan';
+
+  @override
+  String get proClosed =>
+      'Pembelian Pro belum dibuka. Kalau sudah punya kode, kamu tetap bisa memulihkannya.';
+
+  @override
+  String get proRetry => 'Coba lagi';
+
+  @override
+  String get proEmail => 'Email';
+
+  @override
+  String get proEmailHint =>
+      'Kode Pro dikirim ke sini. Dipakai kalau kamu ganti HP.';
+
+  @override
+  String get proEmailBad => 'Periksa lagi alamat emailnya.';
+
+  @override
+  String get proPayWith => 'Bayar pakai';
+
+  @override
+  String get proGroupQris => 'QRIS';
+
+  @override
+  String get proQrisHint => 'Dari aplikasi bank atau e-wallet mana pun';
+
+  @override
+  String get proGroupWallet => 'E-wallet';
+
+  @override
+  String get proGroupVa => 'Transfer virtual account';
+
+  @override
+  String get proGroupRetail => 'Bayar di gerai';
+
+  @override
+  String proPay(String price) {
+    return 'Bayar $price';
+  }
+
+  @override
+  String get proPickMethod => 'Pilih cara bayar dulu.';
+
+  @override
+  String get proWaitingTitle => 'Menunggu pembayaran';
+
+  @override
+  String proWaitingBody(String method, String time) {
+    return 'Selesaikan pembayaran lewat $method sebelum $time. Pro aktif sendiri begitu uangnya masuk.';
+  }
+
+  @override
+  String get proOpenPay => 'Buka halaman bayar';
+
+  @override
+  String get proCheck => 'Saya sudah bayar';
+
+  @override
+  String get proNotYet =>
+      'Pembayarannya belum masuk. Tunggu sebentar, lalu cek lagi.';
+
+  @override
+  String get proChange => 'Ganti cara bayar';
+
+  @override
+  String get proExpired =>
+      'Pembayaran tadi sudah ditutup. Kamu bisa mulai lagi.';
+
+  @override
+  String get proThanks => 'Pro sudah aktif. Terima kasih!';
+
+  @override
+  String get proCode => 'Kode Pro kamu';
+
+  @override
+  String proCodeHint(String email) {
+    return 'Simpan kode ini. Di HP lain, pilih Pulihkan lalu masukkan $email dan kodenya.';
+  }
+
+  @override
+  String get proCopied => 'Kode disalin.';
+
+  @override
+  String get proRestoreTitle => 'Pulihkan Pro';
+
+  @override
+  String get proRestoreBody =>
+      'Masukkan email yang dipakai saat membeli dan kode Pro kamu.';
+
+  @override
+  String get proCodeField => 'Kode Pro, contoh CTP-XXXX-XXXX-XXXX';
+
+  @override
+  String get proRestoreDo => 'Pulihkan';
+
+  @override
+  String get proSendCode => 'Lupa kode? Kirim ke email';
+
+  @override
+  String get proCodeSent =>
+      'Kalau email itu pernah membeli Pro, kodenya sudah dikirim.';
+
+  @override
+  String get proErrNetwork =>
+      'Belum terhubung ke fkstudio. Periksa internetmu.';
+
+  @override
+  String get proErrNotFound =>
+      'Email atau kodenya tidak cocok. Periksa lagi keduanya.';
+
+  @override
+  String get proErrDevices =>
+      'Pro ini sudah aktif di HP lain sampai batasnya. Hubungi fkstudio untuk memindahkannya.';
+
+  @override
+  String get proErrAlready =>
+      'Email ini sudah punya Pro. Pulihkan saja, tidak perlu bayar lagi.';
+
+  @override
+  String get proErrPay =>
+      'Pembayaran belum bisa dibuat. Coba lagi atau pilih cara lain.';
+
+  @override
+  String get proErrMany => 'Terlalu sering mencoba. Tunggu satu menit.';
+
+  @override
+  String get proErrServer =>
+      'Server fkstudio sedang bermasalah. Coba lagi nanti.';
+
+  @override
+  String get toolWord => 'PDF ke Word';
+
+  @override
+  String get toolWordTag =>
+      'Jadikan PDF bisa diedit lagi, lengkap dengan tabel dan gambarnya.';
+
+  @override
+  String get toolWordDo => 'Ubah ke Word';
+
+  @override
+  String get toolWordBusy => 'Menyusun dokumen Word';
+
+  @override
+  String get filesWord => 'Word';
+
+  @override
+  String get wordScanned =>
+      'PDF ini hasil scan, jadi tulisannya dibaca dari gambar. Periksa lagi ejaan, angka, dan susunannya.';
+
+  @override
+  String get adLabel => 'Iklan';
+
+  @override
+  String get adTitle => 'Usahamu belum punya website?';
+
+  @override
+  String get adBody =>
+      'Kami merancang dan membangun website yang rapi dibuka di HP maupun laptop. Harga tertera di tiap paket, dan bisa bayar DP dulu.';
+
+  @override
+  String get adOpen => 'Lihat paket website';
+
+  @override
+  String get adContinue => 'Lanjutkan';
+
+  @override
+  String adWait(int seconds) {
+    return 'Lanjut dalam $seconds';
+  }
+
+  @override
+  String get adPro => 'Hilangkan iklan dengan Pro';
 }

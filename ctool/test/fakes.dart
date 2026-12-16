@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:ctool/core/engine.dart';
+import 'package:ctool/core/pro.dart';
 import 'package:ctool/l10n/app_localizations.dart';
 import 'package:ctool/registry/tool.dart';
 
@@ -87,4 +88,62 @@ class FakeEngine extends Engine {
 
   @override
   Future<void> cancel(String id) async {}
+
+  @override
+  Future<({String id, String name})> device() async => (id: 'a' * 64, name: 'Redmi Note 17 Pro 5G');
+  @override
+  Future<bool> verifyLicense(String license) async => license == 'asli';
+  List<String> opened = [];
+  @override
+  Future<bool> openLink(String url) async {
+    opened.add(url);
+    return true;
+  }
+}
+
+/// Stands in for fkstudio.id. [answer] decides what each request gets; every request is kept in [asked].
+class FakeShop extends ProShop {
+  FakeShop([this.answer]) : super(base: 'http://none');
+
+  static const paid = <String, Object?>{'status': 'paid', 'license': 'asli', 'code': 'CTP-7K2M-Q4TX-9HRB', 'email': 'rani@example.com'};
+
+  static const offerJson = <String, Object?>{
+    'on_sale': true,
+    'price': 29000,
+    'max_devices': 2,
+    'methods': [
+      {'code': 'SP', 'name': 'QRIS', 'group': 'qris'},
+      {'code': 'DA', 'name': 'DANA', 'group': 'ewallet'},
+      {'code': 'OV', 'name': 'OVO', 'group': 'ewallet'},
+      {'code': 'BC', 'name': 'BCA', 'group': 'va'},
+      {'code': 'BR', 'name': 'BRI', 'group': 'va'},
+      {'code': 'NC', 'name': 'Bank Neo Commerce', 'group': 'va'},
+      {'code': 'FT', 'name': 'Alfamart, Pegadaian, Kantor Pos', 'group': 'retail'},
+    ],
+  };
+
+  static Map<String, Object?> get invoice => {
+    'id': 'p1',
+    'token': 'rahasia',
+    'payment_url': 'https://passport.duitku.com/x',
+    'expires_at': DateTime.now().add(const Duration(hours: 2)).toUtc().toIso8601String(),
+  };
+
+  /// Null falls through to the usual answer.
+  Map<String, Object?>? Function(String path)? answer;
+  final asked = <({String path, Map<String, Object?>? body, String? token})>[];
+
+  @override
+  Future<Map<String, Object?>> send(String method, String path, {Map<String, Object?>? body, String? token}) async {
+    asked.add((path: path, body: body, token: token));
+    if (answer?.call(path) case final m?) return m;
+    return switch (path) {
+      '/pro' => offerJson,
+      '/purchases' => invoice,
+      _ when path.startsWith('/purchases/') => {'status': 'pending'},
+      '/license/check' => {'active': true},
+      '/restore' => paid,
+      _ => const {},
+    };
+  }
 }

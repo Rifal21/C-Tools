@@ -13,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
+import '../ads/ad_screen.dart';
 import '../../widgets/glyph.dart';
 import '../flow/flow_controller.dart';
 import 'panels.dart';
@@ -200,6 +201,7 @@ class _BgEditorState extends ConsumerState<BgEditor> {
         return;
       }
     }
+    if (!mounted || !await passAd(context, ref) || !mounted) return;
     _s.hd = true;
     await _cut();
   }

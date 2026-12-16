@@ -53,6 +53,7 @@ class OutputFile {
     'mp4' => FileKind.video,
     'm4a' => FileKind.audio,
     'txt' => FileKind.text,
+    'docx' => FileKind.word,
     _ => FileKind.image,
   };
 }
@@ -152,6 +153,15 @@ class Engine {
   }
 
   Future<bool> openLink(String url) async => await _call<bool>('openLink', {'url': url}) ?? false;
+
+  /// An anonymous code for this phone, and the name its owner would recognise.
+  Future<({String id, String name})> device() async {
+    final m = (await _call<Map<Object?, Object?>>('device'))!;
+    return (id: m['id']! as String, name: m['name']! as String);
+  }
+
+  /// Whether a Pro licence is genuine and made for this phone.
+  Future<bool> verifyLicense(String license) async => await _call<bool>('verifyLicense', {'license': license}) ?? false;
   Future<bool> shareText(String text) async => await _call<bool>('shareText', {'text': text}) ?? false;
 
   Future<({String dir, List<String> files})> signatures() async {

@@ -26,6 +26,7 @@ object Files {
         "mp4", "m4v" -> "video/mp4"
         "m4a" -> "audio/mp4"
         "txt" -> "text/plain"
+        "docx" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
     }
 

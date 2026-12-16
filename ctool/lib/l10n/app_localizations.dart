@@ -3834,6 +3834,390 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Belum bisa mengecek. Periksa internetmu.'**
   String get upFailed;
+
+  /// No description provided for @proTagline.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekali bayar, dipakai selamanya.'**
+  String get proTagline;
+
+  /// No description provided for @proActiveShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif di HP ini. Terima kasih!'**
+  String get proActiveShort;
+
+  /// No description provided for @proOnce.
+  ///
+  /// In id, this message translates to:
+  /// **'tanpa tagihan bulanan'**
+  String get proOnce;
+
+  /// No description provided for @proNoAds.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa iklan'**
+  String get proNoAds;
+
+  /// No description provided for @proNoAdsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua tool langsung jalan, tidak perlu menunggu.'**
+  String get proNoAdsHint;
+
+  /// No description provided for @proWord.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ke Word'**
+  String get proWord;
+
+  /// No description provided for @proWordHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah sebanyak yang kamu perlu, tanpa iklan.'**
+  String get proWordHint;
+
+  /// No description provided for @proQuality.
+  ///
+  /// In id, this message translates to:
+  /// **'Kualitas tinggi'**
+  String get proQuality;
+
+  /// No description provided for @proQualityHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Background HD, video 1080p, dan gambar 300 DPI tanpa iklan.'**
+  String get proQualityHint;
+
+  /// No description provided for @proMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Banyak file sekaligus'**
+  String get proMany;
+
+  /// No description provided for @proManyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Lebih dari 10 file sekali proses, tanpa iklan.'**
+  String get proManyHint;
+
+  /// No description provided for @proPhones.
+  ///
+  /// In id, this message translates to:
+  /// **'Bisa dipakai di {count} HP milikmu.'**
+  String proPhones(int count);
+
+  /// No description provided for @proBuy.
+  ///
+  /// In id, this message translates to:
+  /// **'Beli Pro'**
+  String get proBuy;
+
+  /// No description provided for @proRestore.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah pernah beli? Pulihkan'**
+  String get proRestore;
+
+  /// No description provided for @proClosed.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembelian Pro belum dibuka. Kalau sudah punya kode, kamu tetap bisa memulihkannya.'**
+  String get proClosed;
+
+  /// No description provided for @proRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get proRetry;
+
+  /// No description provided for @proEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get proEmail;
+
+  /// No description provided for @proEmailHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode Pro dikirim ke sini. Dipakai kalau kamu ganti HP.'**
+  String get proEmailHint;
+
+  /// No description provided for @proEmailBad.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa lagi alamat emailnya.'**
+  String get proEmailBad;
+
+  /// No description provided for @proPayWith.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar pakai'**
+  String get proPayWith;
+
+  /// No description provided for @proGroupQris.
+  ///
+  /// In id, this message translates to:
+  /// **'QRIS'**
+  String get proGroupQris;
+
+  /// No description provided for @proQrisHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari aplikasi bank atau e-wallet mana pun'**
+  String get proQrisHint;
+
+  /// No description provided for @proGroupWallet.
+  ///
+  /// In id, this message translates to:
+  /// **'E-wallet'**
+  String get proGroupWallet;
+
+  /// No description provided for @proGroupVa.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer virtual account'**
+  String get proGroupVa;
+
+  /// No description provided for @proGroupRetail.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar di gerai'**
+  String get proGroupRetail;
+
+  /// No description provided for @proPay.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar {price}'**
+  String proPay(String price);
+
+  /// No description provided for @proPickMethod.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih cara bayar dulu.'**
+  String get proPickMethod;
+
+  /// No description provided for @proWaitingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu pembayaran'**
+  String get proWaitingTitle;
+
+  /// No description provided for @proWaitingBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesaikan pembayaran lewat {method} sebelum {time}. Pro aktif sendiri begitu uangnya masuk.'**
+  String proWaitingBody(String method, String time);
+
+  /// No description provided for @proOpenPay.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka halaman bayar'**
+  String get proOpenPay;
+
+  /// No description provided for @proCheck.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya sudah bayar'**
+  String get proCheck;
+
+  /// No description provided for @proNotYet.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayarannya belum masuk. Tunggu sebentar, lalu cek lagi.'**
+  String get proNotYet;
+
+  /// No description provided for @proChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti cara bayar'**
+  String get proChange;
+
+  /// No description provided for @proExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran tadi sudah ditutup. Kamu bisa mulai lagi.'**
+  String get proExpired;
+
+  /// No description provided for @proThanks.
+  ///
+  /// In id, this message translates to:
+  /// **'Pro sudah aktif. Terima kasih!'**
+  String get proThanks;
+
+  /// No description provided for @proCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode Pro kamu'**
+  String get proCode;
+
+  /// No description provided for @proCodeHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan kode ini. Di HP lain, pilih Pulihkan lalu masukkan {email} dan kodenya.'**
+  String proCodeHint(String email);
+
+  /// No description provided for @proCopied.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode disalin.'**
+  String get proCopied;
+
+  /// No description provided for @proRestoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pulihkan Pro'**
+  String get proRestoreTitle;
+
+  /// No description provided for @proRestoreBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan email yang dipakai saat membeli dan kode Pro kamu.'**
+  String get proRestoreBody;
+
+  /// No description provided for @proCodeField.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode Pro, contoh CTP-XXXX-XXXX-XXXX'**
+  String get proCodeField;
+
+  /// No description provided for @proRestoreDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Pulihkan'**
+  String get proRestoreDo;
+
+  /// No description provided for @proSendCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Lupa kode? Kirim ke email'**
+  String get proSendCode;
+
+  /// No description provided for @proCodeSent.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalau email itu pernah membeli Pro, kodenya sudah dikirim.'**
+  String get proCodeSent;
+
+  /// No description provided for @proErrNetwork.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum terhubung ke fkstudio. Periksa internetmu.'**
+  String get proErrNetwork;
+
+  /// No description provided for @proErrNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kodenya tidak cocok. Periksa lagi keduanya.'**
+  String get proErrNotFound;
+
+  /// No description provided for @proErrDevices.
+  ///
+  /// In id, this message translates to:
+  /// **'Pro ini sudah aktif di HP lain sampai batasnya. Hubungi fkstudio untuk memindahkannya.'**
+  String get proErrDevices;
+
+  /// No description provided for @proErrAlready.
+  ///
+  /// In id, this message translates to:
+  /// **'Email ini sudah punya Pro. Pulihkan saja, tidak perlu bayar lagi.'**
+  String get proErrAlready;
+
+  /// No description provided for @proErrPay.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran belum bisa dibuat. Coba lagi atau pilih cara lain.'**
+  String get proErrPay;
+
+  /// No description provided for @proErrMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu sering mencoba. Tunggu satu menit.'**
+  String get proErrMany;
+
+  /// No description provided for @proErrServer.
+  ///
+  /// In id, this message translates to:
+  /// **'Server fkstudio sedang bermasalah. Coba lagi nanti.'**
+  String get proErrServer;
+
+  /// No description provided for @toolWord.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ke Word'**
+  String get toolWord;
+
+  /// No description provided for @toolWordTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan PDF bisa diedit lagi, lengkap dengan tabel dan gambarnya.'**
+  String get toolWordTag;
+
+  /// No description provided for @toolWordDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah ke Word'**
+  String get toolWordDo;
+
+  /// No description provided for @toolWordBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusun dokumen Word'**
+  String get toolWordBusy;
+
+  /// No description provided for @filesWord.
+  ///
+  /// In id, this message translates to:
+  /// **'Word'**
+  String get filesWord;
+
+  /// No description provided for @wordScanned.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ini hasil scan, jadi tulisannya dibaca dari gambar. Periksa lagi ejaan, angka, dan susunannya.'**
+  String get wordScanned;
+
+  /// No description provided for @adLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Iklan'**
+  String get adLabel;
+
+  /// No description provided for @adTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Usahamu belum punya website?'**
+  String get adTitle;
+
+  /// No description provided for @adBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Kami merancang dan membangun website yang rapi dibuka di HP maupun laptop. Harga tertera di tiap paket, dan bisa bayar DP dulu.'**
+  String get adBody;
+
+  /// No description provided for @adOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat paket website'**
+  String get adOpen;
+
+  /// No description provided for @adContinue.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan'**
+  String get adContinue;
+
+  /// No description provided for @adWait.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut dalam {seconds}'**
+  String adWait(int seconds);
+
+  /// No description provided for @adPro.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilangkan iklan dengan Pro'**
+  String get adPro;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

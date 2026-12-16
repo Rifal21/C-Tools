@@ -4,12 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/app_info.dart';
 import '../../core/engine.dart';
 import '../../core/format.dart';
+import '../../core/motion.dart';
+import '../../core/pro.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../../core/update.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
+import '../pro/pro_screen.dart';
 import 'policy_screen.dart';
 
 /// CORE-06.
@@ -41,6 +44,7 @@ class SettingsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(left: 4),
                 child: Semantics(header: true, child: Text(l.navSettings, style: context.type.displayMedium)),
               ),
+              if (ref.watch(flagsProvider).pro) const _Pro(),
               _Group(l.setAppearance, [
                 _Pick(
                   title: l.setTheme,
@@ -152,6 +156,50 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The way in to C-Tool Pro, and where an owner sees that it is active.
+class _Pro extends ConsumerWidget {
+  const _Pro();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
+    final pro = ref.watch(proProvider);
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Squish(
+        color: pro.active ? Hue.leaf : Hue.sun,
+        radius: 26,
+        onTap: () => Navigator.push(context, RevealRoute<void>(page: const ProScreen())),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('C-Tool Pro', style: context.type.titleLarge!.copyWith(color: Hue.ink)),
+                    const SizedBox(height: 2),
+                    Text(
+                      pro.active
+                          ? l.proActiveShort
+                          : pro.pending != null
+                          ? l.proWaitingTitle
+                          : l.proTagline,
+                      style: context.type.bodyMedium!.copyWith(color: Hue.ink),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Hue.ink),
             ],
           ),
         ),

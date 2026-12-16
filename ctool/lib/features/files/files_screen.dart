@@ -76,6 +76,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                             for (final (kind, label) in [
                               (null, l.filesAll),
                               (FileKind.pdf, l.filesPdf),
+                              (FileKind.word, l.filesWord),
                               (FileKind.image, l.filesImage),
                               (FileKind.video, l.filesMedia),
                             ])

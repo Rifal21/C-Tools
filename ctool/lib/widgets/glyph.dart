@@ -80,6 +80,8 @@ class GlyphPainter extends CustomPainter {
         _stamp(canvas, p);
       case GlyphKind.lock:
         _lock(canvas, p);
+      case GlyphKind.word:
+        _word(canvas, v);
       case GlyphKind.ocr:
         _ocr(canvas, v);
       case GlyphKind.collage:
@@ -560,6 +562,34 @@ class GlyphPainter extends CustomPainter {
     c.drawRRect(body, _s(4.5));
     c.drawCircle(const Offset(64, 71), 4.5, _f(Hue.ink));
     c.drawLine(const Offset(64, 72), const Offset(64, 80), _s(4));
+  }
+
+  /// A page slides out from behind another and its lines fill in, ready to be typed in.
+  void _word(Canvas c, double v) {
+    final t = v == 0 || v == 1 ? 1.0 : Curves.easeOutBack.transform((v / 0.5).clamp(0.0, 1.0));
+    final back = RRect.fromRectAndRadius(const Rect.fromLTWH(12, 10, 46, 60), const Radius.circular(9));
+    c.drawRRect(back, _f(accent));
+    c.drawRRect(back, _s(4.5));
+    c.save();
+    c.translate(-16 * (1 - t), -10 * (1 - t));
+    final page = RRect.fromRectAndRadius(const Rect.fromLTWH(34, 26, 54, 64), const Radius.circular(9));
+    c.drawRRect(page, _f(Colors.white));
+    c.drawRRect(page, _s(4.5));
+    c.drawPath(
+      Path()
+        ..moveTo(44, 40)
+        ..lineTo(50, 58)
+        ..lineTo(57, 44)
+        ..lineTo(64, 58)
+        ..lineTo(70, 40),
+      _s(4.5),
+    );
+    c.restore();
+    final w = v == 0 || v == 1 ? 1.0 : ((v - 0.4) / 0.4).clamp(0.0, 1.0);
+    for (var i = 0; i < 2; i++) {
+      final part = (w * 2 - i).clamp(0.0, 1.0);
+      if (part > 0) c.drawLine(Offset(45, 69 + i * 10), Offset(45 + (i == 0 ? 32 : 20) * part, 69 + i * 10), _s(4));
+    }
   }
 
   void _ocr(Canvas c, double v) {

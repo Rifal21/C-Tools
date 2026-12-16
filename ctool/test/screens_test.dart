@@ -3,10 +3,15 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:ctool/app.dart';
+import 'package:ctool/core/flags.dart';
 import 'package:ctool/core/store.dart';
+import 'package:ctool/core/pro.dart';
 import 'package:ctool/core/update.dart';
 import 'package:ctool/registry/tools.dart';
+import 'package:ctool/core/engine.dart';
+import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/result_view.dart';
+import 'package:ctool/features/pro/pro_screen.dart';
 import 'package:ctool/widgets/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -65,6 +70,7 @@ void main() {
   ]) {
     group(label, () {
       late FakeEngine engine;
+      late FakeShop shop;
 
       Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = ''}) async {
         tester.view.physicalSize = size * 2;
@@ -73,10 +79,13 @@ void main() {
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearAllTestValues);
         engine = FakeEngine();
+        shop = FakeShop();
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
               engineProvider.overrideWithValue(engine),
+              proShopProvider.overrideWithValue(shop),
+              flagsProvider.overrideWithValue(const Flags(pro: true, ads: true)),
               settingsProvider.overrideWith(
                 () => _Settings({if (onboarded) 'onboarded': '1', 'theme': theme, 'locale': locale, 'recent': recent}),
               ),
@@ -282,6 +291,125 @@ void main() {
         await tester.tap(find.byType(Choice).at(1));
         await tester.pumpAndSettle();
         await shot(tester, '63-cv');
+      });
+
+      testWidgets('PDF to Word: an ad first, unless Pro', (tester) async {
+        await open(tester);
+        engine.outputs = const [OutputFile(path: '/out/x/skripsi.docx', name: 'skripsi.docx', size: 90000)];
+        await openTool(tester, 'doc.pdf_to_word');
+        engine.picks = [pdf('skripsi.pdf', 40)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await shot(tester, '80-word');
+
+        // Backing out of the ad starts nothing.
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(find.byType(AdScreen), findsOneWidget);
+        await shot(tester, '81-ad');
+        await tester.tap(find.byIcon(Icons.close_rounded).last);
+        await tester.pumpAndSettle();
+        expect(find.byType(AdScreen), findsNothing);
+        expect(engine.lastOptions, isNull);
+
+        // The button waits, then lets the work begin. A failed try is not charged with a second ad.
+        engine.outcome = const EngineError('E_UNKNOWN');
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pump();
+        expect(find.byType(AdScreen), findsOneWidget);
+        await tester.tap(find.byType(BigButton).at(tester.widgetList(find.byType(BigButton)).length - 2));
+        expect(engine.opened, [adLink]);
+        for (var i = 0; i < adSeconds; i++) {
+          await tester.pump(const Duration(seconds: 1));
+        }
+        await shot(tester, '82-ad-ready');
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(engine.lastOptions, isNotNull);
+        engine.outcome = null;
+        await tapFirst(tester, find.byType(BigButton).at(1));
+        await tester.pump();
+        expect(find.byType(AdScreen), findsNothing);
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(find.byType(ResultView), findsOneWidget);
+        await shot(tester, '83-word-done');
+
+        // Pro goes straight to work.
+        await tester.pumpWidget(const SizedBox());
+        await open(tester);
+        await ProviderScope.containerOf(tester.element(find.byType(ListView).first)).read(proProvider.notifier).restore('a@b.co', 'x');
+        await openTool(tester, 'doc.pdf_to_word');
+        engine.picks = [pdf('skripsi.pdf', 40)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pump();
+        expect(find.byType(AdScreen), findsNothing);
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(engine.lastOptions, isNotNull);
+      });
+
+      testWidgets('Pro: offer, pay, wait and own', (tester) async {
+        await open(tester);
+        await tester.tap(find.byIcon(Icons.tune_rounded));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('C-Tool Pro'));
+        await tester.pumpAndSettle();
+        await shot(tester, '70-pro');
+
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await shot(tester, '71-pro-buy');
+        // Nothing is sent until the email looks right.
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(shop.asked.where((a) => a.path == '/purchases'), isEmpty);
+        await tester.enterText(find.byType(TextField), 'rani@example.com');
+        await tapFirst(tester, find.text('DANA'));
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(shop.asked.singleWhere((a) => a.path == '/purchases').body!['method'], 'DA');
+        expect(engine.opened, ['https://passport.duitku.com/x']);
+        await shot(tester, '72-pro-waiting');
+
+        shop.answer = (path) => path == '/purchases/p1' ? FakeShop.paid : null;
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        expect(find.text('CTP-7K2M-Q4TX-9HRB'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        await shot(tester, '73-pro-active');
+      });
+
+      testWidgets('Pro: restore on another phone', (tester) async {
+        await open(tester);
+        await tester.tap(find.byIcon(Icons.tune_rounded));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('C-Tool Pro'));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byType(TextButton),
+          120,
+          scrollable: find.descendant(of: find.byType(ProScreen), matching: find.byType(Scrollable)).first,
+        );
+        await tapFirst(tester, find.byType(TextButton));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).first, 'rani@example.com');
+        await tester.enterText(find.byType(TextField).last, 'ctp 7k2m q4tx 9hrb');
+        await tester.pumpAndSettle();
+        shop.answer = (path) => path == '/restore' ? throw const ProError('not_found') : null;
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        await shot(tester, '74-pro-restore');
+        shop.answer = null;
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(find.text('CTP-7K2M-Q4TX-9HRB'), findsOneWidget);
       });
 
       testWidgets('fast drags move corners the whole way', (tester) async {

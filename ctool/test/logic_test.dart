@@ -47,8 +47,8 @@ void main() {
 
   group('registry', () {
     test('covers every planned tool and every chain leads somewhere that fits', () {
-      expect(allTools.length, 25);
-      expect(allTools.map((t) => t.id).toSet().length, 25);
+      expect(allTools.length, 26);
+      expect(allTools.map((t) => t.id).toSet().length, 26);
       for (final t in allTools) {
         expect(t.title(id), isNotEmpty);
         for (final next in t.chainTo) {
