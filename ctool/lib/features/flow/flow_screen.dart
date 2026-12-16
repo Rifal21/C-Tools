@@ -57,6 +57,7 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
         await history.add(tool.id, files, result);
       },
     );
+    _flow.collect = _collect;
     ref.read(analyticsProvider).log('tool_view', {'tool_id': tool.id, 'entry': widget.entry});
     if (widget.initial.isNotEmpty) {
       _flow.stage = Stage.selecting;
@@ -83,12 +84,20 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
 
   /// Asks for passwords, reports unreadable files by name, and keeps the rest.
   Future<void> _accept(List<PickedFile> picked) async {
+    final ready = await _vet(picked);
+    if (!mounted) return;
+    final left = _flow.addFiles(ready);
+    if (left > 0) toast(context, L10n.of(context).maxFiles(_flow.maxFiles), lift: 84);
+  }
+
+  /// The readable ones, with passwords taken off. Says which file was left out and why.
+  Future<List<PickedFile>> _vet(List<PickedFile> picked) async {
     final l = L10n.of(context);
     final ready = <PickedFile>[];
     EngineError? bad;
     for (final f in picked) {
       if (f.error == 'E_PASSWORD_REQUIRED') {
-        if (!mounted) return;
+        if (!mounted) return ready;
         final open = await showDialog<PickedFile>(
           context: context,
           barrierDismissible: false,
@@ -103,12 +112,19 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
         ready.add(f);
       }
     }
-    if (!mounted) return;
-    final left = _flow.addFiles(ready);
-    if (bad != null) {
-      toast(context, bad.message(l), lift: 84);
-    } else if (left > 0) {
-      toast(context, l.maxFiles(_flow.maxFiles), lift: 84);
+    if (bad != null && mounted) toast(context, bad.message(l), lift: 84);
+    return ready;
+  }
+
+  /// For panels: asks where from, picks, vets. Empty when the user backs out.
+  Future<List<PickedFile>> _collect() async {
+    final from = await _chooseSource();
+    if (from == null || !mounted) return const [];
+    try {
+      return await _vet(await from());
+    } on EngineError catch (e) {
+      if (mounted) toast(context, e.message(L10n.of(context)), lift: 84);
+      return const [];
     }
   }
 
@@ -151,6 +167,7 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
       return [
         (many ? l.pickPdfs : l.pickPdf, Icons.upload_file_rounded, () => _engine.pickDocuments(types: pdf, multiple: many)),
         if (both) (l.pickPhotos, Icons.photo_library_rounded, () => _engine.pickImages(multiple: many)),
+        if (both && tool.id != 'doc.merge_pdf') (l.takePhoto, Icons.photo_camera_rounded, _engine.takePhoto),
       ];
     }
     if (tool.inputs.contains(FileKind.video)) {
@@ -167,9 +184,13 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
   }
 
   Future<void> _addMore() async {
-    final l = L10n.of(context);
-    final sources = _sources(l);
-    if (sources.length == 1) return _pick(sources.single.$3);
+    final from = await _chooseSource();
+    if (from != null) await _pick(from);
+  }
+
+  Future<Future<List<PickedFile>> Function()?> _chooseSource() async {
+    final sources = _sources(L10n.of(context));
+    if (sources.length == 1) return sources.single.$3;
     final choice = await showModalBottomSheet<int>(
       context: context,
       builder: (context) => SafeArea(
@@ -188,7 +209,7 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
         ),
       ),
     );
-    if (choice != null) await _pick(sources[choice].$3);
+    return choice == null ? null : sources[choice].$3;
   }
 
   @override

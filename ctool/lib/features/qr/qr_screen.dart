@@ -16,7 +16,7 @@ import '../../registry/tools.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
 import '../flow/flow_screen.dart';
-import '../flow/result_view.dart';
+import '../flow/standalone.dart';
 import '../tools/panels.dart';
 import 'qr_content.dart';
 
@@ -518,55 +518,20 @@ class _MakerState extends ConsumerState<_Maker> {
   });
 
   Future<void> _save() async {
-    final l = L10n.of(context);
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _busy = true);
-    final private = ref.read(settingsProvider).keep == Keep.private;
-    try {
-      final done = await ref
-          .read(engineProvider)
-          .run(
-            tool: widget.tool.id,
-            inputs: const [],
-            options: {
-              'text': _content,
-              'color': _color.toARGB32(),
-              'name': defaultOutputName(inputs: const [], tool: 'QR', now: DateTime.now()),
-            },
-            notice: widget.tool.busy(l),
-            l10n: l,
-          );
-      if (!mounted) return;
-      if (!private) {
-        await ref.read(settingsProvider.notifier).used(widget.tool.id);
-        await ref.read(historyProvider.notifier).add(widget.tool.id, const [], done);
-      }
-      if (!mounted) return;
-      await Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) => Scaffold(
-            body: ResultView(
-              tool: widget.tool,
-              outputs: done.outputs,
-              dir: done.dir,
-              inputSize: 0,
-              private: private,
-              celebrate: true,
-              onDelete: () async {
-                await ref.read(historyProvider.notifier).remove(done.id, done.dir);
-                if (context.mounted) Navigator.pop(context);
-              },
-            ),
-          ),
-        ),
-      );
-      if (private) await ref.read(historyProvider.notifier).remove(done.id, done.dir);
-    } on EngineError catch (e) {
-      if (mounted) toast(context, e.message(l));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    await runStandalone(
+      context,
+      ref,
+      tool: widget.tool,
+      job: widget.tool.id,
+      options: {
+        'text': _content,
+        'color': _color.toARGB32(),
+        'name': defaultOutputName(inputs: const [], tool: 'QR', now: DateTime.now()),
+      },
+    );
+    if (mounted) setState(() => _busy = false);
   }
 
   @override

@@ -35,7 +35,29 @@ class FlowController extends ChangeNotifier {
     for (final o in tool.options) {
       options[o.key] = o.initial;
     }
+    if (tool.source == ToolSource.guided) stage = Stage.configuring;
     switch (tool.id) {
+      case 'job.application':
+        options.addAll({'output': 'one', 'target_kb': 1024.0});
+      case 'doc.stamp_pdf':
+        options.addAll({
+          'numbers': true,
+          'format': 'plain',
+          'position': 'bottom_center',
+          'from_page': 1,
+          'first_number': 1,
+          'watermark': '',
+          'direction': 'diagonal',
+          'opacity': 0.16,
+        });
+      case 'doc.lock_pdf':
+        options.addAll({'mode': 'lock', 'password': '', 'password2': ''});
+      case 'img.card':
+        options.addAll({'copies': 1, 'gray': false, 'corners': <List<double>>[]});
+      case 'img.collage':
+        options['cells'] = null;
+      case 'med.trim_video':
+        options.addAll({'start': null, 'end': null, 'mute': false});
       case 'doc.compress_pdf':
         options.addAll({
           'mode': switch (settings.pdfQuality) {
@@ -98,6 +120,9 @@ class FlowController extends ChangeNotifier {
   List<PageEdit> pages = [];
   String? customName;
 
+  /// Lets a panel ask for more files. Passwords and unreadable files are dealt with before they return.
+  Future<List<PickedFile>> Function()? collect;
+
   /// Work a full-screen editor wants back after a cancelled or failed job.
   ChangeNotifier? session;
   double progress = 0;
@@ -148,9 +173,21 @@ class FlowController extends ChangeNotifier {
     if (tool.id == 'doc.organize_pdf' && files.isNotEmpty) {
       pages = [for (var i = 1; i <= (files.single.pages ?? 0); i++) PageEdit(i, i)];
     }
-    stage = files.isEmpty ? Stage.idle : Stage.configuring;
+    if (tool.id == 'doc.lock_pdf' && files.isNotEmpty) {
+      // Opened with its password a moment ago, so taking the password off is the likely wish.
+      options['mode'] = files.single.path.endsWith('/unlocked.pdf') ? 'unlock' : 'lock';
+    }
+    stage = files.isEmpty && tool.source != ToolSource.guided ? Stage.idle : Stage.configuring;
     notifyListeners();
     return picked.length > room ? picked.length - room : 0;
+  }
+
+  /// Replaces the list wholesale, for panels that sort files into places of their own.
+  void setFiles(List<PickedFile> next) {
+    files
+      ..clear()
+      ..addAll(next);
+    notifyListeners();
   }
 
   void removeFile(PickedFile file) {
@@ -167,6 +204,7 @@ class FlowController extends ChangeNotifier {
 
   /// Why the job cannot start yet, in words, or null when it can.
   String? problem(L10n l, String locale) {
+    if (tool.source == ToolSource.guided && files.isEmpty) return l.apNone;
     if (files.length < tool.min) return l.minFiles(tool.min);
     if (totalBytes > maxBytes) return l.maxBytes(formatBytes(maxBytes, locale));
     final count = files.first.pages ?? 0;
@@ -180,6 +218,16 @@ class FlowController extends ChangeNotifier {
         if (pages.isEmpty) return l.pagesNone;
       case 'doc.compress_pdf' || 'img.compress':
         if (options['mode'] == 'target' && ((options['target_kb'] as double?) ?? 0) <= 0) return l.targetInvalid;
+      case 'doc.stamp_pdf':
+        final marked = (options['watermark']! as String).trim().isNotEmpty;
+        if (options['numbers'] != true && !marked) return l.stNothing;
+        final from = options['from_page'] as int? ?? 0;
+        if (options['numbers'] == true && (from < 1 || from > count)) return l.stRange(count);
+      case 'doc.lock_pdf':
+        if (options['mode'] == 'lock') {
+          if ((options['password']! as String).isEmpty) return l.lkEmpty;
+          if (options['password'] != options['password2']) return l.lkDiffer;
+        }
       case 'img.remove_bg':
         if (options['mask'] == null) return l.bgFinding;
       case 'img.passport':
@@ -201,15 +249,16 @@ class FlowController extends ChangeNotifier {
 
   /// What the native engine receives: the panel state, reduced to what the job needs.
   Map<String, Object?> jobOptions(L10n l) {
-    final out = {...options}..removeWhere((k, v) => v is Set || k == 'ranges_text' || k == 'pages_mode' || v == null);
+    final out = {...options}
+      ..removeWhere((k, v) => v is Set || k == 'ranges_text' || k == 'pages_mode' || k == 'password2' || v == null);
     final names = [for (final f in files) f.name];
-    final plain = tool.multipleOutputs && options['mode'] != 'pick';
+    final plain = tool.multipleOutputs && options['mode'] != 'pick' && names.isNotEmpty && tool.source != ToolSource.guided;
     final chosen = cleanName(customName ?? '');
     out['name'] = chosen.isNotEmpty
         ? chosen
         : plain
         ? baseName(names.first)
-        : defaultOutputName(inputs: names, tool: tool.title(l), now: _now());
+        : defaultOutputName(inputs: tool.source == ToolSource.guided ? const [] : names, tool: tool.title(l), now: _now());
     List<int> selected() => get<Set<int>>('selected').toList()..sort();
     switch (tool.id) {
       case 'doc.split_pdf':
@@ -310,18 +359,25 @@ class FlowController extends ChangeNotifier {
       'text',
       'boxes',
       'marks',
+      'corners',
+      'cells',
+      'start',
+      'end',
+      'password',
+      'password2',
+      'watermark',
     ]) {
       if (options.containsKey(k)) {
         options[k] = switch (k) {
           'selected' => <int>{},
-          'ranges_text' || 'text' => '',
-          'boxes' => <List<double>>[],
+          'ranges_text' || 'text' || 'password' || 'password2' || 'watermark' => '',
+          'boxes' || 'corners' => <List<double>>[],
           'marks' => <Map<String, Object?>>[],
           _ => null,
         };
       }
     }
-    stage = Stage.idle;
+    stage = tool.source == ToolSource.guided ? Stage.configuring : Stage.idle;
     notifyListeners();
   }
 

@@ -356,7 +356,12 @@ class _CropBoxState extends State<_CropBox> {
   /// Which sides move: -1 left or top, 1 right or bottom, 0 neither. (0, 0) moves the frame.
   (int, int)? _grab;
 
+  /// The frame as of the last move. `widget.crop` only catches up on the next frame, and several
+  /// moves can arrive before that.
+  late Rect _now;
+
   void _start(Offset at, Size size) {
+    _now = widget.crop;
     final r = Rect.fromLTRB(
       widget.crop.left * size.width,
       widget.crop.top * size.height,
@@ -382,12 +387,12 @@ class _CropBoxState extends State<_CropBox> {
     if (grab == null) return;
     final dx = delta.dx / size.width;
     final dy = delta.dy / size.height;
-    final c = widget.crop;
+    final c = _now;
     final (x, y) = grab;
     if (x == 0 && y == 0) {
       final ox = dx.clamp(-c.left, 1 - c.right);
       final oy = dy.clamp(-c.top, 1 - c.bottom);
-      return widget.onChanged(c.shift(Offset(ox, oy)));
+      return _report(c.shift(Offset(ox, oy)));
     }
     const least = 0.04;
     var l = c.left, t = c.top, r = c.right, b = c.bottom;
@@ -405,7 +410,12 @@ class _CropBoxState extends State<_CropBox> {
       if (y < 0) t = b - h;
       if (y > 0) b = t + h;
     }
-    widget.onChanged(Rect.fromLTRB(l, t, r, b));
+    _report(Rect.fromLTRB(l, t, r, b));
+  }
+
+  void _report(Rect r) {
+    _now = r;
+    widget.onChanged(r);
   }
 
   @override

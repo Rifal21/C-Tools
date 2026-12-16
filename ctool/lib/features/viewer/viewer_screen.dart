@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/engine.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -31,7 +32,10 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
 
   Future<int> _load() async {
     if (!_pdf) return 1;
-    return widget.pages ?? (await ref.read(engineProvider).probe(widget.path)).pages ?? 0;
+    if (widget.pages case final known?) return known;
+    final file = await ref.read(engineProvider).probe(widget.path);
+    if (file.error case final code?) throw EngineError(code, widget.name);
+    return file.pages ?? 0;
   }
 
   @override
@@ -88,7 +92,13 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                 builder: (context, snap) {
                   if (snap.hasError || snap.data == 0) {
                     return Center(
-                      child: Padding(padding: const EdgeInsets.all(24), child: Notice(l.viewerError)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Notice(switch (snap.error) {
+                          final EngineError e => e.message(l),
+                          _ => l.viewerError,
+                        }),
+                      ),
                     );
                   }
                   if (!snap.hasData) return Center(child: CircularProgressIndicator(semanticsLabel: l.opening));

@@ -47,8 +47,8 @@ void main() {
 
   group('registry', () {
     test('covers every planned tool and every chain leads somewhere that fits', () {
-      expect(allTools.length, 17);
-      expect(allTools.map((t) => t.id).toSet().length, 17);
+      expect(allTools.length, 25);
+      expect(allTools.map((t) => t.id).toSet().length, 25);
       for (final t in allTools) {
         expect(t.title(id), isNotEmpty);
         for (final next in t.chainTo) {
@@ -253,6 +253,46 @@ void main() {
       expect(video.jobOptions(id)['target_mb'], 16.0);
       video.restart();
       expect(sign.options['marks'], isNotEmpty);
+    });
+
+    test('a bundle keeps slots together and needs at least one file', () {
+      final f = flow('job.application');
+      expect(f.stage, Stage.configuring);
+      expect(f.problem(id, 'id'), id.apNone);
+      f.options['groups'] = [
+        {'name': 'CV', 'count': 1},
+      ];
+      f.setFiles([pdf('cv.pdf', 2)]);
+      expect(f.problem(id, 'id'), isNull);
+      expect(f.jobOptions(id)['name'], 'Berkas_lamaran_20261205_0907');
+      f.restart();
+      expect(f.stage, Stage.configuring);
+    });
+
+    test('passwords must match, are never logged, and the second copy is not sent', () async {
+      final f = flow('doc.lock_pdf')..addFiles([pdf('Gaji.pdf', 1)]);
+      expect(f.problem(id, 'id'), id.lkEmpty);
+      f.set('password', 'kucing77');
+      expect(f.problem(id, 'id'), id.lkDiffer);
+      f.set('password2', 'kucing77');
+      expect(f.problem(id, 'id'), isNull);
+      expect(f.jobOptions(id).containsKey('password2'), isFalse);
+      engine.outcome = null;
+      await f.run(id);
+      expect(events.join(), isNot(contains('kucing77')));
+    });
+
+    test('page numbers start inside the file', () {
+      final f = flow('doc.stamp_pdf')..addFiles([pdf('Skripsi.pdf', 80)]);
+      expect(f.problem(id, 'id'), isNull);
+      f.set('from_page', 81);
+      expect(f.problem(id, 'id'), id.stRange(80));
+      f
+        ..set('numbers', false)
+        ..set('from_page', 1);
+      expect(f.problem(id, 'id'), id.stNothing);
+      f.set('watermark', 'DRAFT');
+      expect(f.problem(id, 'id'), isNull);
     });
 
     test('a single-file tool replaces its file instead of stacking', () {

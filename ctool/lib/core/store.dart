@@ -48,6 +48,7 @@ class Settings {
   ThemeMode get theme => ThemeMode.values.asNameMap()[values['theme']] ?? ThemeMode.system;
   Locale? get locale => values['locale'] == null || values['locale'] == '' ? null : Locale(values['locale']!);
   Keep get keep => Keep.values.asNameMap()[values['keep']] ?? Keep.month;
+  bool get updates => values['updates'] != '0';
   bool get stats => values['stats'] == '1';
   String get pdfQuality => values['pdf_quality'] ?? 'medium';
   String get imageQuality => values['image_quality'] ?? 'medium';

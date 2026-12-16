@@ -6,6 +6,7 @@ import '../../core/engine.dart';
 import '../../core/format.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
+import '../../core/update.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
@@ -95,6 +96,29 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ]),
               _Group(l.setAbout, [
+                if (ref.watch(updateProvider.notifier).enabled) ...[
+                  SwitchListTile(
+                    value: s.updates,
+                    onChanged: (v) => set({'updates': v ? '1' : '0'}),
+                    contentPadding: const EdgeInsets.fromLTRB(16, 6, 12, 6),
+                    title: Text(l.upSetting, style: context.type.titleSmall),
+                    subtitle: Text(l.upSettingHint, style: context.type.bodySmall),
+                  ),
+                  _Item(
+                    title: l.upCheck,
+                    detail: l.setVersion(appVersion),
+                    onTap: () async {
+                      final answer = await ref.read(updateProvider.notifier).check();
+                      if (!context.mounted) return;
+                      final found = ref.read(updateProvider);
+                      toast(context, switch (answer) {
+                        UpdateAnswer.found when found != null => l.upTitle(found.version),
+                        UpdateAnswer.failed => l.upFailed,
+                        _ => l.upLatest,
+                      });
+                    },
+                  ),
+                ],
                 _Item(
                   title: l.setPolicy,
                   onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PolicyScreen())),

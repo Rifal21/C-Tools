@@ -1062,8 +1062,7 @@ class L10nId extends L10n {
   String get toolPassport => 'Pas foto';
 
   @override
-  String get toolPassportTag =>
-      'Latar merah atau biru, ukuran pas, siap upload dan cetak.';
+  String get toolPassportTag => 'Latar merah atau biru, siap upload dan cetak.';
 
   @override
   String get toolPassportDo => 'Buat pas foto';
@@ -1469,4 +1468,562 @@ class L10nId extends L10n {
 
   @override
   String get qrMail => 'Tulis email';
+
+  @override
+  String get catCareer => 'Lamaran & berkas';
+
+  @override
+  String get homeAll => 'Semua';
+
+  @override
+  String get toolApply => 'Berkas lamaran';
+
+  @override
+  String get toolApplyTag =>
+      'Susun surat, CV, ijazah, dan KTP jadi satu PDF yang muat di portal.';
+
+  @override
+  String get toolApplyDo => 'Buat berkas lamaran';
+
+  @override
+  String get toolApplyBusy => 'Menyusun berkas lamaran';
+
+  @override
+  String get toolLetter => 'Surat lamaran & CV';
+
+  @override
+  String get toolLetterTag => 'Isi formulir, pilih tampilan, jadi PDF.';
+
+  @override
+  String get toolLetterBusy => 'Mengetik suratmu';
+
+  @override
+  String get toolCard => 'Cetak kartu';
+
+  @override
+  String get toolCardTag =>
+      'KTP atau SIM ukuran asli di A4, depan dan belakang.';
+
+  @override
+  String get toolCardDo => 'Buat lembar cetak';
+
+  @override
+  String get toolCardBusy => 'Meluruskan kartu';
+
+  @override
+  String get toolStamp => 'Nomor & watermark';
+
+  @override
+  String get toolStampTag =>
+      'Nomor halaman dan cap seperti DRAFT di tiap halaman.';
+
+  @override
+  String get toolStampDo => 'Terapkan ke PDF';
+
+  @override
+  String get toolStampBusy => 'Menulis di tiap halaman';
+
+  @override
+  String get toolLock => 'Kunci PDF';
+
+  @override
+  String get toolLockTag =>
+      'Pasang kata sandi, atau lepas bila kamu tahu sandinya.';
+
+  @override
+  String get toolLockDo => 'Kunci PDF';
+
+  @override
+  String get toolUnlockDo => 'Simpan tanpa sandi';
+
+  @override
+  String get toolLockBusy => 'Mengatur kata sandi';
+
+  @override
+  String get toolOcr => 'Foto ke teks';
+
+  @override
+  String get toolOcrTag =>
+      'Salin tulisan dari foto, buku, atau PDF hasil scan.';
+
+  @override
+  String get toolOcrDo => 'Ambil teksnya';
+
+  @override
+  String get toolOcrBusy => 'Membaca tulisan';
+
+  @override
+  String get toolCollage => 'Kolase foto';
+
+  @override
+  String get toolCollageTag => 'Gabung beberapa foto jadi satu gambar.';
+
+  @override
+  String toolCollageDo(int count) {
+    return 'Gabung $count foto';
+  }
+
+  @override
+  String get toolCollageBusy => 'Menata foto';
+
+  @override
+  String get toolTrim => 'Potong video';
+
+  @override
+  String get toolTrimTag => 'Ambil bagian yang perlu saja.';
+
+  @override
+  String get toolTrimDo => 'Potong video';
+
+  @override
+  String get toolTrimBusy => 'Memotong video';
+
+  @override
+  String get errNoText =>
+      'Tidak ada tulisan yang terbaca. Coba foto yang lebih terang dan lurus.';
+
+  @override
+  String get apLetter => 'Surat lamaran';
+
+  @override
+  String get apCv => 'CV';
+
+  @override
+  String get apDiploma => 'Ijazah';
+
+  @override
+  String get apGrades => 'Transkrip nilai';
+
+  @override
+  String get apId => 'KTP';
+
+  @override
+  String get apPhoto => 'Pas foto';
+
+  @override
+  String get apPolice => 'SKCK';
+
+  @override
+  String get apCerts => 'Sertifikat';
+
+  @override
+  String get apOther => 'Berkas lain';
+
+  @override
+  String get apAdd => 'Tambah berkas lain';
+
+  @override
+  String get apName => 'Nama berkas';
+
+  @override
+  String get apHint =>
+      'Isi yang diminta saja. Tahan dan geser untuk mengurutkan.';
+
+  @override
+  String get apEmpty => 'Belum diisi';
+
+  @override
+  String apPick(String name) {
+    return 'Isi $name';
+  }
+
+  @override
+  String get apNone => 'Isi minimal satu berkas.';
+
+  @override
+  String get apOutput => 'Hasilnya';
+
+  @override
+  String get apOne => 'Satu PDF';
+
+  @override
+  String get apEach => 'PDF per berkas';
+
+  @override
+  String get apEachHint => 'Batas ukuran berlaku untuk tiap berkas';
+
+  @override
+  String get apLimit => 'Batas ukuran';
+
+  @override
+  String get apPickPdf => 'PDF';
+
+  @override
+  String get apRaster =>
+      'Sebagian halaman diubah jadi gambar supaya muat. Teksnya tidak bisa dipilih lagi.';
+
+  @override
+  String get ltLetterTab => 'Surat';
+
+  @override
+  String get ltCvTab => 'CV';
+
+  @override
+  String get ltSelf => 'Tentang kamu';
+
+  @override
+  String get ltName => 'Nama lengkap';
+
+  @override
+  String get ltBirth => 'Tempat, tanggal lahir';
+
+  @override
+  String get ltAddress => 'Alamat';
+
+  @override
+  String get ltPhone => 'Nomor HP';
+
+  @override
+  String get ltEmail => 'Email';
+
+  @override
+  String get ltEducation => 'Pendidikan terakhir';
+
+  @override
+  String get ltJob => 'Lowongannya';
+
+  @override
+  String get ltCompany => 'Nama perusahaan';
+
+  @override
+  String get ltCompanyCity => 'Kota perusahaan';
+
+  @override
+  String get ltPosition => 'Posisi yang dilamar';
+
+  @override
+  String get ltSource => 'Info lowongan dari';
+
+  @override
+  String get ltSourceHint => 'Misal Instagram perusahaan';
+
+  @override
+  String get ltCity => 'Kota kamu saat ini';
+
+  @override
+  String get ltTone => 'Pengalaman';
+
+  @override
+  String get ltFresh => 'Baru lulus';
+
+  @override
+  String get ltSkilled => 'Sudah pernah kerja';
+
+  @override
+  String get ltAttach => 'Lampiran';
+
+  @override
+  String get ltText => 'Isi surat';
+
+  @override
+  String get ltOpening => 'Paragraf pembuka';
+
+  @override
+  String get ltBody => 'Paragraf berikutnya';
+
+  @override
+  String get ltRewrite => 'Tulis ulang otomatis';
+
+  @override
+  String get ltSign => 'Tanda tangan';
+
+  @override
+  String get ltSignNone => 'Tanpa';
+
+  @override
+  String get ltSignHint =>
+      'Buat tanda tangan lewat tool Tanda tangan PDF, lalu pakai di sini.';
+
+  @override
+  String get ltMakeLetter => 'Buat surat';
+
+  @override
+  String get ltMakeCv => 'Buat CV';
+
+  @override
+  String ltNeed(String fields) {
+    return 'Lengkapi $fields dulu.';
+  }
+
+  @override
+  String get ltHeadline => 'Profesi atau jurusan';
+
+  @override
+  String get ltSummary => 'Ringkasan diri';
+
+  @override
+  String get ltSummaryHint =>
+      'Dua atau tiga kalimat tentang keahlian dan tujuanmu';
+
+  @override
+  String get ltWork => 'Pengalaman kerja';
+
+  @override
+  String get ltRole => 'Jabatan';
+
+  @override
+  String get ltPlace => 'Perusahaan atau organisasi';
+
+  @override
+  String get ltPeriod => 'Periode';
+
+  @override
+  String get ltPeriodHint => '2023 - sekarang';
+
+  @override
+  String get ltDuties => 'Tugas dan hasil, satu per baris';
+
+  @override
+  String get ltSchool => 'Pendidikan';
+
+  @override
+  String get ltSchoolName => 'Sekolah atau kampus';
+
+  @override
+  String get ltMajor => 'Jurusan';
+
+  @override
+  String get ltNotes => 'Catatan, satu per baris';
+
+  @override
+  String get ltSkills => 'Keahlian';
+
+  @override
+  String get ltSkillsHint => 'Pisahkan dengan koma';
+
+  @override
+  String get ltLanguages => 'Bahasa';
+
+  @override
+  String get ltCertificates => 'Sertifikat & pelatihan, satu per baris';
+
+  @override
+  String get ltAddItem => 'Tambah';
+
+  @override
+  String get ltRemoveItem => 'Hapus bagian ini';
+
+  @override
+  String get ltLook => 'Tampilan';
+
+  @override
+  String get ltPlain => 'Rapi satu kolom';
+
+  @override
+  String get ltPlainHint => 'Paling aman untuk portal yang membaca CV otomatis';
+
+  @override
+  String get ltSide => 'Dua kolom berwarna';
+
+  @override
+  String get ltSideHint => 'Cocok dikirim langsung ke orangnya';
+
+  @override
+  String get ltAccent => 'Warna';
+
+  @override
+  String get ltPhoto => 'Foto di CV';
+
+  @override
+  String get ltPhotoAdd => 'Pilih foto';
+
+  @override
+  String get ltPhotoRemove => 'Lepas foto';
+
+  @override
+  String get ltSaved =>
+      'Isianmu disimpan di HP ini supaya tidak mengetik ulang.';
+
+  @override
+  String get ltContact => 'Kontak';
+
+  @override
+  String get stNumbers => 'Nomor halaman';
+
+  @override
+  String get stFormat => 'Bentuk nomor';
+
+  @override
+  String get stPageWord => 'Halaman 1';
+
+  @override
+  String get stPosition => 'Letak';
+
+  @override
+  String get stBottomCenter => 'Bawah tengah';
+
+  @override
+  String get stBottomRight => 'Bawah kanan';
+
+  @override
+  String get stTopRight => 'Atas kanan';
+
+  @override
+  String get stFrom => 'Mulai dari halaman';
+
+  @override
+  String get stFirst => 'Angka pertama';
+
+  @override
+  String get stMark => 'Watermark';
+
+  @override
+  String get stMarkHint => 'Misal DRAFT atau nama kamu';
+
+  @override
+  String get stDiagonal => 'Miring';
+
+  @override
+  String get stFlat => 'Datar';
+
+  @override
+  String get stStrength => 'Kejelasan';
+
+  @override
+  String get stNothing => 'Nyalakan nomor halaman atau isi watermark.';
+
+  @override
+  String stRange(int count) {
+    return 'Isi halaman 1 sampai $count.';
+  }
+
+  @override
+  String get lkNew => 'Kata sandi baru';
+
+  @override
+  String get lkAgain => 'Ulangi kata sandi';
+
+  @override
+  String get lkEmpty => 'Isi kata sandinya.';
+
+  @override
+  String get lkDiffer => 'Kedua kata sandi belum sama.';
+
+  @override
+  String get lkWarn =>
+      'Catat kata sandinya. Kami tidak menyimpannya, jadi tidak bisa dipulihkan kalau lupa.';
+
+  @override
+  String get lkModeLock => 'Pasang sandi';
+
+  @override
+  String get lkModeUnlock => 'Lepas sandi';
+
+  @override
+  String get lkUnlockNote =>
+      'Hasilnya bisa dibuka siapa saja tanpa kata sandi.';
+
+  @override
+  String get cdFront => 'Depan';
+
+  @override
+  String get cdBack => 'Belakang';
+
+  @override
+  String get cdHint => 'Geser keempat titik ke sudut kartu.';
+
+  @override
+  String get cdCopies => 'Jumlah rangkap';
+
+  @override
+  String get cdGray => 'Hitam putih seperti fotokopi';
+
+  @override
+  String get cdAddBack => 'Tambah sisi belakang';
+
+  @override
+  String get cdPrintNote =>
+      'Saat mencetak, pilih ukuran 100% atau \"Actual size\" supaya ukurannya pas.';
+
+  @override
+  String cdCorner(int number) {
+    return 'Titik sudut $number';
+  }
+
+  @override
+  String get clLayout => 'Susunan';
+
+  @override
+  String get clGrid => 'Kotak';
+
+  @override
+  String get clDown => 'Memanjang ke bawah';
+
+  @override
+  String get clAcross => 'Menyamping';
+
+  @override
+  String get clShape => 'Bentuk';
+
+  @override
+  String get clGap => 'Jarak';
+
+  @override
+  String get clRound => 'Sudut';
+
+  @override
+  String get clColor => 'Warna sela';
+
+  @override
+  String get clHint =>
+      'Geser foto di dalam kotaknya untuk mengatur bagian yang terlihat.';
+
+  @override
+  String clOption(int number) {
+    return 'Susunan $number';
+  }
+
+  @override
+  String get trStart => 'Mulai';
+
+  @override
+  String get trEnd => 'Selesai';
+
+  @override
+  String trLength(String time) {
+    return 'Panjang $time';
+  }
+
+  @override
+  String get trMute => 'Hilangkan suara';
+
+  @override
+  String get trRange => 'Bagian yang diambil';
+
+  @override
+  String get txCopy => 'Salin semua';
+
+  @override
+  String get txEdit => 'Teksnya bisa kamu perbaiki di sini sebelum disimpan.';
+
+  @override
+  String upTitle(String version) {
+    return 'Versi $version sudah ada';
+  }
+
+  @override
+  String get upBody =>
+      'Unduh, lalu pasang. Isi File Saya dan setelanmu tetap ada.';
+
+  @override
+  String get upGet => 'Unduh';
+
+  @override
+  String get upLater => 'Nanti';
+
+  @override
+  String get upSetting => 'Kabari kalau ada versi baru';
+
+  @override
+  String get upSettingHint =>
+      'Mengecek halaman rilis di GitHub paling banyak sekali sehari';
+
+  @override
+  String get upCheck => 'Cek versi baru';
+
+  @override
+  String get upLatest => 'Kamu sudah memakai versi terbaru.';
+
+  @override
+  String get upFailed => 'Belum bisa mengecek. Periksa internetmu.';
 }

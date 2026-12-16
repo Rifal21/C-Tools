@@ -9,12 +9,17 @@ import '../../registry/tool.dart';
 import '../../widgets/common.dart';
 import '../../widgets/glyph.dart';
 import '../flow/flow_screen.dart';
+import '../letter/letter_screen.dart';
 import '../qr/qr_screen.dart';
 
 void openTool(BuildContext context, Tool tool, {required String entry, double radius = 26}) => Navigator.push(
   context,
   RevealRoute<void>(
-    page: tool.source == ToolSource.own ? QrScreen(entry: entry) : FlowScreen(tool: tool, entry: entry),
+    page: switch (tool.id) {
+      'util.qr' => QrScreen(entry: entry),
+      'job.letter' => LetterScreen(entry: entry),
+      _ => FlowScreen(tool: tool, entry: entry),
+    },
     from: globalRect(context),
     radius: radius,
   ),

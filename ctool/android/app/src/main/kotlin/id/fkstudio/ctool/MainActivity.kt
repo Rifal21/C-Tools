@@ -110,7 +110,10 @@ class MainActivity : FlutterFragmentActivity() {
                 PDFBoxResourceLoader.init(applicationContext)
                 val interrupted = JobRunner.recover(applicationContext)
                 Files.sweep(applicationContext)
-                mapOf("interrupted" to interrupted, "needsFolder" to Files.needsFolder)
+                mapOf(
+                    "interrupted" to interrupted, "needsFolder" to Files.needsFolder,
+                    "abi" to Build.SUPPORTED_ABIS.firstOrNull(), "installer" to installer(),
+                )
             }
             "takeShared" -> result.success(shared).also { shared = null }
             "start" -> {
@@ -222,6 +225,13 @@ class MainActivity : FlutterFragmentActivity() {
     } catch (_: Exception) {
         result.success(false)
     }
+
+    /** "com.android.vending" when the app came from Google Play, which then handles updates itself. */
+    @Suppress("DEPRECATION")
+    private fun installer(): String? = runCatching {
+        if (Build.VERSION.SDK_INT >= 30) packageManager.getInstallSourceInfo(packageName).installingPackageName
+        else packageManager.getInstallerPackageName(packageName)
+    }.getOrNull()
 
     private fun withCamera(result: MethodChannel.Result, action: () -> Unit) {
         val permission = Manifest.permission.CAMERA

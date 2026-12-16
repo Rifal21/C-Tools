@@ -31,7 +31,11 @@ class PolicyScreen extends StatelessWidget {
     ('Kata sandi PDF', 'Kata sandi dipakai sekali untuk membuka file, lalu dilupakan. Tidak disimpan dan tidak dicatat.'),
     (
       'Kapan internet dipakai',
-      'Hanya saat kamu setuju mengunduh mode HD untuk Hapus background. Aplikasi mengambil file model dari GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Foto tidak ikut dikirim.',
+      'Ada dua: saat kamu setuju mengunduh mode HD untuk Hapus background, dan saat aplikasi mengecek versi baru, paling banyak sekali sehari. Keduanya menghubungi GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Tidak ada file atau isian yang ikut dikirim. Pengecekan versi bisa dimatikan di Setelan.',
+    ),
+    (
+      'Surat dan CV',
+      'Isian formulir, seperti nama, alamat, dan riwayat kerja, disimpan di HP ini supaya tidak perlu diketik ulang. Hapus lewat Setelan, Hapus semua data.',
     ),
     (
       'Pemindai dokumen',
@@ -69,7 +73,11 @@ class PolicyScreen extends StatelessWidget {
     ('PDF passwords', 'A password is used once to open the file and then forgotten. It is never stored or logged.'),
     (
       'When the internet is used',
-      'Only when you agree to download HD mode for Remove background. The app fetches the model file from GitHub and, as with any web visit, GitHub can see your IP address. Your photos are not sent.',
+      'Twice: when you agree to download HD mode for Remove background, and when the app checks for a new version, at most once a day. Both contact GitHub and, as with any web visit, GitHub can see your IP address. No files and nothing you typed are sent. You can turn the version check off in Settings.',
+    ),
+    (
+      'Letters and CVs',
+      'What you enter in the form, such as your name, address and work history, is kept on this phone so you need not type it again. Remove it with Delete all data in Settings.',
     ),
     (
       'Document scanner',

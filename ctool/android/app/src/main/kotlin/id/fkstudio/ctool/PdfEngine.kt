@@ -9,6 +9,7 @@ import com.tom_roush.pdfbox.multipdf.PDFMergerUtility
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
+import com.tom_roush.pdfbox.util.Matrix
 import com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionGoTo
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationLink
 import java.io.ByteArrayOutputStream
@@ -47,6 +48,21 @@ object PdfEngine {
         CancellableOutputStream(file.outputStream().buffered(1 shl 16), job).use { doc.save(it) }
     }
 
+    /** From "as the reader sees it", origin bottom left, to a page's own and possibly rotated space. */
+    fun upright(page: PDPage): Upright {
+        val box = page.cropBox
+        val turn = ((page.rotation % 360) + 360) % 360
+        val matrix = when (turn) {
+            90 -> Matrix(0f, 1f, -1f, 0f, box.lowerLeftX + box.width, box.lowerLeftY)
+            180 -> Matrix(-1f, 0f, 0f, -1f, box.lowerLeftX + box.width, box.lowerLeftY + box.height)
+            270 -> Matrix(0f, -1f, 1f, 0f, box.lowerLeftX, box.lowerLeftY + box.height)
+            else -> Matrix(1f, 0f, 0f, 1f, box.lowerLeftX, box.lowerLeftY)
+        }
+        return if (turn % 180 == 0) Upright(box.width, box.height, matrix) else Upright(box.height, box.width, matrix)
+    }
+
+    class Upright(val width: Float, val height: Float, val matrix: Matrix)
+
     /** Writes a copy without encryption so every later step can treat the file as a plain PDF. */
     fun unlock(input: InputFile, password: String, dir: File): File {
         val out = File(dir, "unlocked.pdf")
@@ -58,12 +74,17 @@ object PdfEngine {
 
     fun merge(job: JobContext): Map<String, Any?> {
         job.requireSpace(job.inputs.sumOf { it.file.length() } * 2)
+        return mapOf("pages" to mergeInto(job, job.inputs, job.output(job.string("name") + ".pdf"), job::progress))
+    }
+
+    /** Joins PDFs and pictures, in order. Returns the page count. */
+    fun mergeInto(job: JobContext, inputs: List<InputFile>, out: File, step: (Double) -> Unit): Int {
         val sources = ArrayList<PDDocument>()
         val merger = PDFMergerUtility()
         val target = PDDocument(memory(job.workDir))
         try {
-            job.inputs.forEachIndexed { i, input ->
-                job.progress(0.8 * i / job.inputs.size)
+            inputs.forEachIndexed { i, input ->
+                step(0.8 * i / inputs.size)
                 val source = if (input.isPdf) input else imageAsPdf(job, input, i)
                 val doc = open(source, job.workDir)
                 sources.add(doc)
@@ -73,9 +94,9 @@ object PdfEngine {
                     throw ToolException(ErrorCode.CORRUPT, input.name, e)
                 }
             }
-            job.progress(0.85)
-            save(target, job.output(job.string("name") + ".pdf"), job)
-            return mapOf("pages" to target.numberOfPages)
+            step(0.85)
+            save(target, out, job)
+            return target.numberOfPages
         } finally {
             target.close()
             sources.forEach { runCatching { it.close() } }

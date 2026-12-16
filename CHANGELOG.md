@@ -3,6 +3,29 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.2.0
+
+Delapan tool baru, pemberitahuan versi baru, dan Beranda yang lebih rapi. Semua tool tetap diproses di HP.
+
+**Untuk melamar kerja**
+- **Berkas lamaran**: kumpulkan surat, CV, ijazah, dan KTP, lalu jadikan satu PDF atau PDF terpisah yang muat di batas ukuran portal.
+- **Surat lamaran & CV**: isi formulir, pilih tampilan, jadi PDF. Isian disimpan di HP supaya tidak perlu mengetik ulang.
+- **Cetak kartu**: KTP atau SIM diluruskan dan dicetak ukuran asli di A4, depan dan belakang.
+
+**Dokumen**
+- **Nomor & watermark**: nomor halaman biasa atau romawi, dan cap seperti DRAFT.
+- **Kunci PDF**: pasang kata sandi, atau lepas bila kamu tahu sandinya.
+- **Foto ke teks**: salin tulisan dari foto, buku, atau PDF hasil scan, tanpa internet.
+
+**Foto dan video**
+- **Kolase foto**: 2 sampai 9 foto dalam kotak, memanjang ke bawah, atau menyamping.
+- **Potong video**: ambil bagian yang perlu saja.
+
+**Lainnya**
+- Kartu di Beranda saat ada versi baru. Pengecekannya paling banyak sekali sehari dan bisa dimatikan di Setelan.
+- Saringan jenis tool di Beranda.
+- Perbaikan: bingkai potong di Resize & potong sekarang mengikuti jari dengan tepat.
+
 ## 1.1.0
 
 Enam tool baru, semuanya tetap diproses di HP.

@@ -70,6 +70,22 @@ class GlyphPainter extends CustomPainter {
         _videoToAudio(canvas, v, p);
       case GlyphKind.qr:
         _qr(canvas, p);
+      case GlyphKind.apply:
+        _apply(canvas, p);
+      case GlyphKind.letter:
+        _letter(canvas, v);
+      case GlyphKind.card:
+        _card(canvas, p);
+      case GlyphKind.stamp:
+        _stamp(canvas, p);
+      case GlyphKind.lock:
+        _lock(canvas, p);
+      case GlyphKind.ocr:
+        _ocr(canvas, v);
+      case GlyphKind.collage:
+        _collage(canvas, p);
+      case GlyphKind.trim:
+        _trim(canvas, p);
     }
     canvas.restore();
   }
@@ -462,6 +478,145 @@ class GlyphPainter extends CustomPainter {
     if (p > 0) c.drawLine(Offset(8, 18 + 64 * p), Offset(92, 18 + 64 * p), _s(6)..color = accent);
   }
 
+  void _apply(Canvas c, double p) {
+    // Papers drop into the folder.
+    for (final (i, x) in [26.0, 42.0, 58.0].indexed) {
+      c.save();
+      c.translate(x, 20 + 12 * p * (1 - i * 0.2) + i * 3);
+      c.rotate((i - 1) * 0.07);
+      _sheet(c, const Rect.fromLTWH(0, 0, 30, 44), color: i == 1 ? accent : Colors.white, lines: 1, fold: 8);
+      c.restore();
+    }
+    final folder = Path()
+      ..moveTo(12, 46)
+      ..lineTo(38, 46)
+      ..lineTo(45, 54)
+      ..lineTo(88, 54)
+      ..lineTo(88, 83)
+      ..quadraticBezierTo(88, 89, 82, 89)
+      ..lineTo(18, 89)
+      ..quadraticBezierTo(12, 89, 12, 83)
+      ..close();
+    c.drawPath(folder, _f(Colors.white));
+    c.drawPath(folder, _s(4.5));
+    c.drawLine(const Offset(24, 74), const Offset(52, 74), _s(5));
+  }
+
+  void _letter(Canvas c, double v) {
+    _sheet(c, const Rect.fromLTWH(20, 10, 60, 80), lines: 0, fold: 15);
+    c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(29, 20, 16, 19), const Radius.circular(4)), _f(accent));
+    c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(29, 20, 16, 19), const Radius.circular(4)), _s(3.5));
+    // Lines type themselves in.
+    final t = v == 0 || v == 1 ? 1.0 : (v / 0.8).clamp(0.0, 1.0);
+    for (final (i, w) in [40.0, 40.0, 40.0, 24.0].indexed) {
+      final part = (t * 4 - i).clamp(0.0, 1.0);
+      if (part > 0) c.drawLine(Offset(30, 50 + i * 10), Offset(30 + w * part, 50 + i * 10), _s(4.2));
+    }
+  }
+
+  void _card(Canvas c, double p) {
+    _sheet(c, const Rect.fromLTWH(18, 8, 64, 84), lines: 0, fold: 14);
+    for (final (i, y) in [28.0, 58.0].indexed) {
+      c.save();
+      // Crooked photos straighten into the sheet.
+      c.translate(50, y + 12);
+      c.rotate((i == 0 ? -0.2 : 0.2) * p);
+      final r = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 42, height: 24), const Radius.circular(4));
+      c.drawRRect(r, _f(i == 0 ? accent : Colors.white));
+      c.drawRRect(r, _s(3.6));
+      if (i == 0) {
+        c.drawCircle(const Offset(-11, 0), 4.5, _f(Hue.ink));
+        c.drawLine(const Offset(0, -3), const Offset(13, -3), _s(3));
+        c.drawLine(const Offset(0, 4), const Offset(9, 4), _s(3));
+      } else {
+        c.drawRect(const Rect.fromLTWH(-19, -6, 38, 5), _f(Hue.ink));
+      }
+      c.restore();
+    }
+  }
+
+  void _stamp(Canvas c, double p) {
+    _sheet(c, const Rect.fromLTWH(20, 26, 60, 66), lines: 2, fold: 13);
+    c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(30, 70, 40, 14), const Radius.circular(4)), _s(4)..color = accent);
+    // The stamp lifts, then lands again.
+    final y = -26 * p;
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(28, 54 + y, 44, 13), const Radius.circular(4)), _f(accent));
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(28, 54 + y, 44, 13), const Radius.circular(4)), _s(4));
+    c.drawRect(Rect.fromLTWH(45, 36 + y, 10, 18), _f(Hue.ink));
+    c.drawCircle(Offset(50, 32 + y), 10, _f(Hue.ink));
+  }
+
+  void _lock(Canvas c, double p) {
+    _sheet(c, const Rect.fromLTWH(14, 10, 52, 70), lines: 3);
+    c.save();
+    // The shackle opens and snaps shut.
+    c.translate(64, 56 - 9 * p);
+    c.drawArc(const Rect.fromLTWH(-12, -14, 24, 26), math.pi, math.pi, false, _s(6));
+    c.drawLine(const Offset(-12, -1), const Offset(-12, 12), _s(6));
+    c.drawLine(const Offset(12, -1), Offset(12, 12 - 9 * p), _s(6));
+    c.restore();
+    final body = RRect.fromRectAndRadius(const Rect.fromLTWH(44, 58, 40, 32), const Radius.circular(8));
+    c.drawRRect(body, _f(accent));
+    c.drawRRect(body, _s(4.5));
+    c.drawCircle(const Offset(64, 71), 4.5, _f(Hue.ink));
+    c.drawLine(const Offset(64, 72), const Offset(64, 80), _s(4));
+  }
+
+  void _ocr(Canvas c, double v) {
+    _photo(c, const Rect.fromLTWH(10, 12, 50, 42));
+    final card = RRect.fromRectAndRadius(const Rect.fromLTWH(36, 44, 54, 44), const Radius.circular(9));
+    c.drawRRect(card, _f(Colors.white));
+    c.drawRRect(card, _s(4.5));
+    c.drawPath(
+      Path()
+        ..moveTo(46, 72)
+        ..lineTo(53, 54)
+        ..lineTo(60, 72)
+        ..moveTo(49, 66)
+        ..lineTo(57, 66),
+      _s(4.5),
+    );
+    final t = v == 0 || v == 1 ? 1.0 : (v / 0.75).clamp(0.0, 1.0);
+    for (var i = 0; i < 3; i++) {
+      final part = (t * 3 - i).clamp(0.0, 1.0);
+      final w = i == 2 ? 10.0 : 15.0;
+      if (part > 0) {
+        c.drawLine(Offset(67, 56 + i * 9), Offset(67 + w * part, 56 + i * 9), _s(4)..color = i == 0 ? accent : Hue.ink);
+      }
+    }
+  }
+
+  void _collage(Canvas c, double p) {
+    final g = 3 + 5 * p;
+    final cells = [
+      Rect.fromLTRB(12, 12, 50 - g / 2, 58 - g / 2),
+      Rect.fromLTRB(50 + g / 2, 12, 88, 40 - g / 2),
+      Rect.fromLTRB(50 + g / 2, 40 + g / 2, 88, 88),
+      Rect.fromLTRB(12, 58 + g / 2, 50 - g / 2, 88),
+    ];
+    _photo(c, cells[0]);
+    for (final (i, color) in [(1, accent), (2, Colors.white), (3, Hue.ink)]) {
+      final r = RRect.fromRectAndRadius(cells[i], const Radius.circular(7));
+      c.drawRRect(r, _f(color));
+      c.drawRRect(r, _s(4));
+    }
+    c.drawCircle(cells[2].center, 10, _f(accent));
+    c.drawCircle(cells[2].center, 10, _s(4));
+  }
+
+  void _trim(Canvas c, double p) {
+    final cut = 12 * p;
+    _film(c, const Rect.fromLTWH(12, 24, 76, 52));
+    c.drawRect(Rect.fromLTRB(12, 22, 20 + cut, 78), _f(Hue.ink.withValues(alpha: 0.35)));
+    c.drawRect(Rect.fromLTRB(80 - cut, 22, 88, 78), _f(Hue.ink.withValues(alpha: 0.35)));
+    for (final (x, s) in [(20 + cut, 1.0), (80 - cut, -1.0)]) {
+      final r = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 50), width: 11, height: 68), const Radius.circular(5));
+      c.drawRRect(r, _f(accent));
+      c.drawRRect(r, _s(4));
+      c.drawLine(Offset(x + s * 0.5, 43), Offset(x + s * 0.5, 57), _s(3));
+    }
+  }
+
   @override
   bool shouldRepaint(GlyphPainter old) => old.kind != kind || old.accent != accent || old.t != t || old.animation != animation;
 }
@@ -472,7 +627,7 @@ Color glyphAccent(Color tile) => switch (tile) {
   Hue.sky => Hue.sun,
   Hue.leaf => Hue.sun,
   Hue.pink => Hue.sun,
-  Hue.aqua => Hue.tomato,
+  Hue.aqua => Hue.sun,
   _ => Hue.tomato,
 };
 

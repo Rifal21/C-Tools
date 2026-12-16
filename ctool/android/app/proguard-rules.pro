@@ -9,3 +9,4 @@
 -keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
 -keep class com.google.mlkit.common.internal.** { *; }
 -keep class com.google.mlkit.vision.documentscanner.** { *; }
+-keep class com.google.mlkit.vision.text.** { *; }

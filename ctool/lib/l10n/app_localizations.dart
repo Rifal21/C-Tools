@@ -2014,7 +2014,7 @@ abstract class L10n {
   /// No description provided for @toolPassportTag.
   ///
   /// In id, this message translates to:
-  /// **'Latar merah atau biru, ukuran pas, siap upload dan cetak.'**
+  /// **'Latar merah atau biru, siap upload dan cetak.'**
   String get toolPassportTag;
 
   /// No description provided for @toolPassportDo.
@@ -2784,6 +2784,1056 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Tulis email'**
   String get qrMail;
+
+  /// No description provided for @catCareer.
+  ///
+  /// In id, this message translates to:
+  /// **'Lamaran & berkas'**
+  String get catCareer;
+
+  /// No description provided for @homeAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get homeAll;
+
+  /// No description provided for @toolApply.
+  ///
+  /// In id, this message translates to:
+  /// **'Berkas lamaran'**
+  String get toolApply;
+
+  /// No description provided for @toolApplyTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Susun surat, CV, ijazah, dan KTP jadi satu PDF yang muat di portal.'**
+  String get toolApplyTag;
+
+  /// No description provided for @toolApplyDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat berkas lamaran'**
+  String get toolApplyDo;
+
+  /// No description provided for @toolApplyBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusun berkas lamaran'**
+  String get toolApplyBusy;
+
+  /// No description provided for @toolLetter.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat lamaran & CV'**
+  String get toolLetter;
+
+  /// No description provided for @toolLetterTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi formulir, pilih tampilan, jadi PDF.'**
+  String get toolLetterTag;
+
+  /// No description provided for @toolLetterBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengetik suratmu'**
+  String get toolLetterBusy;
+
+  /// No description provided for @toolCard.
+  ///
+  /// In id, this message translates to:
+  /// **'Cetak kartu'**
+  String get toolCard;
+
+  /// No description provided for @toolCardTag.
+  ///
+  /// In id, this message translates to:
+  /// **'KTP atau SIM ukuran asli di A4, depan dan belakang.'**
+  String get toolCardTag;
+
+  /// No description provided for @toolCardDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat lembar cetak'**
+  String get toolCardDo;
+
+  /// No description provided for @toolCardBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Meluruskan kartu'**
+  String get toolCardBusy;
+
+  /// No description provided for @toolStamp.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor & watermark'**
+  String get toolStamp;
+
+  /// No description provided for @toolStampTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor halaman dan cap seperti DRAFT di tiap halaman.'**
+  String get toolStampTag;
+
+  /// No description provided for @toolStampDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Terapkan ke PDF'**
+  String get toolStampDo;
+
+  /// No description provided for @toolStampBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menulis di tiap halaman'**
+  String get toolStampBusy;
+
+  /// No description provided for @toolLock.
+  ///
+  /// In id, this message translates to:
+  /// **'Kunci PDF'**
+  String get toolLock;
+
+  /// No description provided for @toolLockTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang kata sandi, atau lepas bila kamu tahu sandinya.'**
+  String get toolLockTag;
+
+  /// No description provided for @toolLockDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Kunci PDF'**
+  String get toolLockDo;
+
+  /// No description provided for @toolUnlockDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan tanpa sandi'**
+  String get toolUnlockDo;
+
+  /// No description provided for @toolLockBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengatur kata sandi'**
+  String get toolLockBusy;
+
+  /// No description provided for @toolOcr.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto ke teks'**
+  String get toolOcr;
+
+  /// No description provided for @toolOcrTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin tulisan dari foto, buku, atau PDF hasil scan.'**
+  String get toolOcrTag;
+
+  /// No description provided for @toolOcrDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil teksnya'**
+  String get toolOcrDo;
+
+  /// No description provided for @toolOcrBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Membaca tulisan'**
+  String get toolOcrBusy;
+
+  /// No description provided for @toolCollage.
+  ///
+  /// In id, this message translates to:
+  /// **'Kolase foto'**
+  String get toolCollage;
+
+  /// No description provided for @toolCollageTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Gabung beberapa foto jadi satu gambar.'**
+  String get toolCollageTag;
+
+  /// No description provided for @toolCollageDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Gabung {count} foto'**
+  String toolCollageDo(int count);
+
+  /// No description provided for @toolCollageBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menata foto'**
+  String get toolCollageBusy;
+
+  /// No description provided for @toolTrim.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong video'**
+  String get toolTrim;
+
+  /// No description provided for @toolTrimTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil bagian yang perlu saja.'**
+  String get toolTrimTag;
+
+  /// No description provided for @toolTrimDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong video'**
+  String get toolTrimDo;
+
+  /// No description provided for @toolTrimBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Memotong video'**
+  String get toolTrimBusy;
+
+  /// No description provided for @errNoText.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada tulisan yang terbaca. Coba foto yang lebih terang dan lurus.'**
+  String get errNoText;
+
+  /// No description provided for @apLetter.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat lamaran'**
+  String get apLetter;
+
+  /// No description provided for @apCv.
+  ///
+  /// In id, this message translates to:
+  /// **'CV'**
+  String get apCv;
+
+  /// No description provided for @apDiploma.
+  ///
+  /// In id, this message translates to:
+  /// **'Ijazah'**
+  String get apDiploma;
+
+  /// No description provided for @apGrades.
+  ///
+  /// In id, this message translates to:
+  /// **'Transkrip nilai'**
+  String get apGrades;
+
+  /// No description provided for @apId.
+  ///
+  /// In id, this message translates to:
+  /// **'KTP'**
+  String get apId;
+
+  /// No description provided for @apPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Pas foto'**
+  String get apPhoto;
+
+  /// No description provided for @apPolice.
+  ///
+  /// In id, this message translates to:
+  /// **'SKCK'**
+  String get apPolice;
+
+  /// No description provided for @apCerts.
+  ///
+  /// In id, this message translates to:
+  /// **'Sertifikat'**
+  String get apCerts;
+
+  /// No description provided for @apOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Berkas lain'**
+  String get apOther;
+
+  /// No description provided for @apAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah berkas lain'**
+  String get apAdd;
+
+  /// No description provided for @apName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama berkas'**
+  String get apName;
+
+  /// No description provided for @apHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi yang diminta saja. Tahan dan geser untuk mengurutkan.'**
+  String get apHint;
+
+  /// No description provided for @apEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum diisi'**
+  String get apEmpty;
+
+  /// No description provided for @apPick.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi {name}'**
+  String apPick(String name);
+
+  /// No description provided for @apNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi minimal satu berkas.'**
+  String get apNone;
+
+  /// No description provided for @apOutput.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasilnya'**
+  String get apOutput;
+
+  /// No description provided for @apOne.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu PDF'**
+  String get apOne;
+
+  /// No description provided for @apEach.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF per berkas'**
+  String get apEach;
+
+  /// No description provided for @apEachHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas ukuran berlaku untuk tiap berkas'**
+  String get apEachHint;
+
+  /// No description provided for @apLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas ukuran'**
+  String get apLimit;
+
+  /// No description provided for @apPickPdf.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF'**
+  String get apPickPdf;
+
+  /// No description provided for @apRaster.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebagian halaman diubah jadi gambar supaya muat. Teksnya tidak bisa dipilih lagi.'**
+  String get apRaster;
+
+  /// No description provided for @ltLetterTab.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat'**
+  String get ltLetterTab;
+
+  /// No description provided for @ltCvTab.
+  ///
+  /// In id, this message translates to:
+  /// **'CV'**
+  String get ltCvTab;
+
+  /// No description provided for @ltSelf.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang kamu'**
+  String get ltSelf;
+
+  /// No description provided for @ltName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap'**
+  String get ltName;
+
+  /// No description provided for @ltBirth.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempat, tanggal lahir'**
+  String get ltBirth;
+
+  /// No description provided for @ltAddress.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat'**
+  String get ltAddress;
+
+  /// No description provided for @ltPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor HP'**
+  String get ltPhone;
+
+  /// No description provided for @ltEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get ltEmail;
+
+  /// No description provided for @ltEducation.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendidikan terakhir'**
+  String get ltEducation;
+
+  /// No description provided for @ltJob.
+  ///
+  /// In id, this message translates to:
+  /// **'Lowongannya'**
+  String get ltJob;
+
+  /// No description provided for @ltCompany.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama perusahaan'**
+  String get ltCompany;
+
+  /// No description provided for @ltCompanyCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota perusahaan'**
+  String get ltCompanyCity;
+
+  /// No description provided for @ltPosition.
+  ///
+  /// In id, this message translates to:
+  /// **'Posisi yang dilamar'**
+  String get ltPosition;
+
+  /// No description provided for @ltSource.
+  ///
+  /// In id, this message translates to:
+  /// **'Info lowongan dari'**
+  String get ltSource;
+
+  /// No description provided for @ltSourceHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misal Instagram perusahaan'**
+  String get ltSourceHint;
+
+  /// No description provided for @ltCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota kamu saat ini'**
+  String get ltCity;
+
+  /// No description provided for @ltTone.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengalaman'**
+  String get ltTone;
+
+  /// No description provided for @ltFresh.
+  ///
+  /// In id, this message translates to:
+  /// **'Baru lulus'**
+  String get ltFresh;
+
+  /// No description provided for @ltSkilled.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah pernah kerja'**
+  String get ltSkilled;
+
+  /// No description provided for @ltAttach.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampiran'**
+  String get ltAttach;
+
+  /// No description provided for @ltText.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi surat'**
+  String get ltText;
+
+  /// No description provided for @ltOpening.
+  ///
+  /// In id, this message translates to:
+  /// **'Paragraf pembuka'**
+  String get ltOpening;
+
+  /// No description provided for @ltBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Paragraf berikutnya'**
+  String get ltBody;
+
+  /// No description provided for @ltRewrite.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis ulang otomatis'**
+  String get ltRewrite;
+
+  /// No description provided for @ltSign.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanda tangan'**
+  String get ltSign;
+
+  /// No description provided for @ltSignNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa'**
+  String get ltSignNone;
+
+  /// No description provided for @ltSignHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat tanda tangan lewat tool Tanda tangan PDF, lalu pakai di sini.'**
+  String get ltSignHint;
+
+  /// No description provided for @ltMakeLetter.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat surat'**
+  String get ltMakeLetter;
+
+  /// No description provided for @ltMakeCv.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat CV'**
+  String get ltMakeCv;
+
+  /// No description provided for @ltNeed.
+  ///
+  /// In id, this message translates to:
+  /// **'Lengkapi {fields} dulu.'**
+  String ltNeed(String fields);
+
+  /// No description provided for @ltHeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Profesi atau jurusan'**
+  String get ltHeadline;
+
+  /// No description provided for @ltSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan diri'**
+  String get ltSummary;
+
+  /// No description provided for @ltSummaryHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Dua atau tiga kalimat tentang keahlian dan tujuanmu'**
+  String get ltSummaryHint;
+
+  /// No description provided for @ltWork.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengalaman kerja'**
+  String get ltWork;
+
+  /// No description provided for @ltRole.
+  ///
+  /// In id, this message translates to:
+  /// **'Jabatan'**
+  String get ltRole;
+
+  /// No description provided for @ltPlace.
+  ///
+  /// In id, this message translates to:
+  /// **'Perusahaan atau organisasi'**
+  String get ltPlace;
+
+  /// No description provided for @ltPeriod.
+  ///
+  /// In id, this message translates to:
+  /// **'Periode'**
+  String get ltPeriod;
+
+  /// No description provided for @ltPeriodHint.
+  ///
+  /// In id, this message translates to:
+  /// **'2023 - sekarang'**
+  String get ltPeriodHint;
+
+  /// No description provided for @ltDuties.
+  ///
+  /// In id, this message translates to:
+  /// **'Tugas dan hasil, satu per baris'**
+  String get ltDuties;
+
+  /// No description provided for @ltSchool.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendidikan'**
+  String get ltSchool;
+
+  /// No description provided for @ltSchoolName.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekolah atau kampus'**
+  String get ltSchoolName;
+
+  /// No description provided for @ltMajor.
+  ///
+  /// In id, this message translates to:
+  /// **'Jurusan'**
+  String get ltMajor;
+
+  /// No description provided for @ltNotes.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan, satu per baris'**
+  String get ltNotes;
+
+  /// No description provided for @ltSkills.
+  ///
+  /// In id, this message translates to:
+  /// **'Keahlian'**
+  String get ltSkills;
+
+  /// No description provided for @ltSkillsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pisahkan dengan koma'**
+  String get ltSkillsHint;
+
+  /// No description provided for @ltLanguages.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa'**
+  String get ltLanguages;
+
+  /// No description provided for @ltCertificates.
+  ///
+  /// In id, this message translates to:
+  /// **'Sertifikat & pelatihan, satu per baris'**
+  String get ltCertificates;
+
+  /// No description provided for @ltAddItem.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah'**
+  String get ltAddItem;
+
+  /// No description provided for @ltRemoveItem.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus bagian ini'**
+  String get ltRemoveItem;
+
+  /// No description provided for @ltLook.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilan'**
+  String get ltLook;
+
+  /// No description provided for @ltPlain.
+  ///
+  /// In id, this message translates to:
+  /// **'Rapi satu kolom'**
+  String get ltPlain;
+
+  /// No description provided for @ltPlainHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Paling aman untuk portal yang membaca CV otomatis'**
+  String get ltPlainHint;
+
+  /// No description provided for @ltSide.
+  ///
+  /// In id, this message translates to:
+  /// **'Dua kolom berwarna'**
+  String get ltSide;
+
+  /// No description provided for @ltSideHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cocok dikirim langsung ke orangnya'**
+  String get ltSideHint;
+
+  /// No description provided for @ltAccent.
+  ///
+  /// In id, this message translates to:
+  /// **'Warna'**
+  String get ltAccent;
+
+  /// No description provided for @ltPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto di CV'**
+  String get ltPhoto;
+
+  /// No description provided for @ltPhotoAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih foto'**
+  String get ltPhotoAdd;
+
+  /// No description provided for @ltPhotoRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepas foto'**
+  String get ltPhotoRemove;
+
+  /// No description provided for @ltSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Isianmu disimpan di HP ini supaya tidak mengetik ulang.'**
+  String get ltSaved;
+
+  /// No description provided for @ltContact.
+  ///
+  /// In id, this message translates to:
+  /// **'Kontak'**
+  String get ltContact;
+
+  /// No description provided for @stNumbers.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor halaman'**
+  String get stNumbers;
+
+  /// No description provided for @stFormat.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk nomor'**
+  String get stFormat;
+
+  /// No description provided for @stPageWord.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman 1'**
+  String get stPageWord;
+
+  /// No description provided for @stPosition.
+  ///
+  /// In id, this message translates to:
+  /// **'Letak'**
+  String get stPosition;
+
+  /// No description provided for @stBottomCenter.
+  ///
+  /// In id, this message translates to:
+  /// **'Bawah tengah'**
+  String get stBottomCenter;
+
+  /// No description provided for @stBottomRight.
+  ///
+  /// In id, this message translates to:
+  /// **'Bawah kanan'**
+  String get stBottomRight;
+
+  /// No description provided for @stTopRight.
+  ///
+  /// In id, this message translates to:
+  /// **'Atas kanan'**
+  String get stTopRight;
+
+  /// No description provided for @stFrom.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai dari halaman'**
+  String get stFrom;
+
+  /// No description provided for @stFirst.
+  ///
+  /// In id, this message translates to:
+  /// **'Angka pertama'**
+  String get stFirst;
+
+  /// No description provided for @stMark.
+  ///
+  /// In id, this message translates to:
+  /// **'Watermark'**
+  String get stMark;
+
+  /// No description provided for @stMarkHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misal DRAFT atau nama kamu'**
+  String get stMarkHint;
+
+  /// No description provided for @stDiagonal.
+  ///
+  /// In id, this message translates to:
+  /// **'Miring'**
+  String get stDiagonal;
+
+  /// No description provided for @stFlat.
+  ///
+  /// In id, this message translates to:
+  /// **'Datar'**
+  String get stFlat;
+
+  /// No description provided for @stStrength.
+  ///
+  /// In id, this message translates to:
+  /// **'Kejelasan'**
+  String get stStrength;
+
+  /// No description provided for @stNothing.
+  ///
+  /// In id, this message translates to:
+  /// **'Nyalakan nomor halaman atau isi watermark.'**
+  String get stNothing;
+
+  /// No description provided for @stRange.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi halaman 1 sampai {count}.'**
+  String stRange(int count);
+
+  /// No description provided for @lkNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi baru'**
+  String get lkNew;
+
+  /// No description provided for @lkAgain.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi kata sandi'**
+  String get lkAgain;
+
+  /// No description provided for @lkEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi kata sandinya.'**
+  String get lkEmpty;
+
+  /// No description provided for @lkDiffer.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedua kata sandi belum sama.'**
+  String get lkDiffer;
+
+  /// No description provided for @lkWarn.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat kata sandinya. Kami tidak menyimpannya, jadi tidak bisa dipulihkan kalau lupa.'**
+  String get lkWarn;
+
+  /// No description provided for @lkModeLock.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang sandi'**
+  String get lkModeLock;
+
+  /// No description provided for @lkModeUnlock.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepas sandi'**
+  String get lkModeUnlock;
+
+  /// No description provided for @lkUnlockNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasilnya bisa dibuka siapa saja tanpa kata sandi.'**
+  String get lkUnlockNote;
+
+  /// No description provided for @cdFront.
+  ///
+  /// In id, this message translates to:
+  /// **'Depan'**
+  String get cdFront;
+
+  /// No description provided for @cdBack.
+  ///
+  /// In id, this message translates to:
+  /// **'Belakang'**
+  String get cdBack;
+
+  /// No description provided for @cdHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser keempat titik ke sudut kartu.'**
+  String get cdHint;
+
+  /// No description provided for @cdCopies.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah rangkap'**
+  String get cdCopies;
+
+  /// No description provided for @cdGray.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitam putih seperti fotokopi'**
+  String get cdGray;
+
+  /// No description provided for @cdAddBack.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah sisi belakang'**
+  String get cdAddBack;
+
+  /// No description provided for @cdPrintNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Saat mencetak, pilih ukuran 100% atau \"Actual size\" supaya ukurannya pas.'**
+  String get cdPrintNote;
+
+  /// No description provided for @cdCorner.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik sudut {number}'**
+  String cdCorner(int number);
+
+  /// No description provided for @clLayout.
+  ///
+  /// In id, this message translates to:
+  /// **'Susunan'**
+  String get clLayout;
+
+  /// No description provided for @clGrid.
+  ///
+  /// In id, this message translates to:
+  /// **'Kotak'**
+  String get clGrid;
+
+  /// No description provided for @clDown.
+  ///
+  /// In id, this message translates to:
+  /// **'Memanjang ke bawah'**
+  String get clDown;
+
+  /// No description provided for @clAcross.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyamping'**
+  String get clAcross;
+
+  /// No description provided for @clShape.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk'**
+  String get clShape;
+
+  /// No description provided for @clGap.
+  ///
+  /// In id, this message translates to:
+  /// **'Jarak'**
+  String get clGap;
+
+  /// No description provided for @clRound.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudut'**
+  String get clRound;
+
+  /// No description provided for @clColor.
+  ///
+  /// In id, this message translates to:
+  /// **'Warna sela'**
+  String get clColor;
+
+  /// No description provided for @clHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser foto di dalam kotaknya untuk mengatur bagian yang terlihat.'**
+  String get clHint;
+
+  /// No description provided for @clOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Susunan {number}'**
+  String clOption(int number);
+
+  /// No description provided for @trStart.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai'**
+  String get trStart;
+
+  /// No description provided for @trEnd.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get trEnd;
+
+  /// No description provided for @trLength.
+  ///
+  /// In id, this message translates to:
+  /// **'Panjang {time}'**
+  String trLength(String time);
+
+  /// No description provided for @trMute.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilangkan suara'**
+  String get trMute;
+
+  /// No description provided for @trRange.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian yang diambil'**
+  String get trRange;
+
+  /// No description provided for @txCopy.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin semua'**
+  String get txCopy;
+
+  /// No description provided for @txEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Teksnya bisa kamu perbaiki di sini sebelum disimpan.'**
+  String get txEdit;
+
+  /// No description provided for @upTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Versi {version} sudah ada'**
+  String upTitle(String version);
+
+  /// No description provided for @upBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh, lalu pasang. Isi File Saya dan setelanmu tetap ada.'**
+  String get upBody;
+
+  /// No description provided for @upGet.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh'**
+  String get upGet;
+
+  /// No description provided for @upLater.
+  ///
+  /// In id, this message translates to:
+  /// **'Nanti'**
+  String get upLater;
+
+  /// No description provided for @upSetting.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabari kalau ada versi baru'**
+  String get upSetting;
+
+  /// No description provided for @upSettingHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengecek halaman rilis di GitHub paling banyak sekali sehari'**
+  String get upSettingHint;
+
+  /// No description provided for @upCheck.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek versi baru'**
+  String get upCheck;
+
+  /// No description provided for @upLatest.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamu sudah memakai versi terbaru.'**
+  String get upLatest;
+
+  /// No description provided for @upFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum bisa mengecek. Periksa internetmu.'**
+  String get upFailed;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

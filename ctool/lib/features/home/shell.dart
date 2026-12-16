@@ -8,6 +8,7 @@ import '../../core/engine.dart';
 import '../../core/motion.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
+import '../../core/update.dart';
 import '../../l10n/app_localizations.dart';
 import '../../registry/tools.dart';
 import '../../widgets/common.dart';
@@ -40,6 +41,11 @@ class _ShellState extends ConsumerState<Shell> {
     _events = engine.events.where((e) => e['type'] == 'shared').listen((_) => _takeShared());
     try {
       final info = await engine.startup();
+      if (!mounted) return;
+      final updates = ref.read(updateProvider.notifier)
+        ..abi = info['abi'] as String?
+        ..installer = info['installer'] as String?;
+      unawaited(updates.daily());
       final tool = toolById(info['interrupted'] as String? ?? '');
       if (tool != null && mounted) {
         final l = L10n.of(context);

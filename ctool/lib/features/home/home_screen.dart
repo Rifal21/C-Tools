@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/motion.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
+import '../../core/update.dart';
 import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../registry/tools.dart';
@@ -24,6 +25,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scroll = ScrollController();
   final _search = TextEditingController();
   String _query = '';
+  ToolCategory? _category;
 
   @override
   void dispose() {
@@ -40,9 +42,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final searching = _query.trim().isNotEmpty;
 
     return PopScope(
-      canPop: !searching,
+      canPop: !searching && _category == null,
       onPopInvokedWithResult: (popped, _) {
-        if (!popped) _clear();
+        if (popped) return;
+        searching ? _clear() : setState(() => _category = null);
       },
       child: ListView(
         controller: _scroll,
@@ -68,18 +71,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _Shortcuts(tools: tools),
-                          for (final (category, label) in [
-                            (ToolCategory.document, l.catDocument),
-                            (ToolCategory.image, l.catImage),
-                            (ToolCategory.media, l.catMedia),
-                            (ToolCategory.utility, l.catUtility),
-                          ])
-                            if (tools.any((t) => t.category == category)) ...[
-                              _Heading(label),
+                          const _UpdateCard(),
+                          _Categories(chosen: _category, onChoose: (c) => setState(() => _category = c), tools: tools),
+                          if (_category == null) _Shortcuts(tools: tools),
+                          for (final c in ToolCategory.values)
+                            if ((_category == null || _category == c) && tools.any((t) => t.category == c)) ...[
+                              _Heading(categoryName(c, l)),
                               _TileWall(
-                                tools: tools.where((t) => t.category == category).toList(),
-                                firstOrder: tools.indexWhere((t) => t.category == category),
+                                key: ValueKey(c),
+                                tools: tools.where((t) => t.category == c).toList(),
+                                firstOrder: tools.indexWhere((t) => t.category == c),
                               ),
                             ],
                         ],
@@ -95,6 +96,101 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void _clear() {
     _search.clear();
     setState(() => _query = '');
+  }
+}
+
+String categoryName(ToolCategory c, L10n l) => switch (c) {
+  ToolCategory.career => l.catCareer,
+  ToolCategory.document => l.catDocument,
+  ToolCategory.image => l.catImage,
+  ToolCategory.media => l.catMedia,
+  ToolCategory.utility => l.catUtility,
+};
+
+/// Twenty-five tools are a long scroll; one tap narrows them to a kind.
+class _Categories extends StatelessWidget {
+  const _Categories({required this.chosen, required this.onChoose, required this.tools});
+
+  final ToolCategory? chosen;
+  final ValueChanged<ToolCategory?> onChoose;
+  final List<Tool> tools;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        child: Row(
+          spacing: 8,
+          children: [
+            for (final c in [null, ...ToolCategory.values])
+              if (c == null || tools.any((t) => t.category == c))
+                Choice(
+                  label: c == null ? l.homeAll : categoryName(c, l),
+                  selected: chosen == c,
+                  color: Hue.sun,
+                  onTap: () => onChoose(c),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Only there when a newer release exists and the user has not put it off.
+class _UpdateCard extends ConsumerWidget {
+  const _UpdateCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
+    final release = ref.watch(updateProvider);
+    return AnimatedSize(
+      duration: Duration(milliseconds: calm(context) ? 0 : 320),
+      curve: Curves.easeOutCubic,
+      child: release == null
+          ? const SizedBox(width: double.infinity)
+          : Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+              decoration: BoxDecoration(color: Hue.leaf, borderRadius: BorderRadius.circular(26)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.upTitle(release.version), style: context.type.titleLarge!.copyWith(color: Hue.ink)),
+                  const SizedBox(height: 4),
+                  Text(l.upBody, style: context.type.bodyMedium!.copyWith(color: Hue.ink)),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: BigButton(
+                          label: l.upGet,
+                          icon: Icons.download_rounded,
+                          color: Hue.ink,
+                          textColor: Colors.white,
+                          onTap: () async {
+                            if (!await ref.read(engineProvider).openLink(release.url) && context.mounted) toast(context, l.noApp);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      TextButton(
+                        style: TextButton.styleFrom(foregroundColor: Hue.ink),
+                        onPressed: ref.read(updateProvider.notifier).later,
+                        child: Text(l.upLater),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+    );
   }
 }
 
@@ -296,7 +392,7 @@ class _Shortcuts extends ConsumerWidget {
 /// Two columns of uneven tiles, broken up by full-width ones. The tall and wide tiles are the
 /// tools people look for most (PRD 2.4), so size carries the priority.
 class _TileWall extends StatelessWidget {
-  const _TileWall({required this.tools, required this.firstOrder});
+  const _TileWall({super.key, required this.tools, required this.firstOrder});
 
   final List<Tool> tools;
   final int firstOrder;

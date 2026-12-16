@@ -83,6 +83,9 @@ Play Store.
 - **Media3 Transformer** untuk video, memakai encoder bawaan HP. MP3 tidak dibuat karena Android tidak punya encodernya; M4A disalin tanpa mengubah kualitas.
 - **CameraX + ZXing** untuk QR, supaya bekerja tanpa Google Play Services.
 - **Penutup data di Lindungi KTP selalu hitam penuh**, karena blur dan mosaik bisa dibaca ulang.
+- **Pengecekan versi** memakai halaman rilis GitHub, jadi repo harus publik selama cara ini dipakai. Untuk build Play Store,
+  isi `"update_check": false` di `assets/config/flags.json`. Salinan yang dipasang dari Play otomatis tidak mengecek.
+- **Foto ke teks** memakai model ML Kit yang ikut di dalam APK, supaya bekerja tanpa internet dan tanpa Google Play Services.
 - **Batas gratis** (10 file untuk Gabung) dimatikan lewat `free_limits` di `assets/config/flags.json`
   karena paket Pro baru ada di Fase 2. Batas yang berlaku sekarang 50 file dan 500 MB.
 - **Hasil disimpan di ruang aplikasi** sampai masa simpan habis. Database hanya mencatat folder hasil, tanpa nama file.

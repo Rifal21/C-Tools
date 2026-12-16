@@ -52,6 +52,7 @@ class OutputFile {
     'pdf' => FileKind.pdf,
     'mp4' => FileKind.video,
     'm4a' => FileKind.audio,
+    'txt' => FileKind.text,
     _ => FileKind.image,
   };
 }
@@ -78,6 +79,7 @@ class EngineError implements Exception {
     'E_CAMERA_DENIED' => l.errCameraDenied,
     'E_QR_TOO_LONG' => l.errQrLong,
     'E_NO_INK' => l.errNoInk,
+    'E_NO_TEXT' => l.errNoText,
     _ => l.errUnknown,
   };
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/engine.dart';
@@ -158,7 +159,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
   }
 
   void _view(OutputFile f) {
-    if (f.kind == FileKind.video || f.kind == FileKind.audio) {
+    if (const {FileKind.video, FileKind.audio, FileKind.text}.contains(f.kind)) {
       ref.read(engineProvider).openWith(f.path);
       return;
     }
@@ -209,7 +210,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                       for (final (on, text) in [
                         (_flag('already_small'), l.alreadySmall(formatBytes(target, locale))),
                         (_flag('kept_original') && !_flag('target_missed'), l.keptOriginal),
-                        (_flag('rasterized'), l.rasterized),
+                        (_flag('rasterized'), tool.id == 'job.application' ? l.apRaster : l.rasterized),
                         (_flag('reduced'), l.reduced),
                         (_flag('certificate_broken'), l.certBroken),
                       ])
@@ -227,6 +228,11 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                         ),
                       ..._actions(l),
                       const SizedBox(height: 18),
+                      if (_files.length == 1 && _files.single.kind == FileKind.text)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: _TextCard(key: ValueKey(_files.single.path), path: _files.single.path, color: tool.color),
+                        ),
                       if (widget.compareWith != null && !_flag('kept_original'))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 14),
@@ -534,6 +540,56 @@ class _OutputRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What OCR read, ready to correct and copy. Edits go back into the file being saved or shared.
+class _TextCard extends StatefulWidget {
+  const _TextCard({super.key, required this.path, required this.color});
+
+  final String path;
+  final Color color;
+
+  @override
+  State<_TextCard> createState() => _TextCardState();
+}
+
+class _TextCardState extends State<_TextCard> {
+  late final _text = TextEditingController(text: File(widget.path).readAsStringSync());
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _text,
+          minLines: 6,
+          maxLines: 16,
+          onChanged: (v) => File(widget.path).writeAsStringSync(v),
+          style: context.type.bodyLarge,
+        ),
+        const SizedBox(height: 6),
+        Text(l.txEdit, style: context.type.bodySmall),
+        const SizedBox(height: 12),
+        BigButton(
+          label: l.txCopy,
+          icon: Icons.copy_rounded,
+          color: widget.color,
+          onTap: () async {
+            await Clipboard.setData(ClipboardData(text: _text.text));
+            if (context.mounted) toast(context, l.qrCopied);
+          },
+        ),
+      ],
     );
   }
 }

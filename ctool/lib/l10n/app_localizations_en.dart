@@ -1500,4 +1500,558 @@ class L10nEn extends L10n {
 
   @override
   String get qrMail => 'Write email';
+
+  @override
+  String get catCareer => 'Applications & paperwork';
+
+  @override
+  String get homeAll => 'All';
+
+  @override
+  String get toolApply => 'Application bundle';
+
+  @override
+  String get toolApplyTag =>
+      'Put your letter, CV, certificates and ID into one PDF that fits the portal.';
+
+  @override
+  String get toolApplyDo => 'Make the bundle';
+
+  @override
+  String get toolApplyBusy => 'Putting your application together';
+
+  @override
+  String get toolLetter => 'Letter & CV';
+
+  @override
+  String get toolLetterTag => 'Fill in a form, pick a look, get a PDF.';
+
+  @override
+  String get toolLetterBusy => 'Typing it up';
+
+  @override
+  String get toolCard => 'Print cards';
+
+  @override
+  String get toolCardTag => 'ID cards at real size on A4, front and back.';
+
+  @override
+  String get toolCardDo => 'Make the print sheet';
+
+  @override
+  String get toolCardBusy => 'Straightening the card';
+
+  @override
+  String get toolStamp => 'Numbers & watermark';
+
+  @override
+  String get toolStampTag =>
+      'Page numbers and a mark such as DRAFT on every page.';
+
+  @override
+  String get toolStampDo => 'Apply to PDF';
+
+  @override
+  String get toolStampBusy => 'Writing on each page';
+
+  @override
+  String get toolLock => 'Lock PDF';
+
+  @override
+  String get toolLockTag => 'Add a password, or remove it if you know it.';
+
+  @override
+  String get toolLockDo => 'Lock PDF';
+
+  @override
+  String get toolUnlockDo => 'Save without a password';
+
+  @override
+  String get toolLockBusy => 'Setting the password';
+
+  @override
+  String get toolOcr => 'Photo to text';
+
+  @override
+  String get toolOcrTag =>
+      'Copy the words out of a photo, book or scanned PDF.';
+
+  @override
+  String get toolOcrDo => 'Get the text';
+
+  @override
+  String get toolOcrBusy => 'Reading the words';
+
+  @override
+  String get toolCollage => 'Photo collage';
+
+  @override
+  String get toolCollageTag => 'Join several photos into one picture.';
+
+  @override
+  String toolCollageDo(int count) {
+    return 'Join $count photos';
+  }
+
+  @override
+  String get toolCollageBusy => 'Arranging the photos';
+
+  @override
+  String get toolTrim => 'Trim video';
+
+  @override
+  String get toolTrimTag => 'Keep only the part you need.';
+
+  @override
+  String get toolTrimDo => 'Trim video';
+
+  @override
+  String get toolTrimBusy => 'Trimming the video';
+
+  @override
+  String get errNoText =>
+      'No text could be read. Try a brighter, straighter photo.';
+
+  @override
+  String get apLetter => 'Application letter';
+
+  @override
+  String get apCv => 'CV';
+
+  @override
+  String get apDiploma => 'Diploma';
+
+  @override
+  String get apGrades => 'Transcript';
+
+  @override
+  String get apId => 'ID card';
+
+  @override
+  String get apPhoto => 'ID photo';
+
+  @override
+  String get apPolice => 'Police record';
+
+  @override
+  String get apCerts => 'Certificates';
+
+  @override
+  String get apOther => 'Other file';
+
+  @override
+  String get apAdd => 'Add another file';
+
+  @override
+  String get apName => 'File name';
+
+  @override
+  String get apHint =>
+      'Fill in only what is asked for. Hold and drag to reorder.';
+
+  @override
+  String get apEmpty => 'Empty';
+
+  @override
+  String apPick(String name) {
+    return 'Fill in $name';
+  }
+
+  @override
+  String get apNone => 'Fill in at least one file.';
+
+  @override
+  String get apOutput => 'Result';
+
+  @override
+  String get apOne => 'One PDF';
+
+  @override
+  String get apEach => 'One PDF each';
+
+  @override
+  String get apEachHint => 'The size limit applies to each file';
+
+  @override
+  String get apLimit => 'Size limit';
+
+  @override
+  String get apPickPdf => 'PDF';
+
+  @override
+  String get apRaster =>
+      'Some pages were turned into pictures to fit. Their text can no longer be selected.';
+
+  @override
+  String get ltLetterTab => 'Letter';
+
+  @override
+  String get ltCvTab => 'CV';
+
+  @override
+  String get ltSelf => 'About you';
+
+  @override
+  String get ltName => 'Full name';
+
+  @override
+  String get ltBirth => 'Place and date of birth';
+
+  @override
+  String get ltAddress => 'Address';
+
+  @override
+  String get ltPhone => 'Phone number';
+
+  @override
+  String get ltEmail => 'Email';
+
+  @override
+  String get ltEducation => 'Highest education';
+
+  @override
+  String get ltJob => 'The vacancy';
+
+  @override
+  String get ltCompany => 'Company name';
+
+  @override
+  String get ltCompanyCity => 'Company city';
+
+  @override
+  String get ltPosition => 'Position';
+
+  @override
+  String get ltSource => 'Where you saw it';
+
+  @override
+  String get ltSourceHint => 'For example the company\'s Instagram';
+
+  @override
+  String get ltCity => 'Your city today';
+
+  @override
+  String get ltTone => 'Experience';
+
+  @override
+  String get ltFresh => 'New graduate';
+
+  @override
+  String get ltSkilled => 'Have worked before';
+
+  @override
+  String get ltAttach => 'Attachments';
+
+  @override
+  String get ltText => 'Letter text';
+
+  @override
+  String get ltOpening => 'Opening paragraph';
+
+  @override
+  String get ltBody => 'Following paragraphs';
+
+  @override
+  String get ltRewrite => 'Write it again';
+
+  @override
+  String get ltSign => 'Signature';
+
+  @override
+  String get ltSignNone => 'None';
+
+  @override
+  String get ltSignHint => 'Make a signature with Sign PDF, then use it here.';
+
+  @override
+  String get ltMakeLetter => 'Make letter';
+
+  @override
+  String get ltMakeCv => 'Make CV';
+
+  @override
+  String ltNeed(String fields) {
+    return 'Fill in $fields first.';
+  }
+
+  @override
+  String get ltHeadline => 'Profession or major';
+
+  @override
+  String get ltSummary => 'Summary';
+
+  @override
+  String get ltSummaryHint =>
+      'Two or three sentences about your skills and goals';
+
+  @override
+  String get ltWork => 'Work experience';
+
+  @override
+  String get ltRole => 'Role';
+
+  @override
+  String get ltPlace => 'Company or organisation';
+
+  @override
+  String get ltPeriod => 'Period';
+
+  @override
+  String get ltPeriodHint => '2023 - now';
+
+  @override
+  String get ltDuties => 'Duties and results, one per line';
+
+  @override
+  String get ltSchool => 'Education';
+
+  @override
+  String get ltSchoolName => 'School or university';
+
+  @override
+  String get ltMajor => 'Major';
+
+  @override
+  String get ltNotes => 'Notes, one per line';
+
+  @override
+  String get ltSkills => 'Skills';
+
+  @override
+  String get ltSkillsHint => 'Separate with commas';
+
+  @override
+  String get ltLanguages => 'Languages';
+
+  @override
+  String get ltCertificates => 'Certificates & training, one per line';
+
+  @override
+  String get ltAddItem => 'Add';
+
+  @override
+  String get ltRemoveItem => 'Remove this entry';
+
+  @override
+  String get ltLook => 'Look';
+
+  @override
+  String get ltPlain => 'Clean, one column';
+
+  @override
+  String get ltPlainHint => 'Safest for portals that read CVs automatically';
+
+  @override
+  String get ltSide => 'Two columns with colour';
+
+  @override
+  String get ltSideHint => 'Good when a person will read it';
+
+  @override
+  String get ltAccent => 'Colour';
+
+  @override
+  String get ltPhoto => 'Photo on the CV';
+
+  @override
+  String get ltPhotoAdd => 'Choose photo';
+
+  @override
+  String get ltPhotoRemove => 'Remove photo';
+
+  @override
+  String get ltSaved =>
+      'What you type is kept on this phone so you need not type it again.';
+
+  @override
+  String get ltContact => 'Contact';
+
+  @override
+  String get stNumbers => 'Page numbers';
+
+  @override
+  String get stFormat => 'Number style';
+
+  @override
+  String get stPageWord => 'Page 1';
+
+  @override
+  String get stPosition => 'Position';
+
+  @override
+  String get stBottomCenter => 'Bottom centre';
+
+  @override
+  String get stBottomRight => 'Bottom right';
+
+  @override
+  String get stTopRight => 'Top right';
+
+  @override
+  String get stFrom => 'Start at page';
+
+  @override
+  String get stFirst => 'First number';
+
+  @override
+  String get stMark => 'Watermark';
+
+  @override
+  String get stMarkHint => 'For example DRAFT or your name';
+
+  @override
+  String get stDiagonal => 'Diagonal';
+
+  @override
+  String get stFlat => 'Flat';
+
+  @override
+  String get stStrength => 'Strength';
+
+  @override
+  String get stNothing => 'Turn on page numbers or write a watermark.';
+
+  @override
+  String stRange(int count) {
+    return 'Enter a page from 1 to $count.';
+  }
+
+  @override
+  String get lkNew => 'New password';
+
+  @override
+  String get lkAgain => 'Repeat password';
+
+  @override
+  String get lkEmpty => 'Enter a password.';
+
+  @override
+  String get lkDiffer => 'The two passwords do not match.';
+
+  @override
+  String get lkWarn =>
+      'Write the password down. We do not keep it, so it cannot be recovered.';
+
+  @override
+  String get lkModeLock => 'Add password';
+
+  @override
+  String get lkModeUnlock => 'Remove password';
+
+  @override
+  String get lkUnlockNote =>
+      'Anyone will be able to open the result without a password.';
+
+  @override
+  String get cdFront => 'Front';
+
+  @override
+  String get cdBack => 'Back';
+
+  @override
+  String get cdHint => 'Drag the four dots to the corners of the card.';
+
+  @override
+  String get cdCopies => 'Copies';
+
+  @override
+  String get cdGray => 'Black and white, like a photocopy';
+
+  @override
+  String get cdAddBack => 'Add the back';
+
+  @override
+  String get cdPrintNote =>
+      'When printing, choose 100% or \"Actual size\" so the size comes out right.';
+
+  @override
+  String cdCorner(int number) {
+    return 'Corner $number';
+  }
+
+  @override
+  String get clLayout => 'Layout';
+
+  @override
+  String get clGrid => 'Grid';
+
+  @override
+  String get clDown => 'Stacked';
+
+  @override
+  String get clAcross => 'Side by side';
+
+  @override
+  String get clShape => 'Shape';
+
+  @override
+  String get clGap => 'Spacing';
+
+  @override
+  String get clRound => 'Corners';
+
+  @override
+  String get clColor => 'Gap colour';
+
+  @override
+  String get clHint => 'Drag a photo inside its box to choose what shows.';
+
+  @override
+  String clOption(int number) {
+    return 'Layout $number';
+  }
+
+  @override
+  String get trStart => 'Start';
+
+  @override
+  String get trEnd => 'End';
+
+  @override
+  String trLength(String time) {
+    return 'Length $time';
+  }
+
+  @override
+  String get trMute => 'Remove the sound';
+
+  @override
+  String get trRange => 'The part to keep';
+
+  @override
+  String get txCopy => 'Copy all';
+
+  @override
+  String get txEdit => 'You can correct the text here before saving it.';
+
+  @override
+  String upTitle(String version) {
+    return 'Version $version is out';
+  }
+
+  @override
+  String get upBody =>
+      'Download it, then install. My files and your settings stay.';
+
+  @override
+  String get upGet => 'Download';
+
+  @override
+  String get upLater => 'Later';
+
+  @override
+  String get upSetting => 'Tell me about new versions';
+
+  @override
+  String get upSettingHint =>
+      'Checks the release page on GitHub at most once a day';
+
+  @override
+  String get upCheck => 'Check for a new version';
+
+  @override
+  String get upLatest => 'You have the latest version.';
+
+  @override
+  String get upFailed => 'Could not check. Look at your connection.';
 }

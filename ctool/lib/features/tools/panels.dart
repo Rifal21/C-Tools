@@ -9,13 +9,18 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../widgets/common.dart';
 import '../flow/flow_controller.dart';
+import 'application_panel.dart';
 import 'bg_editor.dart';
+import 'card_panel.dart';
+import 'collage_panel.dart';
 import 'organize_panel.dart';
 import 'page_picker.dart';
 import 'passport_panel.dart';
 import 'protect_panel.dart';
 import 'resize_panel.dart';
 import 'sign_panel.dart';
+import 'stamp_panel.dart';
+import 'trim_panel.dart';
 
 /// Tools whose setup needs the whole screen. The rest get [OptionsPanel] under the file list.
 Widget? fullScreenPanel(FlowController flow) => switch (flow.tool.id) {
@@ -25,6 +30,12 @@ Widget? fullScreenPanel(FlowController flow) => switch (flow.tool.id) {
   'img.passport' => PassportPanel(flow: flow),
   'img.protect' => ProtectPanel(flow: flow),
   'doc.sign_pdf' => SignPanel(flow: flow),
+  'job.application' => ApplicationPanel(flow: flow),
+  'doc.stamp_pdf' => StampPanel(flow: flow),
+  'img.card' => CardPanel(flow: flow),
+  // One photo is not a collage yet; the plain list says what is missing.
+  'img.collage' when flow.files.length >= 2 => CollagePanel(flow: flow),
+  'med.trim_video' => TrimPanel(flow: flow),
   _ => null,
 };
 
@@ -43,6 +54,7 @@ class OptionsPanel extends StatelessWidget {
         'doc.split_pdf' => _Split(flow),
         'doc.merge_pdf' => _OutputName(flow),
         'med.compress_video' => _CompressVideo(flow),
+        'doc.lock_pdf' => _Lock(flow),
         'med.video_to_audio' => Padding(padding: const EdgeInsets.only(top: 14), child: Notice(L10n.of(context).toolAudioNote)),
         _ => const SizedBox.shrink(),
       },
@@ -232,6 +244,93 @@ class _CompressPdf extends StatelessWidget {
             subtitle: Text(l.rasterizeHint, style: context.type.bodySmall),
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _Lock extends StatefulWidget {
+  const _Lock(this.flow);
+
+  final FlowController flow;
+
+  @override
+  State<_Lock> createState() => _LockState();
+}
+
+class _LockState extends State<_Lock> {
+  final _fields = [TextEditingController(), TextEditingController()];
+  bool _hidden = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _fields[0].text = widget.flow.options['password']! as String;
+    _fields[1].text = widget.flow.options['password2']! as String;
+  }
+
+  @override
+  void dispose() {
+    for (final f in _fields) {
+      f.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final flow = widget.flow;
+    final lock = flow.options['mode'] == 'lock';
+    final opened = flow.files.firstOrNull?.path.endsWith('/unlocked.pdf') ?? false;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 14),
+        // Taking a password off only makes sense for a file that had one.
+        if (opened) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (m, label) in [('unlock', l.lkModeUnlock), ('lock', l.lkModeLock)])
+                Choice(
+                  label: label,
+                  selected: flow.options['mode'] == m,
+                  color: flow.tool.color,
+                  onTap: () => flow.set('mode', m),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+        ],
+        if (lock) ...[
+          for (final (i, label) in [(0, l.lkNew), (1, l.lkAgain)]) ...[
+            TextField(
+              controller: _fields[i],
+              obscureText: _hidden,
+              enableSuggestions: false,
+              autocorrect: false,
+              keyboardType: TextInputType.visiblePassword,
+              maxLength: 60,
+              onChanged: (v) => flow.set(i == 0 ? 'password' : 'password2', v),
+              decoration: InputDecoration(
+                labelText: label,
+                counterText: '',
+                suffixIcon: i == 1
+                    ? null
+                    : IconButton(
+                        tooltip: l.preview,
+                        icon: Icon(_hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+                        onPressed: () => setState(() => _hidden = !_hidden),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+          Notice(l.lkWarn, icon: Icons.warning_amber_rounded),
+        ] else
+          Notice(l.lkUnlockNote),
       ],
     );
   }

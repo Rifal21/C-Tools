@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:ctool/app.dart';
 import 'package:ctool/core/store.dart';
+import 'package:ctool/core/update.dart';
 import 'package:ctool/registry/tools.dart';
 import 'package:ctool/features/flow/result_view.dart';
 import 'package:ctool/widgets/common.dart';
@@ -214,12 +215,26 @@ void main() {
           ('img.protect', 47),
           ('med.compress_video', 48),
           ('med.video_to_audio', 49),
+          ('doc.lock_pdf', 53),
+          ('doc.ocr', 54),
+          ('img.card', 56),
+          ('img.collage', 57),
+          ('med.trim_video', 58),
         ]) {
           await open(tester);
           await openTool(tester, id);
           final image = toolById(id)!.inputs.contains(pdf('x', 1).kind) == false;
           engine.picks = [
-            if (id.startsWith('med.')) clip('Wisuda.mp4') else if (image) photo('IMG_20261215.jpg') else pdf('Laporan.pdf', 7),
+            if (id.startsWith('med.'))
+              clip('Wisuda.mp4')
+            else if (id == 'img.collage') ...[
+              photo('a.jpg'),
+              photo('b.jpg', w: 3000, h: 4000),
+              photo('c.jpg'),
+            ] else if (image)
+              photo('IMG_20261215.jpg')
+            else
+              pdf('Laporan.pdf', 7),
           ];
           await tapFirst(tester, find.byType(BigButton));
           await tester.pumpAndSettle();
@@ -246,6 +261,55 @@ void main() {
         await tester.enterText(find.byType(TextField).first, 'contoh.id/daftar');
         await tester.pumpAndSettle();
         await shot(tester, '52-qr-make');
+      });
+
+      testWidgets('application bundle, letter form and an update card', (tester) async {
+        await open(tester);
+        final home = tester.element(find.byType(ListView).first);
+        ProviderScope.containerOf(home).read(updateProvider.notifier).state = const Release(
+          version: '1.3.0',
+          url: 'https://github.com/',
+        );
+        await tester.pumpAndSettle();
+        await shot(tester, '60-update');
+        await openTool(tester, 'job.application');
+        await shot(tester, '61-application');
+        engine.picks = [pdf('Surat Lamaran.pdf', 1)];
+        await tester.pumpWidget(const SizedBox());
+        await open(tester);
+        await openTool(tester, 'job.letter');
+        await shot(tester, '62-letter');
+        await tester.tap(find.byType(Choice).at(1));
+        await tester.pumpAndSettle();
+        await shot(tester, '63-cv');
+      });
+
+      testWidgets('fast drags move corners the whole way', (tester) async {
+        if (label != 'light') return;
+        for (final (id, name) in [('img.card', 'CardPanel'), ('img.resize', 'ResizePanel')]) {
+          await open(tester);
+          await openTool(tester, id);
+          engine.picks = [photo('a.jpg')];
+          await tapFirst(tester, find.byType(BigButton));
+          await tester.pumpAndSettle();
+          final panel = find.byWidgetPredicate((w) => w.runtimeType.toString() == name);
+          final flow = (tester.widget(panel) as dynamic).flow;
+          final box = tester.getRect(find.descendant(of: panel, matching: find.byType(AspectRatio)).first);
+          double x() => id == 'img.card' ? flow.options['corners'][0][0] as double : (flow.options['crop'] as List)[0] as double;
+          final before = x();
+          final at =
+              box.topLeft +
+              Offset(before * box.width, (id == 'img.card' ? flow.options['corners'][0][1] as double : 0) * box.height);
+          final finger = await tester.startGesture(at + const Offset(1, 1));
+          // Ten moves without a frame in between, as a quick finger does.
+          for (var i = 0; i < 10; i++) {
+            await finger.moveBy(const Offset(6, 4));
+          }
+          await finger.up();
+          await tester.pumpAndSettle();
+          expect((x() - before) * box.width, greaterThan(35), reason: id);
+          await tester.pumpWidget(const SizedBox());
+        }
       });
     });
   }

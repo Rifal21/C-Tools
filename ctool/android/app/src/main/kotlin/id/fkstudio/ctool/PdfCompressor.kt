@@ -61,7 +61,7 @@ object PdfCompressor {
                 input.file.copyTo(out, overwrite = true)
                 return mapOf("already_small" to true, "target" to target)
             }
-            val found = search(job, target, attempt)
+            val found = search(job, target, job::progress, attempt)
             best = found.first
             missed = !found.second
         } else {
@@ -85,19 +85,47 @@ object PdfCompressor {
         )
     }
 
+    class Fitted(val missed: Boolean, val rasterized: Boolean)
+
+    /**
+     * Brings [input] under [target] for tools that chain into this one. Text is kept when it can be;
+     * pages become pictures only when that is what it takes to fit.
+     */
+    fun fit(job: JobContext, input: InputFile, target: Long, out: File, step: (Double) -> Unit): Fitted {
+        if (target <= 0 || input.file.length() <= target) {
+            input.file.copyTo(out, overwrite = true)
+            return Fitted(missed = false, rasterized = false)
+        }
+        val sizes = displayedSizes(job, input)
+        val (kept, ok) = search(job, target, { step(it * 0.6) }) { level, s ->
+            File(job.workDir, "try.pdf").also { recompress(job, input, it, level, sizes, s) }
+        }
+        kept.copyTo(out, overwrite = true)
+        if (ok) return Fitted(missed = false, rasterized = false)
+        val (flat, fits) = search(job, target, { step(0.6 + it * 0.4) }) { level, s ->
+            File(job.workDir, "try.pdf").also { PdfEngine.rasterize(job, input, it, level.dpi, level.quality, s) }
+        }
+        if (flat.length() >= out.length()) return Fitted(missed = true, rasterized = false)
+        flat.copyTo(out, overwrite = true)
+        return Fitted(missed = !fits, rasterized = true)
+    }
+
     /** Binary search over the ladder: about four passes instead of eleven. */
     private fun search(
-        job: JobContext, target: Long, attempt: (Level, (Double) -> Unit) -> File,
+        job: JobContext, target: Long, report: (Double) -> Unit, attempt: (Level, (Double) -> Unit) -> File,
     ): Pair<File, Boolean> {
         val fitting = File(job.workDir, "fit.pdf")
         val smallest = File(job.workDir, "small.pdf")
+        fitting.delete()
+        smallest.delete()
         var lo = 0
         var hi = ladder.size - 1
         var pass = 0
         while (lo <= hi) {
             val mid = (lo + hi) / 2
             val from = min(0.9, 0.05 + pass * 0.23)
-            val file = attempt(ladder[mid], job.step(from, min(0.95, from + 0.23)))
+            val to = min(0.95, from + 0.23)
+            val file = attempt(ladder[mid]) { report(from + (to - from) * it) }
             pass++
             if (file.length() <= target) {
                 file.copyTo(fitting, overwrite = true)

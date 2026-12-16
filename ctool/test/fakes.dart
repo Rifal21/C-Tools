@@ -55,6 +55,8 @@ class FakeEngine extends Engine {
   Future<(int, Uint8List)> qrMatrix(String text) async =>
       (25, Uint8List.fromList([for (var i = 0; i < 625; i++) (i * 7 + i ~/ 25) % 3 == 0 ? 1 : 0]));
   @override
+  Future<({String dir, List<String> files})> signatures() async => (dir: '/none', files: const <String>[]);
+  @override
   Future<int> cacheSize() async => 2048;
   @override
   Future<void> clearCache() async {}

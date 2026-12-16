@@ -79,14 +79,18 @@ object MediaEngine {
         }
     }
 
-    fun frame(context: Context, uri: Uri, width: Int): Bitmap? {
+    /** The frame at [ms], or a representative one when negative. */
+    fun frame(context: Context, uri: Uri, width: Int, ms: Long = -1): Bitmap? {
         val retriever = MediaMetadataRetriever()
         return try {
             retriever.setDataSource(context, uri)
             if (Build.VERSION.SDK_INT >= 27) {
-                retriever.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, width, width)
+                retriever.getScaledFrameAtTime(
+                    if (ms < 0) -1 else ms * 1000,
+                    if (ms < 0) MediaMetadataRetriever.OPTION_CLOSEST_SYNC else MediaMetadataRetriever.OPTION_CLOSEST, width, width,
+                )
             } else {
-                retriever.frameAtTime
+                retriever.getFrameAtTime(if (ms < 0) -1 else ms * 1000)
             }
         } finally {
             retriever.release()
@@ -194,6 +198,39 @@ object MediaEngine {
         }
     }
 
+    /** MED-03. Cuts without re-encoding wherever the codec allows; only the first moments are redone. */
+    fun trim(job: JobContext): Map<String, Any?> {
+        val input = job.inputs.first()
+        val info = info(job.context, input)
+        if (!info.hasVideo || info.durationMs <= 0) throw ToolException(ErrorCode.UNSUPPORTED, input.name)
+        val start = (job.double("start", 0.0) * 1000).toLong().coerceIn(0, info.durationMs)
+        val end = (job.double("end", 0.0) * 1000).toLong().coerceIn(start + 100, info.durationMs)
+        job.requireSpace((size(job.context, input) * (end - start) / info.durationMs))
+        val clip = MediaItem.Builder().setUri(input.uri).setClippingConfiguration(
+            MediaItem.ClippingConfiguration.Builder().setStartPositionMs(start)
+                .setEndPositionMs(if (end >= info.durationMs) androidx.media3.common.C.TIME_END_OF_SOURCE else end).build(),
+        ).build()
+        val mute = job.bool("mute") && info.hasAudio
+        val item = EditedMediaItem.Builder(clip).setRemoveAudio(mute).build()
+        val out = job.output(job.string("name") + ".mp4")
+        // Any encoder setting at all makes Media3 re-encode the lot, so the first try has none: it copies
+        // what it can and redoes only the stretch before the first key frame.
+        transform(job, input, info, item, out, job.step(0.0, 0.9), keep = true) { experimentalSetTrimOptimizationEnabled(true) }
+        val share = size(job.context, input).toDouble() * (end - start) / info.durationMs
+        if (out.length() > share * 1.4 + 400_000) {
+            // This phone had to redo everything, and at a higher rate than the original had.
+            val audio = if (info.hasAudio && !mute) info.audioBitrate else 0
+            val rate = (share * 8000 / (end - start) - audio).toLong().coerceIn(400_000, 40_000_000).toInt()
+            transform(job, input, info, item, out, job.step(0.9, 1.0), keep = true) {
+                setEncoderFactory(
+                    DefaultEncoderFactory.Builder(job.context)
+                        .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(rate).build()).build(),
+                )
+            }
+        }
+        return emptyMap()
+    }
+
     fun extractAudio(job: JobContext): Map<String, Any?> {
         val input = job.inputs.first()
         val info = info(job.context, input)
@@ -209,7 +246,7 @@ object MediaEngine {
 
     /** Transformer lives on a looper thread; this worker waits for it and passes on cancel and progress. */
     private fun transform(
-        job: JobContext, input: InputFile, info: Info, item: EditedMediaItem, out: File, step: (Double) -> Unit,
+        job: JobContext, input: InputFile, info: Info, item: EditedMediaItem, out: File, step: (Double) -> Unit, keep: Boolean = false,
         setup: Transformer.Builder.() -> Unit,
     ) {
         out.delete()
@@ -236,7 +273,10 @@ object MediaEngine {
                     transformer = t
                     val sequence = EditedMediaItemSequence.Builder(item).build()
                     t.start(
-                        Composition.Builder(sequence).setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build(),
+                        // Asking for tone mapping re-encodes every video, so it is left out when only cutting.
+                        Composition.Builder(sequence).setHdrMode(
+                            if (keep) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL,
+                        ).build(),
                         out.path,
                     )
                 } catch (e: Throwable) {

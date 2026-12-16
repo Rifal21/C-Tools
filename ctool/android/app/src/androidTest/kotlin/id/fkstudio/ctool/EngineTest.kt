@@ -517,6 +517,162 @@ class EngineTest {
     }
 
     @Test
+    fun applicationBundle() {
+        val scan = scanPdf("ijazah.pdf", 3)
+        val files = listOf(textPdf("surat.pdf", 1, "SURAT"), textPdf("cv.pdf", 2, "CV"), scan, jpeg("ktp.jpg", 3000, 2000))
+        val groups = listOf(mapOf("name" to "Surat lamaran", "count" to 1), mapOf("name" to "CV", "count" to 1), mapOf("name" to "Berkas", "count" to 2))
+        val (one, e) = run("job.application", files, mapOf("groups" to groups, "output" to "one", "target_kb" to 500))
+        assertTrue("${one.single().length()} $e", one.single().length() <= 500 * 1024 && e["target_missed"] == false)
+        assertEquals(7, pages(one.single()))
+        assertTrue(text(one.single()).let { it.indexOf("SURAT") < it.indexOf("CV halaman 1") })
+        val (each, _) = run("job.application", files, mapOf("groups" to groups, "output" to "each", "target_kb" to 200))
+        assertEquals(listOf("1_Surat lamaran.pdf", "2_CV.pdf", "3_Berkas.pdf"), each.map { it.name })
+        assertEquals(listOf(1, 2, 4), each.map { pages(it) })
+        assertTrue(each.all { it.length() <= 200 * 1024 })
+        // So small that only pictures of the pages can fit.
+        val (_, tiny) = run("job.application", listOf(scan), mapOf("groups" to groups.take(1), "output" to "one", "target_kb" to 60))
+        assertTrue("$tiny", tiny["rasterized"] == true || tiny["target_missed"] == false)
+    }
+
+    @Test
+    fun lockAndUnlock() {
+        val src = textPdf("gaji.pdf", 2, "GAJI")
+        val (locked, _) = run("doc.lock_pdf", listOf(src), mapOf("mode" to "lock", "password" to "Rahasia 77"))
+        val f = InputFile(locked.single().path, "gaji.pdf")
+        assertEquals(ErrorCode.PASSWORD, code { PdfEngine.renderer(f).close() })
+        assertEquals(ErrorCode.PASSWORD, code { PdfEngine.unlock(f, "rahasia 77", dir) })
+        val open = PdfEngine.unlock(f, "Rahasia 77", dir)
+        val (free, _) = run("doc.lock_pdf", listOf(open), mapOf("mode" to "unlock"))
+        assertEquals(2, pages(free.single()))
+        assertTrue(text(free.single()).contains("GAJI halaman 2"))
+    }
+
+    @Test
+    fun numbersAndWatermark() {
+        val src = textPdf("skripsi.pdf", 6, "BAB")
+        val (a, _) = run("doc.stamp_pdf", listOf(src), mapOf("numbers" to true, "format" to "roman", "from_page" to 2, "first_number" to 3, "position" to "bottom_center"))
+        PDDocument.load(a.single()).use { d ->
+            fun page(n: Int) = PDFTextStripper().apply { startPage = n; endPage = n }.getText(d).trim().lines().map { it.trim() }
+            assertEquals(listOf("BAB halaman 1"), page(1))
+            assertTrue("${page(2)}", page(2).contains("iii"))
+            assertTrue("${page(6)}", page(6).contains("vii"))
+        }
+        val (b, _) = run("doc.stamp_pdf", listOf(src), mapOf("numbers" to true, "format" to "of", "watermark" to "DRAFT 😀", "opacity" to 0.3, "position" to "top_right"))
+        assertTrue(text(b.single()).contains("6 / 6"))
+        PdfEngine.renderer(InputFile(b.single().path, "b.pdf")).use { pdf ->
+            pdf.openPage(0).use { p ->
+                val r = PdfEngine.render(p, 1.5)
+                fun ink(x0: Double, y0: Double, x1: Double, y1: Double): Int {
+                    var n = 0
+                    for (y in (y0 * r.height).toInt() until (y1 * r.height).toInt()) for (x in (x0 * r.width).toInt() until (x1 * r.width).toInt()) if (Color.green(r.getPixel(x, y)) < 235) n++
+                    return n
+                }
+                assertTrue("watermark crosses the middle", ink(0.35, 0.4, 0.65, 0.6) > 500)
+                assertTrue("number sits top right", ink(0.8, 0.02, 0.95, 0.07) > 20)
+                assertEquals("bottom stays clean", 0, ink(0.3, 0.95, 0.7, 0.99))
+            }
+        }
+    }
+
+    @Test
+    fun readsText() {
+        val b = Bitmap.createBitmap(1600, 900, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 64f; color = Color.BLACK }
+        Canvas(b).run {
+            drawText("Pengumuman hasil seleksi", 120f, 200f, p)
+            drawText("Nama: Rina Wati", 120f, 320f, p)
+            drawText("Total", 120f, 560f, p); drawText("150.000", 1100f, 560f, p)
+        }
+        val src = File(dir, "surat.png").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        val (out, _) = run("doc.ocr", listOf(src, textPdf("x.pdf", 2, "Dokumen")))
+        val t = out.single().readText()
+        Log.i("CToolBench", "ocr: ${t.replace("\n", " | ")}")
+        assertTrue(t, t.contains("Pengumuman hasil seleksi") && t.contains("Rina Wati") && t.contains("Dokumen halaman 2"))
+        assertTrue("same row stays together", t.lines().any { it.contains("Total") && it.contains("150.000") })
+        assertEquals("E_NO_TEXT", code { run("doc.ocr", listOf(File(dir, "putih.png").also { f -> f.outputStream().use { Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }.compress(Bitmap.CompressFormat.PNG, 100, it) } })) })
+    }
+
+    @Test
+    fun lettersAndCvs() {
+        val long = "Saya terbiasa bekerja teliti dan menyelesaikan tugas tepat waktu. ".repeat(12)
+        val (letter, _) = run("job.letter", emptyList(), mapOf(
+            "place_date" to "Tasikmalaya, 15 Desember 2026", "head" to listOf(listOf("Perihal", "Lamaran kerja sebagai Admin")),
+            "recipient" to "Yth. Bapak/Ibu Pimpinan HRD\nPT Maju", "blocks" to listOf("Dengan hormat,", listOf(listOf("Nama", "Rina Wati"), listOf("Alamat", "Jl. Mawar 1")), long, long, long, long, long),
+            "closing" to "Hormat saya,", "sender" to "Rina Wati", "signature" to "",
+        ))
+        val t = text(letter.single())
+        assertTrue(t, t.contains("Rina Wati") && t.contains("Hormat saya") && t.contains("Lamaran kerja"))
+        assertTrue("long letters continue on a new page", pages(letter.single()) >= 2)
+        val item = mapOf("title" to "Kasir", "place" to "Toko Jaya", "period" to "2023 - 2025", "lines" to listOf("Melayani pelanggan", long))
+        for (template in listOf("plain", "side")) {
+            val (cv, _) = run("job.cv", emptyList(), mapOf(
+                "template" to template, "accent" to Color.rgb(107, 166, 255), "full_name" to "Rina Wati", "headline" to "Akuntansi", "contact_title" to "Kontak",
+                "contacts" to listOf("0812", "rina@contoh.id"), "photo" to jpeg("f.jpg", 600, 800).path,
+                "sections" to listOf(mapOf("title" to "Pengalaman kerja", "items" to List(6) { item }), mapOf("title" to "Keahlian", "text" to "Excel", "side" to true)),
+            ))
+            val c = text(cv.single())
+            assertTrue("$template: $c", listOf("Rina Wati", "Toko Jaya", "2023 - 2025", "Excel", "rina@contoh.id").all { it in c })
+            assertTrue(pages(cv.single()) >= 2)
+        }
+    }
+
+    @Test
+    fun cardIsStraightenedToRealSize() {
+        // A red card with a blue left edge, lying askew on a grey table.
+        val b = Bitmap.createBitmap(2000, 1500, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GRAY) }
+        val c = Canvas(b)
+        c.rotate(9f, 1000f, 750f)
+        c.drawRect(500f, 435f, 1500f, 1065f, Paint().apply { color = Color.RED })
+        c.drawRect(500f, 435f, 600f, 1065f, Paint().apply { color = Color.BLUE })
+        val src = File(dir, "k.jpg").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) } }
+        val pts = floatArrayOf(500f, 435f, 1500f, 435f, 1500f, 1065f, 500f, 1065f)
+        android.graphics.Matrix().apply { setRotate(9f, 1000f, 750f) }.mapPoints(pts)
+        val q = pts.mapIndexed { i, v -> (v / if (i % 2 == 0) 2000 else 1500).toDouble() }
+        val (out, _) = run("img.card", listOf(src, src), mapOf("corners" to listOf(q, q), "copies" to 2, "gray" to false))
+        PdfEngine.renderer(InputFile(out.single().path, "o.pdf")).use { pdf ->
+            pdf.openPage(0).use { p ->
+                assertEquals(595, p.width)
+                val r = PdfEngine.render(p, 300 / 72.0)
+                // Width of the first card along its middle row, in millimetres.
+                val y = r.height * 47 / 297
+                val row = (0 until r.width / 2).filter { Color.green(r.getPixel(it, y)) < 80 }
+                val mm = (row.last() - row.first()) * 210.0 / r.width
+                assertEquals(85.6, mm, 0.6)
+                assertTrue("no table left at the edge", Color.blue(r.getPixel(row.first() + 8, y)) > 180)
+            }
+        }
+    }
+
+    @Test
+    fun collagePaintsCells() {
+        fun solid(n: String, c: Int, w: Int, h: Int) = File(dir, n).also { f -> Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(c) }.let { b -> f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
+        val whole = listOf(0.0, 0.0, 1.0, 1.0)
+        val (out, _) = run("img.collage", listOf(solid("a.png", Color.RED, 800, 800), solid("b.png", Color.BLUE, 400, 900)), mapOf(
+            "width" to 2000, "height" to 1000, "color" to Color.WHITE, "radius" to 0.02,
+            "cells" to listOf(mapOf("to" to listOf(0.02, 0.04, 0.49, 0.96), "from" to whole), mapOf("to" to listOf(0.51, 0.04, 0.98, 0.96), "from" to listOf(0.0, 0.2, 1.0, 0.8))),
+        ))
+        val r = BitmapFactory.decodeFile(out.single().path)
+        assertEquals(2000 to 1000, r.width to r.height)
+        assertTrue(Color.red(r.getPixel(500, 500)) > 230 && Color.blue(r.getPixel(500, 500)) < 40)
+        assertTrue(Color.blue(r.getPixel(1500, 500)) > 230)
+        assertTrue("gap and rounded corner show the backdrop", Color.green(r.getPixel(1000, 500)) > 240 && Color.green(r.getPixel(42, 42)) > 200)
+    }
+
+    @Test
+    fun trimsVideo() {
+        val src = asset("clip.mp4")
+        val (out, _) = run("med.trim_video", listOf(src), mapOf("start" to 2.0, "end" to 5.0))
+        val info = MediaEngine.info(context, InputFile(out.single().path, "o.mp4"))
+        assertTrue("length ${info.durationMs}", abs(info.durationMs - 3000) < 250 && info.hasAudio)
+        val begun = System.currentTimeMillis()
+        val (mute, _) = run("med.trim_video", listOf(src), mapOf("start" to 0.0, "end" to 8.1, "mute" to true))
+        assertFalse(MediaEngine.info(context, InputFile(mute.single().path, "o.mp4")).hasAudio)
+        assertTrue("untouched video is copied, not encoded", System.currentTimeMillis() - begun < 6000)
+        assertTrue("cutting must not grow the file: ${out.single().length()} ${mute.single().length()}",
+            mute.single().length() < src.length() && out.single().length() < src.length() * 0.6)
+    }
+
+    @Test
     fun cancelStopsAndThrows() {
         val photos = (1..8).map { jpeg("p$it.jpg", 1500, 1000, it.toLong()) }
         lateinit var j: JobContext

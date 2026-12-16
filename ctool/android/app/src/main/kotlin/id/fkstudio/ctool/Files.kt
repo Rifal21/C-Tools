@@ -25,6 +25,7 @@ object Files {
         "bmp" -> "image/bmp"
         "mp4", "m4v" -> "video/mp4"
         "m4a" -> "audio/mp4"
+        "txt" -> "text/plain"
         else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
     }
 
@@ -101,6 +102,7 @@ object Files {
     }
 
     /** Renders once, then serves the cached picture. [page] is zero-based. */
+    /** For videos [page] is a moment in milliseconds. */
     fun thumbnail(context: Context, path: String, page: Int, width: Int): String {
         val source = File(path)
         val key = "${path.hashCode()}-${source.lastModified()}-${source.length()}-$page-$width"
@@ -109,7 +111,7 @@ object Files {
         file.parentFile!!.mkdirs()
         val input = InputFile(path, source.name)
         val bitmap = if (input.remote || mime(path).startsWith("video/")) {
-            MediaEngine.frame(context, input.uri, width) ?: throw ToolException(ErrorCode.CORRUPT, source.name)
+            MediaEngine.frame(context, input.uri, width, if (page == 0) -1 else page.toLong()) ?: throw ToolException(ErrorCode.CORRUPT, source.name)
         } else if (input.isPdf) {
             PdfEngine.renderer(input).use { pdf ->
                 pdf.openPage(page).use { PdfEngine.render(it, width.toDouble() / it.width, 8e6) }

@@ -556,7 +556,7 @@
   "toolSignDo": "Simpan PDF",
   "toolSignBusy": "Menempelkan tanda tangan",
   "toolPassport": "Pas foto",
-  "toolPassportTag": "Latar merah atau biru, ukuran pas, siap upload dan cetak.",
+  "toolPassportTag": "Latar merah atau biru, siap upload dan cetak.",
   "toolPassportDo": "Buat pas foto",
   "toolPassportBusy": "Menyiapkan pas foto",
   "toolProtect": "Lindungi KTP",
@@ -711,5 +711,236 @@
   "filesMedia": "Video & audio",
   "errVideo": "HP ini tidak bisa mengolah video ini. Coba ukuran 480p.",
   "qrChat": "Chat di WhatsApp",
-  "qrMail": "Tulis email"
+  "qrMail": "Tulis email",
+  "catCareer": "Lamaran & berkas",
+  "homeAll": "Semua",
+  "toolApply": "Berkas lamaran",
+  "toolApplyTag": "Susun surat, CV, ijazah, dan KTP jadi satu PDF yang muat di portal.",
+  "toolApplyDo": "Buat berkas lamaran",
+  "toolApplyBusy": "Menyusun berkas lamaran",
+  "toolLetter": "Surat lamaran & CV",
+  "toolLetterTag": "Isi formulir, pilih tampilan, jadi PDF.",
+  "toolLetterBusy": "Mengetik suratmu",
+  "toolCard": "Cetak kartu",
+  "toolCardTag": "KTP atau SIM ukuran asli di A4, depan dan belakang.",
+  "toolCardDo": "Buat lembar cetak",
+  "toolCardBusy": "Meluruskan kartu",
+  "toolStamp": "Nomor & watermark",
+  "toolStampTag": "Nomor halaman dan cap seperti DRAFT di tiap halaman.",
+  "toolStampDo": "Terapkan ke PDF",
+  "toolStampBusy": "Menulis di tiap halaman",
+  "toolLock": "Kunci PDF",
+  "toolLockTag": "Pasang kata sandi, atau lepas bila kamu tahu sandinya.",
+  "toolLockDo": "Kunci PDF",
+  "toolUnlockDo": "Simpan tanpa sandi",
+  "toolLockBusy": "Mengatur kata sandi",
+  "toolOcr": "Foto ke teks",
+  "toolOcrTag": "Salin tulisan dari foto, buku, atau PDF hasil scan.",
+  "toolOcrDo": "Ambil teksnya",
+  "toolOcrBusy": "Membaca tulisan",
+  "toolCollage": "Kolase foto",
+  "toolCollageTag": "Gabung beberapa foto jadi satu gambar.",
+  "toolCollageDo": "Gabung {count} foto",
+  "@toolCollageDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolCollageBusy": "Menata foto",
+  "toolTrim": "Potong video",
+  "toolTrimTag": "Ambil bagian yang perlu saja.",
+  "toolTrimDo": "Potong video",
+  "toolTrimBusy": "Memotong video",
+  "errNoText": "Tidak ada tulisan yang terbaca. Coba foto yang lebih terang dan lurus.",
+  "apLetter": "Surat lamaran",
+  "apCv": "CV",
+  "apDiploma": "Ijazah",
+  "apGrades": "Transkrip nilai",
+  "apId": "KTP",
+  "apPhoto": "Pas foto",
+  "apPolice": "SKCK",
+  "apCerts": "Sertifikat",
+  "apOther": "Berkas lain",
+  "apAdd": "Tambah berkas lain",
+  "apName": "Nama berkas",
+  "apHint": "Isi yang diminta saja. Tahan dan geser untuk mengurutkan.",
+  "apEmpty": "Belum diisi",
+  "apPick": "Isi {name}",
+  "@apPick": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "apNone": "Isi minimal satu berkas.",
+  "apOutput": "Hasilnya",
+  "apOne": "Satu PDF",
+  "apEach": "PDF per berkas",
+  "apEachHint": "Batas ukuran berlaku untuk tiap berkas",
+  "apLimit": "Batas ukuran",
+  "apPickPdf": "PDF",
+  "apRaster": "Sebagian halaman diubah jadi gambar supaya muat. Teksnya tidak bisa dipilih lagi.",
+  "ltLetterTab": "Surat",
+  "ltCvTab": "CV",
+  "ltSelf": "Tentang kamu",
+  "ltName": "Nama lengkap",
+  "ltBirth": "Tempat, tanggal lahir",
+  "ltAddress": "Alamat",
+  "ltPhone": "Nomor HP",
+  "ltEmail": "Email",
+  "ltEducation": "Pendidikan terakhir",
+  "ltJob": "Lowongannya",
+  "ltCompany": "Nama perusahaan",
+  "ltCompanyCity": "Kota perusahaan",
+  "ltPosition": "Posisi yang dilamar",
+  "ltSource": "Info lowongan dari",
+  "ltSourceHint": "Misal Instagram perusahaan",
+  "ltCity": "Kota kamu saat ini",
+  "ltTone": "Pengalaman",
+  "ltFresh": "Baru lulus",
+  "ltSkilled": "Sudah pernah kerja",
+  "ltAttach": "Lampiran",
+  "ltText": "Isi surat",
+  "ltOpening": "Paragraf pembuka",
+  "ltBody": "Paragraf berikutnya",
+  "ltRewrite": "Tulis ulang otomatis",
+  "ltSign": "Tanda tangan",
+  "ltSignNone": "Tanpa",
+  "ltSignHint": "Buat tanda tangan lewat tool Tanda tangan PDF, lalu pakai di sini.",
+  "ltMakeLetter": "Buat surat",
+  "ltMakeCv": "Buat CV",
+  "ltNeed": "Lengkapi {fields} dulu.",
+  "@ltNeed": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ltHeadline": "Profesi atau jurusan",
+  "ltSummary": "Ringkasan diri",
+  "ltSummaryHint": "Dua atau tiga kalimat tentang keahlian dan tujuanmu",
+  "ltWork": "Pengalaman kerja",
+  "ltRole": "Jabatan",
+  "ltPlace": "Perusahaan atau organisasi",
+  "ltPeriod": "Periode",
+  "ltPeriodHint": "2023 - sekarang",
+  "ltDuties": "Tugas dan hasil, satu per baris",
+  "ltSchool": "Pendidikan",
+  "ltSchoolName": "Sekolah atau kampus",
+  "ltMajor": "Jurusan",
+  "ltNotes": "Catatan, satu per baris",
+  "ltSkills": "Keahlian",
+  "ltSkillsHint": "Pisahkan dengan koma",
+  "ltLanguages": "Bahasa",
+  "ltCertificates": "Sertifikat & pelatihan, satu per baris",
+  "ltAddItem": "Tambah",
+  "ltRemoveItem": "Hapus bagian ini",
+  "ltLook": "Tampilan",
+  "ltPlain": "Rapi satu kolom",
+  "ltPlainHint": "Paling aman untuk portal yang membaca CV otomatis",
+  "ltSide": "Dua kolom berwarna",
+  "ltSideHint": "Cocok dikirim langsung ke orangnya",
+  "ltAccent": "Warna",
+  "ltPhoto": "Foto di CV",
+  "ltPhotoAdd": "Pilih foto",
+  "ltPhotoRemove": "Lepas foto",
+  "ltSaved": "Isianmu disimpan di HP ini supaya tidak mengetik ulang.",
+  "ltContact": "Kontak",
+  "stNumbers": "Nomor halaman",
+  "stFormat": "Bentuk nomor",
+  "stPageWord": "Halaman 1",
+  "stPosition": "Letak",
+  "stBottomCenter": "Bawah tengah",
+  "stBottomRight": "Bawah kanan",
+  "stTopRight": "Atas kanan",
+  "stFrom": "Mulai dari halaman",
+  "stFirst": "Angka pertama",
+  "stMark": "Watermark",
+  "stMarkHint": "Misal DRAFT atau nama kamu",
+  "stDiagonal": "Miring",
+  "stFlat": "Datar",
+  "stStrength": "Kejelasan",
+  "stNothing": "Nyalakan nomor halaman atau isi watermark.",
+  "stRange": "Isi halaman 1 sampai {count}.",
+  "@stRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lkNew": "Kata sandi baru",
+  "lkAgain": "Ulangi kata sandi",
+  "lkEmpty": "Isi kata sandinya.",
+  "lkDiffer": "Kedua kata sandi belum sama.",
+  "lkWarn": "Catat kata sandinya. Kami tidak menyimpannya, jadi tidak bisa dipulihkan kalau lupa.",
+  "lkModeLock": "Pasang sandi",
+  "lkModeUnlock": "Lepas sandi",
+  "lkUnlockNote": "Hasilnya bisa dibuka siapa saja tanpa kata sandi.",
+  "cdFront": "Depan",
+  "cdBack": "Belakang",
+  "cdHint": "Geser keempat titik ke sudut kartu.",
+  "cdCopies": "Jumlah rangkap",
+  "cdGray": "Hitam putih seperti fotokopi",
+  "cdAddBack": "Tambah sisi belakang",
+  "cdPrintNote": "Saat mencetak, pilih ukuran 100% atau \"Actual size\" supaya ukurannya pas.",
+  "cdCorner": "Titik sudut {number}",
+  "@cdCorner": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "clLayout": "Susunan",
+  "clGrid": "Kotak",
+  "clDown": "Memanjang ke bawah",
+  "clAcross": "Menyamping",
+  "clShape": "Bentuk",
+  "clGap": "Jarak",
+  "clRound": "Sudut",
+  "clColor": "Warna sela",
+  "clHint": "Geser foto di dalam kotaknya untuk mengatur bagian yang terlihat.",
+  "clOption": "Susunan {number}",
+  "@clOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trStart": "Mulai",
+  "trEnd": "Selesai",
+  "trLength": "Panjang {time}",
+  "@trLength": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trMute": "Hilangkan suara",
+  "trRange": "Bagian yang diambil",
+  "txCopy": "Salin semua",
+  "txEdit": "Teksnya bisa kamu perbaiki di sini sebelum disimpan.",
+  "upTitle": "Versi {version} sudah ada",
+  "@upTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "upBody": "Unduh, lalu pasang. Isi File Saya dan setelanmu tetap ada.",
+  "upGet": "Unduh",
+  "upLater": "Nanti",
+  "upSetting": "Kabari kalau ada versi baru",
+  "upSettingHint": "Mengecek halaman rilis di GitHub paling banyak sekali sehari",
+  "upCheck": "Cek versi baru",
+  "upLatest": "Kamu sudah memakai versi terbaru.",
+  "upFailed": "Belum bisa mengecek. Periksa internetmu."
 }

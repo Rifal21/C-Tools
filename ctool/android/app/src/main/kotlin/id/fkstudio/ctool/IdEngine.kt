@@ -12,7 +12,6 @@ import android.graphics.Typeface
 import androidx.exifinterface.media.ExifInterface
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
-import com.tom_roush.pdfbox.util.Matrix as PdfMatrix
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.ceil
@@ -228,25 +227,14 @@ object SignEngine {
                     LosslessFactory.createFromImage(doc, BitmapFactory.decodeFile(path) ?: throw ToolException(ErrorCode.CORRUPT, input.name))
                 }
                 val page = doc.getPage((m["page"] as Number).toInt() - 1)
-                val box = page.cropBox
-                val turn = ((page.rotation % 360) + 360) % 360
-                val shownW = if (turn % 180 == 0) box.width else box.height
-                val shownH = if (turn % 180 == 0) box.height else box.width
+                val view = PdfEngine.upright(page)
                 fun f(key: String) = (m[key] as Number).toFloat()
-                val w = f("w") * shownW
+                val w = f("w") * view.width
                 val h = w * image.height / image.width
-                val x = f("x") * shownW
-                val y = shownH - f("y") * shownH - h
+                val x = f("x") * view.width
+                val y = view.height - f("y") * view.height - h
                 PDPageContentStream(doc, page, PDPageContentStream.AppendMode.APPEND, true, true).use {
-                    // From "as the reader sees it" to the page's own, possibly rotated, coordinates.
-                    it.transform(
-                        when (turn) {
-                            90 -> PdfMatrix(0f, 1f, -1f, 0f, box.lowerLeftX + box.width, box.lowerLeftY)
-                            180 -> PdfMatrix(-1f, 0f, 0f, -1f, box.lowerLeftX + box.width, box.lowerLeftY + box.height)
-                            270 -> PdfMatrix(0f, -1f, 1f, 0f, box.lowerLeftX, box.lowerLeftY + box.height)
-                            else -> PdfMatrix(1f, 0f, 0f, 1f, box.lowerLeftX, box.lowerLeftY)
-                        },
-                    )
+                    it.transform(view.matrix)
                     it.drawImage(image, x, y, w, h)
                 }
             }

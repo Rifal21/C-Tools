@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/engine.dart';
 import '../core/motion.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
@@ -266,17 +267,17 @@ class _PreviewState extends ConsumerState<Preview> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.path.endsWith('.m4a')
-      ? ColoredBox(
-          color: Hue.aqua,
-          child: const Center(child: Icon(Icons.graphic_eq_rounded, color: Hue.ink, size: 30)),
-        )
-      : _picture();
+  Widget build(BuildContext context) => switch (widget.path.split('.').last) {
+    'm4a' => const _Sign(Icons.graphic_eq_rounded, Hue.aqua),
+    'txt' => const _Sign(Icons.notes_rounded, Hue.leaf),
+    _ => _picture(),
+  };
 
   Widget _picture() => FutureBuilder(
     future: _file,
     builder: (context, snap) {
       if (snap.hasError) {
+        if (snap.error case EngineError(code: 'E_PASSWORD_REQUIRED')) return const _Sign(Icons.lock_rounded, Hue.tomato);
         return ColoredBox(
           color: context.tone.line,
           child: Center(child: Icon(Icons.broken_image_outlined, color: context.tone.muted)),
@@ -291,6 +292,20 @@ class _PreviewState extends ConsumerState<Preview> {
       );
       return widget.turns % 4 == 0 ? image : RotatedBox(quarterTurns: widget.turns, child: image);
     },
+  );
+}
+
+/// Stands in for files that have no picture of their own.
+class _Sign extends StatelessWidget {
+  const _Sign(this.icon, this.color);
+
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: color,
+    child: Center(child: Icon(icon, color: Hue.ink, size: 30)),
   );
 }
 
