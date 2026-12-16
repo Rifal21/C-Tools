@@ -201,7 +201,7 @@ class _BgEditorState extends ConsumerState<BgEditor> {
         return;
       }
     }
-    if (!mounted || !await passAd(context, ref) || !mounted) return;
+    if (!mounted || !await passAd(context, ref, _flow.tool) || !mounted) return;
     _s.hd = true;
     await _cut();
   }
@@ -627,10 +627,13 @@ class _BgEditorState extends ConsumerState<BgEditor> {
             ),
           ],
         ),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: 14),
+              padding: const EdgeInsets.only(right: 6),
               child: Text(l.bgModel, style: context.type.labelMedium),
             ),
             Choice(
@@ -643,9 +646,9 @@ class _BgEditorState extends ConsumerState<BgEditor> {
                 _cut();
               },
             ),
-            const SizedBox(width: 8),
             Choice(
               label: l.bgHd,
+              pro: true,
               selected: _s.hd,
               color: _flow.tool.color,
               onTap: () {

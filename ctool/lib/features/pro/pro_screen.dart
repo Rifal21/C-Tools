@@ -38,8 +38,16 @@ class ProScreen extends ConsumerStatefulWidget {
 }
 
 class _ProScreenState extends ConsumerState<ProScreen> with WidgetsBindingObserver {
-  late Future<ProOffer> _offer = ref.read(proShopProvider).offer();
+  late Future<ProOffer> _offer = _ask();
   Timer? _timer;
+
+  Future<ProOffer> _ask() async {
+    final offer = await ref.read(proShopProvider).offer();
+    // Remembered so the price can be named elsewhere without asking again.
+    if (mounted) await ref.read(settingsProvider.notifier).set({'pro_price': '${offer.price}'});
+    return offer;
+  }
+
   bool _asking = false;
 
   @override
@@ -135,7 +143,7 @@ class _ProScreenState extends ConsumerState<ProScreen> with WidgetsBindingObserv
                           ? proErrorText(snap.error is ProError ? snap.error! as ProError : const ProError('server'), l)
                           : null,
                       onRetry: () => setState(() {
-                        _offer = ref.read(proShopProvider).offer();
+                        _offer = _ask();
                       }),
                       onBuy: (offer) => _sheet(_BuySheet(offer: offer, onPay: _open, onRestore: () => _sheet(const _RestoreSheet()))),
                     ),

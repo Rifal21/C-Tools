@@ -93,6 +93,9 @@ class FakeEngine extends Engine {
   Future<({String id, String name})> device() async => (id: 'a' * 64, name: 'Redmi Note 17 Pro 5G');
   @override
   Future<bool> verifyLicense(String license) async => license == 'asli';
+  bool awake = false;
+  @override
+  Future<void> keepAwake(bool on) async => awake = on;
   List<String> opened = [];
   @override
   Future<bool> openLink(String url) async {

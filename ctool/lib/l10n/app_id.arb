@@ -1044,5 +1044,33 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gateTitle": "Ini fitur Pro",
+  "gateBody": "Dengan Pro langsung jalan, selamanya. Atau tonton iklan dulu untuk memakainya sekali.",
+  "gatePro": "Pakai Pro",
+  "gateProHint": "Sekali bayar {price}, tanpa iklan selamanya",
+  "@gateProHint": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "gateProHintPlain": "Sekali bayar, tanpa iklan selamanya",
+  "gateAd": "Tonton iklan",
+  "gateAdHint": "{seconds} detik, untuk sekali pakai",
+  "@gateAdHint": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ad2Title": "Pesannya mudah, dari HP juga bisa",
+  "ad2Step1": "Pilih paket yang cocok",
+  "ad2Step2": "Isi nama website dan jenis usaha",
+  "ad2Step3": "Bayar DP dulu atau langsung lunas",
+  "ad2Step4": "Pantau pengerjaannya dari akunmu",
+  "ad3Title": "Butuh yang lebih khusus?",
+  "ad3Body": "Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang."
 }

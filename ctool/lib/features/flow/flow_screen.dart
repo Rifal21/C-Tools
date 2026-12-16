@@ -136,7 +136,7 @@ class _FlowScreenState extends ConsumerState<FlowScreen> {
     final l = L10n.of(context);
     unawaited(HapticFeedback.lightImpact());
     if (!_adSeen && heavyWork(tool, _flow.files, _flow.options)) {
-      if (!await passAd(context, ref) || !mounted) return;
+      if (!await passAd(context, ref, tool) || !mounted) return;
       _adSeen = true;
     }
     final finished = await _flow.run(l);
@@ -486,6 +486,7 @@ class _Setup extends StatelessWidget {
                   BigButton(
                     label: tool.action(l, flow.files.length, flow.options),
                     color: tool.color,
+                    badge: heavyWork(tool, flow.files, flow.options) ? const ProBadge(padding: EdgeInsets.only(left: 10)) : null,
                     onTap: problem == null ? onRun : null,
                   ),
                 ],

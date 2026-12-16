@@ -3,6 +3,12 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.3.1
+
+- Tanda **PRO** di tool dan pilihan yang termasuk fitur Pro.
+- Sebelum memakainya, kamu bisa memilih: pakai Pro, atau tonton iklan untuk sekali pakai.
+- Iklan sekarang 30 detik untuk PDF ke Word dan 20 detik untuk yang lain.
+
 ## 1.3.0
 
 PDF ke Word dan C-Tool Pro.

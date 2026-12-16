@@ -162,6 +162,9 @@ class Engine {
 
   /// Whether a Pro licence is genuine and made for this phone.
   Future<bool> verifyLicense(String license) async => await _call<bool>('verifyLicense', {'license': license}) ?? false;
+
+  /// Stops the screen from going dark on its own.
+  Future<void> keepAwake(bool on) => _call<void>('keepAwake', {'on': on});
   Future<bool> shareText(String text) async => await _call<bool>('shareText', {'text': text}) ?? false;
 
   Future<({String dir, List<String> files})> signatures() async {

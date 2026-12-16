@@ -157,6 +157,11 @@ class MainActivity : FlutterFragmentActivity() {
                 QrEngine.readImage(InputFile(path, File(path).name))
             }
             "openLink" -> open(result) { Intent(Intent.ACTION_VIEW, Uri.parse(call.argument("url")!!)) }
+            "keepAwake" -> {
+                val flag = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                if (call.argument<Boolean>("on") == true) window.addFlags(flag) else window.clearFlags(flag)
+                result.success(null)
+            }
             "device" -> result.success(mapOf("id" to License.device(applicationContext), "name" to License.deviceName()))
             "verifyLicense" -> result.success(License.valid(call.argument("license")!!, License.device(applicationContext)))
             "shareText" -> open(result) {

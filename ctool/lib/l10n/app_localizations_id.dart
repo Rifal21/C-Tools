@@ -2244,4 +2244,52 @@ class L10nId extends L10n {
 
   @override
   String get adPro => 'Hilangkan iklan dengan Pro';
+
+  @override
+  String get gateTitle => 'Ini fitur Pro';
+
+  @override
+  String get gateBody =>
+      'Dengan Pro langsung jalan, selamanya. Atau tonton iklan dulu untuk memakainya sekali.';
+
+  @override
+  String get gatePro => 'Pakai Pro';
+
+  @override
+  String gateProHint(String price) {
+    return 'Sekali bayar $price, tanpa iklan selamanya';
+  }
+
+  @override
+  String get gateProHintPlain => 'Sekali bayar, tanpa iklan selamanya';
+
+  @override
+  String get gateAd => 'Tonton iklan';
+
+  @override
+  String gateAdHint(int seconds) {
+    return '$seconds detik, untuk sekali pakai';
+  }
+
+  @override
+  String get ad2Title => 'Pesannya mudah, dari HP juga bisa';
+
+  @override
+  String get ad2Step1 => 'Pilih paket yang cocok';
+
+  @override
+  String get ad2Step2 => 'Isi nama website dan jenis usaha';
+
+  @override
+  String get ad2Step3 => 'Bayar DP dulu atau langsung lunas';
+
+  @override
+  String get ad2Step4 => 'Pantau pengerjaannya dari akunmu';
+
+  @override
+  String get ad3Title => 'Butuh yang lebih khusus?';
+
+  @override
+  String get ad3Body =>
+      'Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang.';
 }

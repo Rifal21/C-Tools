@@ -85,6 +85,7 @@ class _ChoiceRow extends StatelessWidget {
             Choice(
               label: label(l),
               selected: flow.options[option.key] == value,
+              pro: option.key == 'dpi' && value == '300',
               color: flow.tool.color,
               onTap: () => flow.set(option.key, value),
             ),
@@ -358,7 +359,14 @@ class _CompressVideo extends StatelessWidget {
           if (short > 480) ('720', l.video720, l.video720Hint),
           ('480', l.video480, l.video480Hint),
         ]) ...[
-          Choice(label: label, hint: hint, selected: mode == value, color: flow.tool.color, onTap: () => flow.set('mode', value)),
+          Choice(
+            label: label,
+            hint: hint,
+            pro: value == '1080',
+            selected: mode == value,
+            color: flow.tool.color,
+            onTap: () => flow.set('mode', value),
+          ),
           if (value == 'target')
             AnimatedSize(
               duration: const Duration(milliseconds: 240),

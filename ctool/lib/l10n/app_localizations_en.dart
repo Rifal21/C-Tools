@@ -2269,4 +2269,52 @@ class L10nEn extends L10n {
 
   @override
   String get adPro => 'Remove ads with Pro';
+
+  @override
+  String get gateTitle => 'This is a Pro feature';
+
+  @override
+  String get gateBody =>
+      'With Pro it starts right away, for good. Or watch an ad to use it once.';
+
+  @override
+  String get gatePro => 'Get Pro';
+
+  @override
+  String gateProHint(String price) {
+    return 'Pay $price once, no ads ever';
+  }
+
+  @override
+  String get gateProHintPlain => 'Pay once, no ads ever';
+
+  @override
+  String get gateAd => 'Watch an ad';
+
+  @override
+  String gateAdHint(int seconds) {
+    return '$seconds seconds, for one use';
+  }
+
+  @override
+  String get ad2Title => 'Easy to order, even from your phone';
+
+  @override
+  String get ad2Step1 => 'Pick a package that fits';
+
+  @override
+  String get ad2Step2 => 'Enter the site name and type of business';
+
+  @override
+  String get ad2Step3 => 'Pay a down payment or the full price';
+
+  @override
+  String get ad2Step4 => 'Follow the progress from your account';
+
+  @override
+  String get ad3Title => 'Need something more specific?';
+
+  @override
+  String get ad3Body =>
+      'Business systems, mobile apps, or a website with special features. Tell us what you need and we will plan it with you.';
 }

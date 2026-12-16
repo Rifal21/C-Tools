@@ -4218,6 +4218,90 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Hilangkan iklan dengan Pro'**
   String get adPro;
+
+  /// No description provided for @gateTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ini fitur Pro'**
+  String get gateTitle;
+
+  /// No description provided for @gateBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Dengan Pro langsung jalan, selamanya. Atau tonton iklan dulu untuk memakainya sekali.'**
+  String get gateBody;
+
+  /// No description provided for @gatePro.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai Pro'**
+  String get gatePro;
+
+  /// No description provided for @gateProHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekali bayar {price}, tanpa iklan selamanya'**
+  String gateProHint(String price);
+
+  /// No description provided for @gateProHintPlain.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekali bayar, tanpa iklan selamanya'**
+  String get gateProHintPlain;
+
+  /// No description provided for @gateAd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tonton iklan'**
+  String get gateAd;
+
+  /// No description provided for @gateAdHint.
+  ///
+  /// In id, this message translates to:
+  /// **'{seconds} detik, untuk sekali pakai'**
+  String gateAdHint(int seconds);
+
+  /// No description provided for @ad2Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesannya mudah, dari HP juga bisa'**
+  String get ad2Title;
+
+  /// No description provided for @ad2Step1.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih paket yang cocok'**
+  String get ad2Step1;
+
+  /// No description provided for @ad2Step2.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama website dan jenis usaha'**
+  String get ad2Step2;
+
+  /// No description provided for @ad2Step3.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar DP dulu atau langsung lunas'**
+  String get ad2Step3;
+
+  /// No description provided for @ad2Step4.
+  ///
+  /// In id, this message translates to:
+  /// **'Pantau pengerjaannya dari akunmu'**
+  String get ad2Step4;
+
+  /// No description provided for @ad3Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Butuh yang lebih khusus?'**
+  String get ad3Title;
+
+  /// No description provided for @ad3Body.
+  ///
+  /// In id, this message translates to:
+  /// **'Sistem untuk usaha, aplikasi HP, atau website dengan fitur khusus. Ceritakan kebutuhanmu, kami bantu rancang.'**
+  String get ad3Body;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

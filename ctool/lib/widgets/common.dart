@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/engine.dart';
 import '../core/motion.dart';
+import '../core/pro.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
 
@@ -35,6 +36,37 @@ class StatusStrip extends StatelessWidget {
   );
 }
 
+/// Marks work that Pro does straight away and everyone else gets after an ad. Owners never see it.
+class ProBadge extends ConsumerWidget {
+  const ProBadge({super.key, this.padding = EdgeInsets.zero});
+
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(flagsProvider).ads || ref.watch(proProvider.select((p) => p.active))) return const SizedBox.shrink();
+    return Padding(
+      padding: padding,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: Hue.ink,
+          borderRadius: BorderRadius.circular(8),
+          // Keeps its edge on dark cards, where ink would melt into the background.
+          border: Border.all(color: Hue.sun, width: 1.5),
+        ),
+        child: capText(
+          const Text(
+            'PRO',
+            style: TextStyle(fontFamily: 'Gabarito', fontWeight: FontWeight.w800, fontSize: 12, height: 1.3, letterSpacing: 0.4, color: Hue.sun),
+          ),
+          max: 1.3,
+        ),
+      ),
+    );
+  }
+}
+
 /// The one main action on a screen.
 class BigButton extends StatelessWidget {
   const BigButton({
@@ -45,8 +77,11 @@ class BigButton extends StatelessWidget {
     this.color,
     this.textColor,
     this.busy = false,
+    this.badge,
   });
 
+  /// Follows the label, such as a [ProBadge].
+  final Widget? badge;
   final String label;
   final VoidCallback? onTap;
   final IconData? icon;
@@ -85,6 +120,7 @@ class BigButton extends StatelessWidget {
                   max: 1.5,
                 ),
               ),
+              ?badge,
             ],
           ),
         ),
@@ -96,8 +132,10 @@ class BigButton extends StatelessWidget {
 /// A choice among a few. The chosen one is filled with the tool's colour and carries a tick,
 /// so the state never depends on colour alone.
 class Choice extends StatelessWidget {
-  const Choice({super.key, required this.label, required this.selected, required this.onTap, required this.color, this.hint});
+  const Choice({super.key, required this.label, required this.selected, required this.onTap, required this.color, this.hint, this.pro = false});
 
+  /// Wears the [ProBadge].
+  final bool pro;
   final String label;
   final String? hint;
   final bool selected;
@@ -141,6 +179,7 @@ class Choice extends StatelessWidget {
                   ],
                 ),
               ),
+              if (pro) const ProBadge(padding: EdgeInsets.only(left: 9)),
             ],
           ),
         ),

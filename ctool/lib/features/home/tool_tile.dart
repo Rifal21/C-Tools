@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../registry/tool.dart';
 import '../../widgets/common.dart';
 import '../../widgets/glyph.dart';
+import '../ads/ad_screen.dart';
 import '../flow/flow_screen.dart';
 import '../letter/letter_screen.dart';
 import '../qr/qr_screen.dart';
@@ -127,7 +128,7 @@ class _ToolTileState extends ConsumerState<ToolTile> with TickerProviderStateMix
     final glyph = RepaintBoundary(
       child: CustomPaint(painter: GlyphPainter(tool.glyph, glyphAccent(tool.color), animation: _act)),
     );
-    final title = Text(
+    final name = Text(
       tool.title(l),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
@@ -136,6 +137,9 @@ class _ToolTileState extends ConsumerState<ToolTile> with TickerProviderStateMix
         fontSize: tool.tile == TileSize.third ? 15.5 : null,
       ),
     );
+    final title = alwaysHeavy(tool)
+        ? Row(children: [Flexible(child: name), const ProBadge(padding: EdgeInsets.only(left: 9))])
+        : name;
     final tagline = Text(
       tool.tagline(l),
       maxLines: 3,
@@ -238,7 +242,12 @@ class ToolRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(tool.title(l), style: context.type.titleMedium),
+                      Row(
+                        children: [
+                          Flexible(child: Text(tool.title(l), style: context.type.titleMedium)),
+                          if (alwaysHeavy(tool)) const ProBadge(padding: EdgeInsets.only(left: 9)),
+                        ],
+                      ),
                       const SizedBox(height: 2),
                       Text(tool.tagline(l), style: context.type.bodySmall),
                     ],

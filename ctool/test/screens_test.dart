@@ -302,30 +302,52 @@ void main() {
         await tester.pumpAndSettle();
         await shot(tester, '80-word');
 
-        // Backing out of the ad starts nothing.
+        // Two ways in. Choosing neither, or leaving the ad early, starts nothing.
+        Future<void> frames([int seconds = 1]) async {
+          for (var i = 0; i < seconds * 4; i++) {
+            await tester.pump(const Duration(milliseconds: 250));
+          }
+        }
+
         await tapFirst(tester, find.byType(BigButton).last);
         await tester.pumpAndSettle();
-        expect(find.byType(AdScreen), findsOneWidget);
-        await shot(tester, '81-ad');
-        await tester.tap(find.byIcon(Icons.close_rounded).last);
+        expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
+        await shot(tester, '81-gate');
+        await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(find.byType(AdScreen), findsNothing);
+
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byIcon(Icons.play_arrow_rounded));
+        await frames(4);
+        expect(find.byType(AdScreen), findsOneWidget);
+        expect(engine.awake, isTrue);
+        await shot(tester, '82-ad-1');
+        await tester.tap(find.byIcon(Icons.close_rounded).last);
+        await frames(2);
+        expect(find.byType(AdScreen), findsNothing);
+        expect(engine.awake, isFalse);
         expect(engine.lastOptions, isNull);
 
-        // The button waits, then lets the work begin. A failed try is not charged with a second ad.
+        // The button waits the full thirty seconds. A failed try is not charged with a second ad.
         engine.outcome = const EngineError('E_UNKNOWN');
         await tapFirst(tester, find.byType(BigButton).last);
         await tester.pumpAndSettle();
-        await tester.tap(find.byType(BigButton).last);
-        await tester.pump();
+        await tapFirst(tester, find.byIcon(Icons.play_arrow_rounded));
+        await frames(14);
+        await shot(tester, '83-ad-2');
+        await frames(10);
+        await shot(tester, '84-ad-3');
+        final go = find.descendant(of: find.byType(AdScreen), matching: find.byType(BigButton));
+        await tester.tap(go.last);
+        await frames();
         expect(find.byType(AdScreen), findsOneWidget);
-        await tester.tap(find.byType(BigButton).at(tester.widgetList(find.byType(BigButton)).length - 2));
+        await tester.tap(go.first);
         expect(engine.opened, [adLink]);
-        for (var i = 0; i < adSeconds; i++) {
-          await tester.pump(const Duration(seconds: 1));
-        }
-        await shot(tester, '82-ad-ready');
-        await tester.tap(find.byType(BigButton).last);
+        await frames(7);
+        await shot(tester, '85-ad-ready');
+        await tester.tap(go.last);
         await tester.pumpAndSettle();
         expect(engine.lastOptions, isNotNull);
         engine.outcome = null;
@@ -335,7 +357,7 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await tester.pumpAndSettle();
         expect(find.byType(ResultView), findsOneWidget);
-        await shot(tester, '83-word-done');
+        await shot(tester, '86-word-done');
 
         // Pro goes straight to work.
         await tester.pumpWidget(const SizedBox());
@@ -345,9 +367,10 @@ void main() {
         engine.picks = [pdf('skripsi.pdf', 40)];
         await tapFirst(tester, find.byType(BigButton));
         await tester.pumpAndSettle();
+        expect(find.text('PRO'), findsNothing);
         await tapFirst(tester, find.byType(BigButton).last);
         await tester.pump();
-        expect(find.byType(AdScreen), findsNothing);
+        expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
         await tester.pump(const Duration(seconds: 3));
         await tester.pumpAndSettle();
         expect(engine.lastOptions, isNotNull);
