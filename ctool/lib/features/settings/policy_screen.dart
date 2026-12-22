@@ -34,6 +34,10 @@ class PolicyScreen extends StatelessWidget {
       'Saat kamu setuju mengunduh mode HD untuk Hapus background, saat aplikasi mengecek versi baru (paling banyak sekali sehari), dan untuk C-Tools Pro. Dua yang pertama menghubungi GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Tidak ada file atau isian yang ikut dikirim. Pengecekan versi bisa dimatikan di Setelan.',
     ),
     (
+      'Link pendek',
+      'Link pendek adalah satu-satunya tool yang mengirim isi ke internet: alamat yang kamu pendekkan, nama link kalau kamu memilihnya, dan kode acak pengenal HP disimpan di fkstudio.id supaya link bisa dibuka orang lain dan jumlah kliknya terhitung. Jangan memendekkan alamat yang berisi data pribadi. Link yang dipakai untuk penipuan dimatikan oleh FKStudio.',
+    ),
+    (
       'Rating dan masukan',
       'Rating dan masukan hanya dikirim kalau kamu menekan Kirim. Isinya rating, jenis dan isi masukan, email kalau kamu mengisinya, kode acak pengenal HP, dan bila kamu izinkan, tipe HP, versi Android, versi aplikasi, dan tool yang sedang dipakai. Semuanya dikirim ke fkstudio.id dan dipakai untuk memperbaiki aplikasi. File kamu tidak pernah ikut terkirim.',
     ),
@@ -86,6 +90,10 @@ class PolicyScreen extends StatelessWidget {
     (
       'When the internet is used',
       'When you agree to download HD mode for Remove background, when the app checks for a new version (at most once a day), and for C-Tools Pro. The first two contact GitHub and, as with any web visit, GitHub can see your IP address. No files and nothing you typed are sent. You can turn the version check off in Settings.',
+    ),
+    (
+      'Short links',
+      'Short links are the one tool that sends content to the internet: the address you shorten, the link name if you choose one, and a random code that identifies the phone are kept on fkstudio.id so others can open the link and its clicks can be counted. Do not shorten addresses that contain personal data. Links used for fraud are switched off by FKStudio.',
     ),
     (
       'Ratings and feedback',

@@ -2435,4 +2435,79 @@ class L10nId extends L10n {
 
   @override
   String get fbWriteMore => 'Tulis masukan';
+
+  @override
+  String get toolShorten => 'Link pendek';
+
+  @override
+  String get toolShortenTag =>
+      'Pendekkan link panjang dan lihat berapa kali diklik.';
+
+  @override
+  String get lnUrl => 'Link panjang';
+
+  @override
+  String get lnPaste => 'Tempel';
+
+  @override
+  String get lnOwn => 'Pakai nama sendiri';
+
+  @override
+  String get lnOwnHint =>
+      'Misalnya fkstudio.id/s/lamaran-rani, mudah diingat dan diketik.';
+
+  @override
+  String get lnAlias => 'Nama link';
+
+  @override
+  String get lnMake => 'Pendekkan link';
+
+  @override
+  String get lnNote =>
+      'Butuh internet. Link disimpan di fkstudio.id supaya bisa dibuka siapa saja.';
+
+  @override
+  String get lnReady => 'Link pendekmu sudah jadi';
+
+  @override
+  String get lnCopied => 'Link disalin.';
+
+  @override
+  String get lnQr => 'Jadikan QR';
+
+  @override
+  String get lnMine => 'Link kamu';
+
+  @override
+  String lnClicks(int count) {
+    return '$count klik';
+  }
+
+  @override
+  String get lnRemoveTitle => 'Matikan link ini?';
+
+  @override
+  String get lnRemoveBody =>
+      'Siapa pun yang membukanya akan melihat bahwa link sudah tidak aktif.';
+
+  @override
+  String get lnEmpty => 'Tempel atau ketik link-nya dulu.';
+
+  @override
+  String get lnBadUrl =>
+      'Alamatnya belum benar. Contoh: https://contoh.com/halaman';
+
+  @override
+  String get lnBadAlias =>
+      'Nama link 3 sampai 40 huruf, angka, atau tanda hubung.';
+
+  @override
+  String get lnTaken => 'Nama itu sudah dipakai. Coba nama lain.';
+
+  @override
+  String get lnBlocked => 'Alamat ini tidak bisa dipendekkan.';
+
+  @override
+  String get lnTooMany =>
+      'Link dari HP ini sudah banyak hari ini. Coba lagi besok.';
 }

@@ -80,6 +80,8 @@ class GlyphPainter extends CustomPainter {
         _stamp(canvas, p);
       case GlyphKind.lock:
         _lock(canvas, p);
+      case GlyphKind.link:
+        _link(canvas, v);
       case GlyphKind.word:
         _word(canvas, v);
       case GlyphKind.ocr:
@@ -562,6 +564,28 @@ class GlyphPainter extends CustomPainter {
     c.drawRRect(body, _s(4.5));
     c.drawCircle(const Offset(64, 71), 4.5, _f(Hue.ink));
     c.drawLine(const Offset(64, 72), const Offset(64, 80), _s(4));
+  }
+
+  /// A long chain of links pulls together into a short one.
+  void _link(Canvas c, double v) {
+    final t = v == 0 || v == 1 ? 1.0 : Curves.easeInOutBack.transform((v / 0.7).clamp(0.0, 1.0));
+    final gap = 10 * (1 - t);
+    void ring(Offset center, double angle, Color color) {
+      c.save();
+      c.translate(center.dx, center.dy);
+      c.rotate(angle);
+      final r = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 44, height: 24), const Radius.circular(12));
+      c.drawRRect(r, _s(7)..color = Hue.ink);
+      c.drawRRect(r, _s(3.2)..color = color);
+      c.restore();
+    }
+
+    ring(Offset(36 - gap, 58 + gap), -0.75, Colors.white);
+    ring(Offset(64 + gap, 42 - gap), -0.75, accent);
+    if (t > 0.6) {
+      final o = ((t - 0.6) / 0.4).clamp(0.0, 1.0);
+      c.drawLine(Offset(43, 57), Offset(43 + 14 * o, 57 - 14 * o), _s(6)..color = Hue.ink);
+    }
   }
 
   /// A page slides out from behind another and its lines fill in, ready to be typed in.

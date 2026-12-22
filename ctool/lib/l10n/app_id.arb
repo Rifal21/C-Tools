@@ -1142,5 +1142,34 @@
   "fbTooMany": "Masukan dari HP ini sudah banyak hari ini. Coba lagi besok.",
   "fbCardTitle": "Suka C-⁠Tools?",
   "fbThanksShort": "Terima kasih atas ratingnya!",
-  "fbWriteMore": "Tulis masukan"
+  "fbWriteMore": "Tulis masukan",
+  "toolShorten": "Link pendek",
+  "toolShortenTag": "Pendekkan link panjang dan lihat berapa kali diklik.",
+  "lnUrl": "Link panjang",
+  "lnPaste": "Tempel",
+  "lnOwn": "Pakai nama sendiri",
+  "lnOwnHint": "Misalnya fkstudio.id/s/lamaran-rani, mudah diingat dan diketik.",
+  "lnAlias": "Nama link",
+  "lnMake": "Pendekkan link",
+  "lnNote": "Butuh internet. Link disimpan di fkstudio.id supaya bisa dibuka siapa saja.",
+  "lnReady": "Link pendekmu sudah jadi",
+  "lnCopied": "Link disalin.",
+  "lnQr": "Jadikan QR",
+  "lnMine": "Link kamu",
+  "lnClicks": "{count} klik",
+  "@lnClicks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lnRemoveTitle": "Matikan link ini?",
+  "lnRemoveBody": "Siapa pun yang membukanya akan melihat bahwa link sudah tidak aktif.",
+  "lnEmpty": "Tempel atau ketik link-nya dulu.",
+  "lnBadUrl": "Alamatnya belum benar. Contoh: https://contoh.com/halaman",
+  "lnBadAlias": "Nama link 3 sampai 40 huruf, angka, atau tanda hubung.",
+  "lnTaken": "Nama itu sudah dipakai. Coba nama lain.",
+  "lnBlocked": "Alamat ini tidak bisa dipendekkan.",
+  "lnTooMany": "Link dari HP ini sudah banyak hari ini. Coba lagi besok."
 }

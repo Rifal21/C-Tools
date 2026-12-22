@@ -3,6 +3,13 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.6.0
+
+**Link pendek** (tool baru)
+- Pendekkan link panjang jadi fkstudio.id/s/..., atau pakai nama sendiri seperti fkstudio.id/s/lamaran-rani.
+- Lihat berapa kali tiap link diklik, salin, bagikan, atau langsung jadikan QR.
+- Link bisa dimatikan kapan saja. Tool ini butuh internet.
+
 ## 1.5.1
 
 - Nama resminya sekarang **C-Tools by FKStudio IT Solution**.

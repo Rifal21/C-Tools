@@ -15,6 +15,8 @@ import 'package:ctool/features/feedback/feedback_screen.dart';
 import 'package:ctool/features/home/intro.dart';
 import 'package:ctool/features/settings/settings_screen.dart';
 import 'package:ctool/features/letter/look_card.dart';
+import 'package:ctool/features/links/shorten_screen.dart';
+import 'package:ctool/core/links.dart';
 import 'package:ctool/features/pro/pro_screen.dart';
 import 'package:ctool/widgets/common.dart';
 import 'package:flutter/material.dart';
@@ -503,6 +505,58 @@ void main() {
         final body = shop.asked.singleWhere((a) => a.path == '/feedback').body!;
         expect([body['rating'], body['kind'], body.containsKey('device_name'), body.containsKey('email')], [2, 'problem', false, false]);
         expect(find.byType(FeedbackScreen), findsNothing);
+      });
+
+      testWidgets('short links', (tester) async {
+        await open(tester);
+        await openTool(tester, 'util.shorten');
+        await tester.pumpAndSettle();
+        // The phone's links come from the server, with their clicks.
+        final page = find.descendant(of: find.byType(ShortenScreen), matching: find.byType(Scrollable)).first;
+        Future<void> reveal(Finder f, {double step = -150}) async {
+          for (var i = 0; i < 40 && f.hitTestable().evaluate().isEmpty; i++) {
+            await tester.drag(page, Offset(0, step));
+            await tester.pumpAndSettle();
+          }
+        }
+
+        final container = ProviderScope.containerOf(tester.element(find.byType(ShortenScreen)));
+        expect(container.read(linksProvider).single.clicks, 148);
+        await tester.tap(find.byType(BigButton));
+        await tester.pumpAndSettle();
+        expect(shop.asked.where((a) => a.path == '/links'), isEmpty);
+        await tester.enterText(find.byType(TextField).first, 'https://contoh.com/lowongan/administrasi-2026');
+        await tester.tap(find.byType(Switch));
+        await tester.pumpAndSettle();
+        await reveal(find.byType(TextField).at(1));
+        await tester.enterText(find.byType(TextField).at(1), 'lamaran-rani');
+        await reveal(find.byType(BigButton));
+        await tester.tap(find.byType(BigButton).hitTestable().first);
+        await tester.pumpAndSettle();
+        final sent = shop.asked.singleWhere((a) => a.path == '/links').body!;
+        expect([sent['url'], sent['alias']], ['https://contoh.com/lowongan/administrasi-2026', 'lamaran-rani']);
+        expect(find.text('fkstudio.id/s/lamaran-rani'), findsWidgets);
+        await reveal(find.byIcon(Icons.qr_code_rounded));
+        await shot(tester, '93-short');
+
+        // Problems come back in words.
+        shop.answer = (path) => path == '/links' ? throw const ProError('alias_taken') : null;
+        await tester.drag(page, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).first, 'contoh.com');
+        await reveal(find.byType(TextField).at(1));
+        await tester.enterText(find.byType(TextField).at(1), 'lamaran-rani');
+        await reveal(find.byType(BigButton));
+        await tester.tap(find.byType(BigButton).hitTestable().first);
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
+        shop.answer = null;
+
+        await reveal(find.byIcon(Icons.qr_code_rounded));
+        await tester.tap(find.byIcon(Icons.qr_code_rounded).hitTestable());
+        await tester.pumpAndSettle();
+        expect(find.text('https://fkstudio.id/s/lamaran-rani'), findsOneWidget);
+        await shot(tester, '94-short-qr');
       });
 
       testWidgets('Pro: offer, pay, wait and own', (tester) async {

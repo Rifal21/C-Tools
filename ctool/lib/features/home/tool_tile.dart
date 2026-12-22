@@ -11,6 +11,7 @@ import '../../widgets/glyph.dart';
 import '../ads/ad_screen.dart';
 import '../flow/flow_screen.dart';
 import '../letter/letter_screen.dart';
+import '../links/shorten_screen.dart';
 import '../qr/qr_screen.dart';
 
 void openTool(BuildContext context, Tool tool, {required String entry, double radius = 26}) => Navigator.push(
@@ -18,6 +19,7 @@ void openTool(BuildContext context, Tool tool, {required String entry, double ra
   RevealRoute<void>(
     page: switch (tool.id) {
       'util.qr' => QrScreen(entry: entry),
+      'util.shorten' => ShortenScreen(entry: entry),
       'job.letter' => LetterScreen(entry: entry),
       _ => FlowScreen(tool: tool, entry: entry),
     },

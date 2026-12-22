@@ -22,16 +22,19 @@ import 'qr_content.dart';
 
 /// UTL-01. Scanning opens straight away; making a code is one tap across.
 class QrScreen extends ConsumerStatefulWidget {
-  const QrScreen({super.key, this.entry = 'home'});
+  const QrScreen({super.key, this.entry = 'home', this.link});
 
   final String entry;
+
+  /// Opens straight on the maker with this address, as when coming from a short link.
+  final String? link;
 
   @override
   ConsumerState<QrScreen> createState() => _QrScreenState();
 }
 
 class _QrScreenState extends ConsumerState<QrScreen> {
-  bool _make = false;
+  late bool _make = widget.link != null;
   Tool get _tool => toolById('util.qr')!;
 
   @override
@@ -66,7 +69,7 @@ class _QrScreenState extends ConsumerState<QrScreen> {
               ),
             ),
             Expanded(
-              child: _make ? _Maker(tool: _tool) : _Scanner(tool: _tool),
+              child: _make ? _Maker(tool: _tool, link: widget.link) : _Scanner(tool: _tool),
             ),
           ],
         ),
@@ -459,9 +462,10 @@ class _Found extends ConsumerWidget {
 enum _Type { link, whatsapp, wifi, contact, text }
 
 class _Maker extends ConsumerStatefulWidget {
-  const _Maker({required this.tool});
+  const _Maker({required this.tool, this.link});
 
   final Tool tool;
+  final String? link;
 
   @override
   ConsumerState<_Maker> createState() => _MakerState();
@@ -478,6 +482,15 @@ class _MakerState extends ConsumerState<_Maker> {
 
   /// All dark enough to scan on white.
   static const _colors = [Hue.ink, Color(0xFF000000), Color(0xFF0B3FA8), Color(0xFF9C1411), Color(0xFF0B6B41)];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.link case final link?) {
+      _fields[0].text = link;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    }
+  }
 
   @override
   void dispose() {

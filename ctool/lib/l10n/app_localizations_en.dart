@@ -2459,4 +2459,78 @@ class L10nEn extends L10n {
 
   @override
   String get fbWriteMore => 'Write more';
+
+  @override
+  String get toolShorten => 'Short link';
+
+  @override
+  String get toolShortenTag =>
+      'Shorten a long link and see how often it is opened.';
+
+  @override
+  String get lnUrl => 'Long link';
+
+  @override
+  String get lnPaste => 'Paste';
+
+  @override
+  String get lnOwn => 'Choose the name';
+
+  @override
+  String get lnOwnHint =>
+      'For example fkstudio.id/s/lamaran-rani, easy to remember and type.';
+
+  @override
+  String get lnAlias => 'Link name';
+
+  @override
+  String get lnMake => 'Shorten link';
+
+  @override
+  String get lnNote =>
+      'Needs internet. Links are kept on fkstudio.id so anyone can open them.';
+
+  @override
+  String get lnReady => 'Your short link is ready';
+
+  @override
+  String get lnCopied => 'Link copied.';
+
+  @override
+  String get lnQr => 'Make a QR';
+
+  @override
+  String get lnMine => 'Your links';
+
+  @override
+  String lnClicks(int count) {
+    return '$count clicks';
+  }
+
+  @override
+  String get lnRemoveTitle => 'Turn this link off?';
+
+  @override
+  String get lnRemoveBody =>
+      'Anyone who opens it will see that it is no longer active.';
+
+  @override
+  String get lnEmpty => 'Paste or type the link first.';
+
+  @override
+  String get lnBadUrl =>
+      'That address is not right. For example: https://example.com/page';
+
+  @override
+  String get lnBadAlias => 'Link names are 3 to 40 letters, digits or hyphens.';
+
+  @override
+  String get lnTaken => 'That name is taken. Try another.';
+
+  @override
+  String get lnBlocked => 'This address cannot be shortened.';
+
+  @override
+  String get lnTooMany =>
+      'This phone has made many links today. Try again tomorrow.';
 }

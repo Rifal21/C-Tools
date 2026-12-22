@@ -145,6 +145,12 @@ class FakeShop extends ProShop {
       '/purchases' => invoice,
       _ when path.startsWith('/purchases/') => {'status': 'pending'},
       '/license/check' => {'active': true},
+      '/links' => {'code': 'lamaran-rani', 'short_url': 'https://fkstudio.id/s/lamaran-rani', 'url': '${body?['url']}', 'clicks': 0, 'created_at': '2026-12-23T08:00:00Z'},
+      _ when path.startsWith('/links?') => {
+        'links': [
+          {'code': 'k7m2qa', 'short_url': 'https://fkstudio.id/s/k7m2qa', 'url': 'https://drive.google.com/file/d/portofolio-desain', 'clicks': 148, 'created_at': '2026-12-20T08:00:00Z'},
+        ],
+      },
       '/restore' => paid,
       _ => const {},
     };

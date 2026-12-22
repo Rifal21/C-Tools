@@ -549,6 +549,22 @@ final List<Tool> allTools = [
     min: 0,
     chainTo: ['img.convert', 'doc.image_to_pdf'],
   ),
+  Tool(
+    id: 'util.shorten',
+    category: ToolCategory.utility,
+    glyph: GlyphKind.link,
+    color: Hue.aqua,
+    tile: TileSize.small,
+    title: (l) => l.toolShorten,
+    tagline: (l) => l.toolShortenTag,
+    busy: (l) => l.lnMake,
+    action: (l, _, _) => l.lnMake,
+    keywords: ['link', 'url', 'pendek', 'shortener', 'short', 'tautan', 'bitly', 's.id', 'perpendek', 'singkat'],
+    inputs: const {},
+    outputs: const {},
+    source: ToolSource.own,
+    min: 0,
+  ),
 ];
 
 String _formatName(String f) => f == 'webp' ? 'WebP' : f.toUpperCase();

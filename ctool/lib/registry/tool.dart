@@ -38,6 +38,7 @@ enum GlyphKind {
   lock,
   ocr,
   word,
+  link,
   collage,
   trim,
 }

@@ -4560,6 +4560,138 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Tulis masukan'**
   String get fbWriteMore;
+
+  /// No description provided for @toolShorten.
+  ///
+  /// In id, this message translates to:
+  /// **'Link pendek'**
+  String get toolShorten;
+
+  /// No description provided for @toolShortenTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendekkan link panjang dan lihat berapa kali diklik.'**
+  String get toolShortenTag;
+
+  /// No description provided for @lnUrl.
+  ///
+  /// In id, this message translates to:
+  /// **'Link panjang'**
+  String get lnUrl;
+
+  /// No description provided for @lnPaste.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempel'**
+  String get lnPaste;
+
+  /// No description provided for @lnOwn.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai nama sendiri'**
+  String get lnOwn;
+
+  /// No description provided for @lnOwnHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misalnya fkstudio.id/s/lamaran-rani, mudah diingat dan diketik.'**
+  String get lnOwnHint;
+
+  /// No description provided for @lnAlias.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama link'**
+  String get lnAlias;
+
+  /// No description provided for @lnMake.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendekkan link'**
+  String get lnMake;
+
+  /// No description provided for @lnNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Butuh internet. Link disimpan di fkstudio.id supaya bisa dibuka siapa saja.'**
+  String get lnNote;
+
+  /// No description provided for @lnReady.
+  ///
+  /// In id, this message translates to:
+  /// **'Link pendekmu sudah jadi'**
+  String get lnReady;
+
+  /// No description provided for @lnCopied.
+  ///
+  /// In id, this message translates to:
+  /// **'Link disalin.'**
+  String get lnCopied;
+
+  /// No description provided for @lnQr.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan QR'**
+  String get lnQr;
+
+  /// No description provided for @lnMine.
+  ///
+  /// In id, this message translates to:
+  /// **'Link kamu'**
+  String get lnMine;
+
+  /// No description provided for @lnClicks.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} klik'**
+  String lnClicks(int count);
+
+  /// No description provided for @lnRemoveTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Matikan link ini?'**
+  String get lnRemoveTitle;
+
+  /// No description provided for @lnRemoveBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Siapa pun yang membukanya akan melihat bahwa link sudah tidak aktif.'**
+  String get lnRemoveBody;
+
+  /// No description provided for @lnEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempel atau ketik link-nya dulu.'**
+  String get lnEmpty;
+
+  /// No description provided for @lnBadUrl.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamatnya belum benar. Contoh: https://contoh.com/halaman'**
+  String get lnBadUrl;
+
+  /// No description provided for @lnBadAlias.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama link 3 sampai 40 huruf, angka, atau tanda hubung.'**
+  String get lnBadAlias;
+
+  /// No description provided for @lnTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama itu sudah dipakai. Coba nama lain.'**
+  String get lnTaken;
+
+  /// No description provided for @lnBlocked.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat ini tidak bisa dipendekkan.'**
+  String get lnBlocked;
+
+  /// No description provided for @lnTooMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Link dari HP ini sudah banyak hari ini. Coba lagi besok.'**
+  String get lnTooMany;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
