@@ -765,5 +765,10 @@
   "lnBadAlias": "Link names are 3 to 40 letters, digits or hyphens.",
   "lnTaken": "That name is taken. Try another.",
   "lnBlocked": "This address cannot be shortened.",
-  "lnTooMany": "This phone has made many links today. Try again tomorrow."
+  "lnTooMany": "This phone has made many links today. Try again tomorrow.",
+  "lnFreeLeft": "Without Pro: 1 short link a day. Today's is still free.",
+  "lnFreeUsed": "Today's free short link is used. Get Pro to make more, or try again tomorrow.",
+  "lnUnlock": "Make more with Pro",
+  "proLinks": "Short links",
+  "proLinksHint": "Up to 100 links a day. Without Pro, only 1."
 }

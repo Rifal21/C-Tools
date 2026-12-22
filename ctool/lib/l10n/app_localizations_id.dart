@@ -2510,4 +2510,21 @@ class L10nId extends L10n {
   @override
   String get lnTooMany =>
       'Link dari HP ini sudah banyak hari ini. Coba lagi besok.';
+
+  @override
+  String get lnFreeLeft =>
+      'Tanpa Pro: 1 link pendek per hari. Jatah hari ini masih ada.';
+
+  @override
+  String get lnFreeUsed =>
+      'Jatah link pendek gratis hari ini sudah terpakai. Pakai Pro untuk membuat lebih banyak, atau coba lagi besok.';
+
+  @override
+  String get lnUnlock => 'Buat lebih banyak dengan Pro';
+
+  @override
+  String get proLinks => 'Link pendek';
+
+  @override
+  String get proLinksHint => 'Sampai 100 link sehari. Tanpa Pro hanya 1.';
 }

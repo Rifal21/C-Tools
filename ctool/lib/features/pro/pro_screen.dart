@@ -201,6 +201,7 @@ class _Offer extends StatelessWidget {
         _Benefit(Icons.hd_rounded, Hue.leaf, l.proQuality, l.proQualityHint),
         _Benefit(Icons.filter_none_rounded, Hue.pink, l.proMany, l.proManyHint),
         _Benefit(Icons.badge_rounded, Hue.aqua, l.proLooks, l.proLooksHint),
+        _Benefit(Icons.link_rounded, Hue.sky, l.proLinks, l.proLinksHint),
         const SizedBox(height: 8),
         if (error case final text?)
           Notice(

@@ -1171,5 +1171,10 @@
   "lnBadAlias": "Nama link 3 sampai 40 huruf, angka, atau tanda hubung.",
   "lnTaken": "Nama itu sudah dipakai. Coba nama lain.",
   "lnBlocked": "Alamat ini tidak bisa dipendekkan.",
-  "lnTooMany": "Link dari HP ini sudah banyak hari ini. Coba lagi besok."
+  "lnTooMany": "Link dari HP ini sudah banyak hari ini. Coba lagi besok.",
+  "lnFreeLeft": "Tanpa Pro: 1 link pendek per hari. Jatah hari ini masih ada.",
+  "lnFreeUsed": "Jatah link pendek gratis hari ini sudah terpakai. Pakai Pro untuk membuat lebih banyak, atau coba lagi besok.",
+  "lnUnlock": "Buat lebih banyak dengan Pro",
+  "proLinks": "Link pendek",
+  "proLinksHint": "Sampai 100 link sehari. Tanpa Pro hanya 1."
 }

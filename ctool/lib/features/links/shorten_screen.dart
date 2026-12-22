@@ -57,6 +57,7 @@ class _ShortenScreenState extends ConsumerState<ShortenScreen> {
     'alias_taken' => l.lnTaken,
     'blocked' => l.lnBlocked,
     'too_many' => l.lnTooMany,
+    'free_limit' => l.lnFreeUsed,
     _ => proErrorText(e, l),
   };
 
@@ -80,6 +81,7 @@ class _ShortenScreenState extends ConsumerState<ShortenScreen> {
       _url.clear();
       _alias.clear();
     } on ProError catch (e) {
+      if (e.reason == 'free_limit') ref.read(linksProvider.notifier).leftToday = 0;
       if (mounted) {
         setState(() {
           _busy = false;
@@ -87,6 +89,14 @@ class _ShortenScreenState extends ConsumerState<ShortenScreen> {
         });
       }
     }
+  }
+
+  Future<void> _getPro() async {
+    await Navigator.push(context, RevealRoute<void>(page: const ProScreen()));
+    if (!mounted) return;
+    // Bought or restored: the server now counts this phone as Pro.
+    await ref.read(linksProvider.notifier).refresh();
+    if (mounted) setState(() => _error = null);
   }
 
   Future<void> _paste() async {
@@ -98,6 +108,9 @@ class _ShortenScreenState extends ConsumerState<ShortenScreen> {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final links = ref.watch(linksProvider);
+    // Without Pro: one link a day, and no ad to get another.
+    final free = !ref.watch(proProvider).active;
+    final left = ref.read(linksProvider.notifier).leftToday;
     final dark = Theme.of(context).brightness == Brightness.dark;
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.dark.copyWith(
@@ -160,9 +173,23 @@ class _ShortenScreenState extends ConsumerState<ShortenScreen> {
                         ),
                         if (_error case final text?) ...[const SizedBox(height: 12), Notice(text, icon: Icons.error_outline_rounded)],
                         const SizedBox(height: 16),
-                        BigButton(label: l.lnMake, icon: Icons.link_rounded, color: _tool.color, busy: _busy, onTap: _make),
+                        if (free && left == 0)
+                          BigButton(label: l.lnUnlock, icon: Icons.bolt_rounded, color: Hue.sun, onTap: _getPro)
+                        else
+                          BigButton(
+                            label: l.lnMake,
+                            icon: Icons.link_rounded,
+                            color: _tool.color,
+                            busy: _busy,
+                            badge: free ? const ProBadge(padding: EdgeInsets.only(left: 10)) : null,
+                            onTap: _make,
+                          ),
                         const SizedBox(height: 8),
-                        Text(l.lnNote, style: context.type.bodySmall, textAlign: TextAlign.center),
+                        Text(
+                          free ? (left == 0 ? l.lnFreeUsed : l.lnFreeLeft) : l.lnNote,
+                          style: context.type.bodySmall,
+                          textAlign: TextAlign.center,
+                        ),
                         if (_made case final link?) ...[const SizedBox(height: 20), _Made(link: link, tool: _tool)],
                         if (links.isNotEmpty) ...[
                           OptionGroup(

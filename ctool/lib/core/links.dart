@@ -33,6 +33,9 @@ class ShortLink {
 
 /// Links made on this phone. Kept here too, so the list shows without internet; clicks come from the server.
 class LinksNotifier extends Notifier<List<ShortLink>> {
+  /// Links this phone may still make today, as the server last said. Null until it has said.
+  int? leftToday;
+
   @override
   List<ShortLink> build() {
     try {
@@ -48,6 +51,9 @@ class LinksNotifier extends Notifier<List<ShortLink>> {
   ProShop get _shop => ref.read(proShopProvider);
   Future<String> _device() async => (await ref.read(engineProvider).device()).id;
 
+  /// The server decides what Pro allows, so it is shown the licence instead of being told.
+  String? get _license => ref.read(proProvider).active ? ref.read(settingsProvider).values['pro_license'] : null;
+
   Future<void> _keep(List<ShortLink> list) async {
     state = list;
     await ref.read(settingsProvider.notifier).set({
@@ -59,8 +65,9 @@ class LinksNotifier extends Notifier<List<ShortLink>> {
     final m = await _shop.send(
       'POST',
       '/links',
-      body: {'device': await _device(), 'url': url.trim(), if (alias.trim().isNotEmpty) 'alias': alias.trim()},
+      body: {'device': await _device(), 'url': url.trim(), if (alias.trim().isNotEmpty) 'alias': alias.trim(), 'license': ?_license},
     );
+    leftToday = (m['left_today'] as num?)?.toInt();
     final link = ShortLink.fromJson(m);
     await _keep([link, ...state.where((l) => l.code != link.code)]);
     return link;
@@ -69,7 +76,12 @@ class LinksNotifier extends Notifier<List<ShortLink>> {
   /// Fresh click counts. Silent when offline: the saved list stays as it was.
   Future<void> refresh() async {
     try {
-      final m = await _shop.send('GET', '/links?device=${await _device()}');
+      final license = _license;
+      final m = await _shop.send(
+        'GET',
+        '/links?device=${await _device()}${license == null ? '' : '&license=${Uri.encodeQueryComponent(license)}'}',
+      );
+      leftToday = (m['left_today'] as num?)?.toInt();
       await _keep([for (final e in (m['links']! as List).cast<Map<String, Object?>>()) ShortLink.fromJson(e)]);
     } on ProError catch (_) {}
   }

@@ -145,8 +145,10 @@ class FakeShop extends ProShop {
       '/purchases' => invoice,
       _ when path.startsWith('/purchases/') => {'status': 'pending'},
       '/license/check' => {'active': true},
-      '/links' => {'code': 'lamaran-rani', 'short_url': 'https://fkstudio.id/s/lamaran-rani', 'url': '${body?['url']}', 'clicks': 0, 'created_at': '2026-12-23T08:00:00Z'},
+      '/links' => {'code': 'lamaran-rani', 'short_url': 'https://fkstudio.id/s/lamaran-rani', 'url': '${body?['url']}', 'clicks': 0, 'created_at': '2026-12-23T08:00:00Z', 'left_today': 0},
+      // Like the server: the free link of the day is gone once one was made.
       _ when path.startsWith('/links?') => {
+        'left_today': asked.any((a) => a.path == '/links') ? 0 : 1,
         'links': [
           {'code': 'k7m2qa', 'short_url': 'https://fkstudio.id/s/k7m2qa', 'url': 'https://drive.google.com/file/d/portofolio-desain', 'clicks': 148, 'created_at': '2026-12-20T08:00:00Z'},
         ],

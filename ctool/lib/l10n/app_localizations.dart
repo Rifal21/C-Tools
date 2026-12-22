@@ -4692,6 +4692,36 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Link dari HP ini sudah banyak hari ini. Coba lagi besok.'**
   String get lnTooMany;
+
+  /// No description provided for @lnFreeLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa Pro: 1 link pendek per hari. Jatah hari ini masih ada.'**
+  String get lnFreeLeft;
+
+  /// No description provided for @lnFreeUsed.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatah link pendek gratis hari ini sudah terpakai. Pakai Pro untuk membuat lebih banyak, atau coba lagi besok.'**
+  String get lnFreeUsed;
+
+  /// No description provided for @lnUnlock.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat lebih banyak dengan Pro'**
+  String get lnUnlock;
+
+  /// No description provided for @proLinks.
+  ///
+  /// In id, this message translates to:
+  /// **'Link pendek'**
+  String get proLinks;
+
+  /// No description provided for @proLinksHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Sampai 100 link sehari. Tanpa Pro hanya 1.'**
+  String get proLinksHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

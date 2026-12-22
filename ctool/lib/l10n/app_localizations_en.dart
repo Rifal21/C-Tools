@@ -2533,4 +2533,21 @@ class L10nEn extends L10n {
   @override
   String get lnTooMany =>
       'This phone has made many links today. Try again tomorrow.';
+
+  @override
+  String get lnFreeLeft =>
+      'Without Pro: 1 short link a day. Today\'s is still free.';
+
+  @override
+  String get lnFreeUsed =>
+      'Today\'s free short link is used. Get Pro to make more, or try again tomorrow.';
+
+  @override
+  String get lnUnlock => 'Make more with Pro';
+
+  @override
+  String get proLinks => 'Short links';
+
+  @override
+  String get proLinksHint => 'Up to 100 links a day. Without Pro, only 1.';
 }

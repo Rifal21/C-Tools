@@ -3,6 +3,11 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.6.1
+
+- Link pendek sekarang fitur Pro: sampai 100 link sehari dengan Pro. Tanpa Pro tetap bisa membuat 1 link per hari.
+- Link yang sudah dibuat tetap aktif dan tetap bisa dilihat jumlah kliknya.
+
 ## 1.6.0
 
 **Link pendek** (tool baru)

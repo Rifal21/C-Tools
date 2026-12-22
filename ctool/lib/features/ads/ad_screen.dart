@@ -24,6 +24,9 @@ int adSeconds(Tool tool) => tool.id == 'doc.pdf_to_word' ? 30 : 20;
 /// Tools that are Pro whatever the settings, so they say so on Home.
 bool alwaysHeavy(Tool tool) => tool.id == 'doc.pdf_to_word';
 
+/// Wears the PRO badge on Home: the heavy ones, and short links, which an ad cannot unlock.
+bool proTool(Tool tool) => alwaysHeavy(tool) || tool.id == 'util.shorten';
+
 /// The work a free user pays for with a few seconds of attention. Everything else stays free of ads.
 bool heavyWork(Tool tool, List<PickedFile> files, Map<String, Object?> options) => switch (tool.id) {
   _ when alwaysHeavy(tool) || tool.batch && files.length > 1 => true,

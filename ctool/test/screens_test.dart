@@ -522,10 +522,9 @@ void main() {
 
         final container = ProviderScope.containerOf(tester.element(find.byType(ShortenScreen)));
         expect(container.read(linksProvider).single.clicks, 148);
-        await tester.tap(find.byType(BigButton));
-        await tester.pumpAndSettle();
-        expect(shop.asked.where((a) => a.path == '/links'), isEmpty);
-        await tester.enterText(find.byType(TextField).first, 'https://contoh.com/lowongan/administrasi-2026');
+        // Problems come back in words.
+        shop.answer = (path) => path == '/links' ? throw const ProError('alias_taken') : null;
+        await tester.enterText(find.byType(TextField).first, 'contoh.com');
         await tester.tap(find.byType(Switch));
         await tester.pumpAndSettle();
         await reveal(find.byType(TextField).at(1));
@@ -533,30 +532,66 @@ void main() {
         await reveal(find.byType(BigButton));
         await tester.tap(find.byType(BigButton).hitTestable().first);
         await tester.pumpAndSettle();
-        final sent = shop.asked.singleWhere((a) => a.path == '/links').body!;
-        expect([sent['url'], sent['alias']], ['https://contoh.com/lowongan/administrasi-2026', 'lamaran-rani']);
-        expect(find.text('fkstudio.id/s/lamaran-rani'), findsWidgets);
-        await reveal(find.byIcon(Icons.qr_code_rounded));
-        await shot(tester, '93-short');
-
-        // Problems come back in words.
-        shop.answer = (path) => path == '/links' ? throw const ProError('alias_taken') : null;
+        expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
+        shop.answer = null;
+        shop.asked.clear();
+        // An empty address is caught before anything is sent.
         await tester.drag(page, const Offset(0, 3000));
         await tester.pumpAndSettle();
-        await tester.enterText(find.byType(TextField).first, 'contoh.com');
+        await tester.enterText(find.byType(TextField).first, '');
+        await reveal(find.byType(BigButton));
+        await tester.tap(find.byType(BigButton).hitTestable().first);
+        await tester.pumpAndSettle();
+        expect(shop.asked.where((a) => a.path == '/links'), isEmpty);
+        await tester.drag(page, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).first, 'https://contoh.com/lowongan/administrasi-2026');
         await reveal(find.byType(TextField).at(1));
         await tester.enterText(find.byType(TextField).at(1), 'lamaran-rani');
         await reveal(find.byType(BigButton));
         await tester.tap(find.byType(BigButton).hitTestable().first);
         await tester.pumpAndSettle();
-        expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
-        shop.answer = null;
+        final sent = shop.asked.singleWhere((a) => a.path == '/links').body!;
+        expect([sent['url'], sent['alias']], ['https://contoh.com/lowongan/administrasi-2026', 'lamaran-rani']);
+        await reveal(find.byIcon(Icons.qr_code_rounded));
+        expect(find.text('fkstudio.id/s/lamaran-rani', skipOffstage: false), findsWidgets);
+        await shot(tester, '93-short');
 
         await reveal(find.byIcon(Icons.qr_code_rounded));
         await tester.tap(find.byIcon(Icons.qr_code_rounded).hitTestable());
         await tester.pumpAndSettle();
         expect(find.text('https://fkstudio.id/s/lamaran-rani'), findsOneWidget);
         await shot(tester, '94-short-qr');
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        // The free link of the day is used: the way on is Pro, not an ad.
+        expect(container.read(linksProvider.notifier).leftToday, 0);
+        await tester.drag(page, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await reveal(find.byIcon(Icons.bolt_rounded));
+        expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
+        expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
+        await shot(tester, '94-short-used');
+        await tester.tap(find.byIcon(Icons.bolt_rounded).hitTestable());
+        await tester.pumpAndSettle();
+        expect(find.byType(ProScreen), findsOneWidget);
+      });
+
+      testWidgets('short links as Pro send the licence', (tester) async {
+        await open(tester, extra: {'pro_license': 'asli'});
+        final container = ProviderScope.containerOf(tester.element(find.byType(ListView).first));
+        await container.read(proProvider.notifier).start();
+        await openTool(tester, 'util.shorten');
+        await tester.pumpAndSettle();
+        expect(shop.asked.firstWhere((a) => a.path.startsWith('/links?')).path, contains('license=asli'));
+        expect(find.text('PRO'), findsNothing);
+        await tester.enterText(find.byType(TextField).first, 'contoh.com');
+        await tester.tap(find.byType(BigButton).hitTestable().first);
+        await tester.pumpAndSettle();
+        expect(shop.asked.singleWhere((a) => a.path == '/links').body!['license'], 'asli');
+        // Pro never sees the unlock button, whatever the count.
+        expect(find.byIcon(Icons.bolt_rounded), findsNothing);
       });
 
       testWidgets('Pro: offer, pay, wait and own', (tester) async {

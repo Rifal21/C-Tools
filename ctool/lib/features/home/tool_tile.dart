@@ -139,7 +139,7 @@ class _ToolTileState extends ConsumerState<ToolTile> with TickerProviderStateMix
         fontSize: tool.tile == TileSize.third ? 15.5 : null,
       ),
     );
-    final title = alwaysHeavy(tool)
+    final title = proTool(tool)
         ? Row(children: [Flexible(child: name), const ProBadge(padding: EdgeInsets.only(left: 9))])
         : name;
     final tagline = Text(
@@ -247,7 +247,7 @@ class ToolRow extends StatelessWidget {
                       Row(
                         children: [
                           Flexible(child: Text(tool.title(l), style: context.type.titleMedium)),
-                          if (alwaysHeavy(tool)) const ProBadge(padding: EdgeInsets.only(left: 9)),
+                          if (proTool(tool)) const ProBadge(padding: EdgeInsets.only(left: 9)),
                         ],
                       ),
                       const SizedBox(height: 2),
