@@ -4386,6 +4386,180 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Pita warna, Garis waktu, Klasik formal, dan surat Modern.'**
   String get proLooksHint;
+
+  /// No description provided for @fbTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rating & masukan'**
+  String get fbTitle;
+
+  /// No description provided for @fbSettingHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ceritakan yang kurang atau yang kamu suka'**
+  String get fbSettingHint;
+
+  /// No description provided for @fbAsk.
+  ///
+  /// In id, this message translates to:
+  /// **'Seberapa puas kamu dengan C-⁠Tool?'**
+  String get fbAsk;
+
+  /// No description provided for @fbStarsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk bintangnya'**
+  String get fbStarsHint;
+
+  /// No description provided for @fbStar.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} dari 5 bintang'**
+  String fbStar(int count);
+
+  /// No description provided for @fbRate1.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengecewakan'**
+  String get fbRate1;
+
+  /// No description provided for @fbRate2.
+  ///
+  /// In id, this message translates to:
+  /// **'Kurang'**
+  String get fbRate2;
+
+  /// No description provided for @fbRate3.
+  ///
+  /// In id, this message translates to:
+  /// **'Lumayan'**
+  String get fbRate3;
+
+  /// No description provided for @fbRate4.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagus'**
+  String get fbRate4;
+
+  /// No description provided for @fbRate5.
+  ///
+  /// In id, this message translates to:
+  /// **'Suka sekali!'**
+  String get fbRate5;
+
+  /// No description provided for @fbKind.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang apa?'**
+  String get fbKind;
+
+  /// No description provided for @fbProblem.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada masalah'**
+  String get fbProblem;
+
+  /// No description provided for @fbIdea.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide fitur'**
+  String get fbIdea;
+
+  /// No description provided for @fbPraise.
+  ///
+  /// In id, this message translates to:
+  /// **'Pujian'**
+  String get fbPraise;
+
+  /// No description provided for @fbOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get fbOther;
+
+  /// No description provided for @fbMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukan kamu'**
+  String get fbMessage;
+
+  /// No description provided for @fbMessageHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis apa saja. Kami baca semuanya.'**
+  String get fbMessageHint;
+
+  /// No description provided for @fbMessageProblem.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang terjadi, di tool apa, dan apa yang kamu harapkan?'**
+  String get fbMessageProblem;
+
+  /// No description provided for @fbEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email (opsional)'**
+  String get fbEmail;
+
+  /// No description provided for @fbEmailHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi kalau kamu ingin dibalas.'**
+  String get fbEmailHint;
+
+  /// No description provided for @fbDetails.
+  ///
+  /// In id, this message translates to:
+  /// **'Sertakan info HP'**
+  String get fbDetails;
+
+  /// No description provided for @fbDetailsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tipe HP, versi Android dan aplikasi. Membantu kami mencari masalahnya. Tidak ada file yang dikirim.'**
+  String get fbDetailsHint;
+
+  /// No description provided for @fbSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim'**
+  String get fbSend;
+
+  /// No description provided for @fbEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih bintang atau tulis masukannya dulu.'**
+  String get fbEmpty;
+
+  /// No description provided for @fbThanks.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima kasih! Masukanmu sudah kami terima.'**
+  String get fbThanks;
+
+  /// No description provided for @fbTooMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukan dari HP ini sudah banyak hari ini. Coba lagi besok.'**
+  String get fbTooMany;
+
+  /// No description provided for @fbCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Suka C-⁠Tool?'**
+  String get fbCardTitle;
+
+  /// No description provided for @fbThanksShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima kasih atas ratingnya!'**
+  String get fbThanksShort;
+
+  /// No description provided for @fbWriteMore.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis masukan'**
+  String get fbWriteMore;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

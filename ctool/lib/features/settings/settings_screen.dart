@@ -13,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
 import '../pro/pro_screen.dart';
+import '../feedback/feedback_screen.dart';
 import 'policy_screen.dart';
 
 /// CORE-06.
@@ -100,6 +101,12 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ]),
               _Group(l.setAbout, [
+                if (ref.watch(flagsProvider).feedback)
+                  _Item(
+                    title: l.fbTitle,
+                    detail: l.fbSettingHint,
+                    onTap: () => Navigator.push(context, RevealRoute<void>(page: const FeedbackScreen())),
+                  ),
                 if (ref.watch(updateProvider.notifier).enabled) ...[
                   SwitchListTile(
                     value: s.updates,

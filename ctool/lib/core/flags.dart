@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 /// CORE-10. Read from a bundled file for now; a remote source can return the same JSON later.
 class Flags {
-  const Flags({this.freeLimits = false, this.hiddenTools = const {}, this.homeOrder = const [], this.updateCheck = true, this.pro = false, this.ads = false});
+  const Flags({this.freeLimits = false, this.hiddenTools = const {}, this.homeOrder = const [], this.updateCheck = true, this.pro = false, this.ads = false, this.feedback = false});
 
   factory Flags.parse(String source) {
     final m = jsonDecode(source) as Map<String, Object?>;
@@ -14,6 +14,7 @@ class Flags {
       updateCheck: m['update_check'] != false,
       pro: m['pro'] == true,
       ads: m['ads'] == true,
+      feedback: m['feedback'] == true,
       homeOrder: (m['home_order'] as List? ?? const []).cast<String>(),
     );
   }
@@ -39,4 +40,7 @@ class Flags {
 
   /// Shows our own ad before heavy work to anyone without Pro.
   final bool ads;
+
+  /// Rating and messages to fkstudio.
+  final bool feedback;
 }

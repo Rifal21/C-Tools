@@ -1106,5 +1106,41 @@
   "ltModern": "Modern",
   "ltModernHint": "Nama dan kontakmu jadi kop surat, dengan garis warna pilihanmu.",
   "proLooks": "Tampilan CV dan surat khusus",
-  "proLooksHint": "Pita warna, Garis waktu, Klasik formal, dan surat Modern."
+  "proLooksHint": "Pita warna, Garis waktu, Klasik formal, dan surat Modern.",
+  "fbTitle": "Rating & masukan",
+  "fbSettingHint": "Ceritakan yang kurang atau yang kamu suka",
+  "fbAsk": "Seberapa puas kamu dengan C-⁠Tool?",
+  "fbStarsHint": "Ketuk bintangnya",
+  "fbStar": "{count} dari 5 bintang",
+  "@fbStar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fbRate1": "Mengecewakan",
+  "fbRate2": "Kurang",
+  "fbRate3": "Lumayan",
+  "fbRate4": "Bagus",
+  "fbRate5": "Suka sekali!",
+  "fbKind": "Tentang apa?",
+  "fbProblem": "Ada masalah",
+  "fbIdea": "Ide fitur",
+  "fbPraise": "Pujian",
+  "fbOther": "Lainnya",
+  "fbMessage": "Masukan kamu",
+  "fbMessageHint": "Tulis apa saja. Kami baca semuanya.",
+  "fbMessageProblem": "Apa yang terjadi, di tool apa, dan apa yang kamu harapkan?",
+  "fbEmail": "Email (opsional)",
+  "fbEmailHint": "Isi kalau kamu ingin dibalas.",
+  "fbDetails": "Sertakan info HP",
+  "fbDetailsHint": "Tipe HP, versi Android dan aplikasi. Membantu kami mencari masalahnya. Tidak ada file yang dikirim.",
+  "fbSend": "Kirim",
+  "fbEmpty": "Pilih bintang atau tulis masukannya dulu.",
+  "fbThanks": "Terima kasih! Masukanmu sudah kami terima.",
+  "fbTooMany": "Masukan dari HP ini sudah banyak hari ini. Coba lagi besok.",
+  "fbCardTitle": "Suka C-⁠Tool?",
+  "fbThanksShort": "Terima kasih atas ratingnya!",
+  "fbWriteMore": "Tulis masukan"
 }

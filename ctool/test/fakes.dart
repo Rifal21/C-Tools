@@ -90,7 +90,7 @@ class FakeEngine extends Engine {
   Future<void> cancel(String id) async {}
 
   @override
-  Future<({String id, String name})> device() async => (id: 'a' * 64, name: 'Redmi Note 17 Pro 5G');
+  Future<({String id, String name, String? android})> device() async => (id: 'a' * 64, name: 'Redmi Note 17 Pro 5G', android: '15');
   @override
   Future<bool> verifyLicense(String license) async => license == 'asli';
   bool awake = false;

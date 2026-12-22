@@ -3,6 +3,13 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.5.0
+
+**Rating & masukan**
+- Beri bintang dan tulis masukan langsung dari aplikasi: Setelan, lalu Rating & masukan.
+- Sesekali, setelah beberapa kali berhasil memakai tool, ada ajakan singkat untuk memberi rating. Ajakannya tidak muncul lagi setelah kamu memberi rating.
+- Info HP hanya ikut kalau kamu izinkan, dan file kamu tidak pernah dikirim.
+
 ## 1.4.0
 
 Banyak file sekaligus dan tampilan CV baru. Keduanya fitur Pro, dan tetap bisa dipakai gratis dengan menonton iklan.

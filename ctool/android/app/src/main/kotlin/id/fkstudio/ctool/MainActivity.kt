@@ -162,7 +162,7 @@ class MainActivity : FlutterFragmentActivity() {
                 if (call.argument<Boolean>("on") == true) window.addFlags(flag) else window.clearFlags(flag)
                 result.success(null)
             }
-            "device" -> result.success(mapOf("id" to License.device(applicationContext), "name" to License.deviceName()))
+            "device" -> result.success(mapOf("id" to License.device(applicationContext), "name" to License.deviceName(), "android" to Build.VERSION.RELEASE))
             "verifyLicense" -> result.success(License.valid(call.argument("license")!!, License.device(applicationContext)))
             "shareText" -> open(result) {
                 Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.argument<String>("text")), null)

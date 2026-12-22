@@ -11,6 +11,8 @@ import 'package:ctool/registry/tools.dart';
 import 'package:ctool/core/engine.dart';
 import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/result_view.dart';
+import 'package:ctool/features/feedback/feedback_screen.dart';
+import 'package:ctool/features/settings/settings_screen.dart';
 import 'package:ctool/features/letter/look_card.dart';
 import 'package:ctool/features/pro/pro_screen.dart';
 import 'package:ctool/widgets/common.dart';
@@ -73,7 +75,7 @@ void main() {
       late FakeEngine engine;
       late FakeShop shop;
 
-      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = ''}) async {
+      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = '', Map<String, String> extra = const {}}) async {
         tester.view.physicalSize = size * 2;
         tester.view.devicePixelRatio = 2;
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -86,9 +88,9 @@ void main() {
             overrides: [
               engineProvider.overrideWithValue(engine),
               proShopProvider.overrideWithValue(shop),
-              flagsProvider.overrideWithValue(const Flags(pro: true, ads: true)),
+              flagsProvider.overrideWithValue(const Flags(pro: true, ads: true, feedback: true)),
               settingsProvider.overrideWith(
-                () => _Settings({if (onboarded) 'onboarded': '1', 'theme': theme, 'locale': locale, 'recent': recent}),
+                () => _Settings({if (onboarded) 'onboarded': '1', 'theme': theme, 'locale': locale, 'recent': recent, ...extra}),
               ),
               historyProvider.overrideWith(_History.new),
               favoritesProvider.overrideWith(_Favorites.new),
@@ -423,6 +425,69 @@ void main() {
         await tester.pumpAndSettle();
         await shot(tester, '92-looks');
         expect(find.descendant(of: find.byType(BigButton).last, matching: find.text('PRO')), findsOneWidget);
+      });
+
+      testWidgets('rating after a few results, and feedback from Settings', (tester) async {
+        await open(tester, extra: {'jobs_done': '5'});
+        await openTool(tester, 'doc.compress_pdf');
+        engine.picks = [pdf('a.pdf', 2)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(find.byType(RateCard), findsOneWidget);
+        await tester.ensureVisible(find.byType(RateCard));
+        await tester.pumpAndSettle();
+        await shot(tester, '95-rate-card');
+        // Five stars go straight out, with the tool named in Indonesian for the admin.
+        await tester.tap(find.byIcon(Icons.star_outline_rounded).last);
+        await tester.pumpAndSettle();
+        final sent = shop.asked.singleWhere((a) => a.path == '/feedback').body!;
+        expect([sent['rating'], sent['tool'], sent['android'], sent['kind']], [5, 'Kompres PDF', '15', 'praise']);
+        await shot(tester, '96-rate-thanks');
+
+        await tester.pumpWidget(const SizedBox());
+        await open(tester);
+        await tester.tap(find.byIcon(Icons.tune_rounded));
+        await tester.pumpAndSettle();
+        final entry = find.ancestor(of: find.textContaining(RegExp('Rating')), matching: find.byType(ListTile)).hitTestable();
+        final list = find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first;
+        for (var i = 0; i < 40 && entry.evaluate().isEmpty; i++) {
+          await tester.drag(list, const Offset(0, -250));
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(entry.first);
+        await tester.tap(entry.first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.star_outline_rounded).at(1));
+        await tester.pumpAndSettle();
+        final form = find.descendant(of: find.byType(FeedbackScreen), matching: find.byType(Scrollable)).first;
+        Future<void> reveal(Finder f) async {
+          for (var i = 0; i < 30 && f.hitTestable().evaluate().isEmpty; i++) {
+            await tester.drag(form, const Offset(0, -150));
+            await tester.pumpAndSettle();
+          }
+        }
+
+        await reveal(find.byType(TextField));
+        await tester.enterText(find.byType(TextField).first, 'Kompres video 1080p keluar sendiri di HP saya.');
+        await reveal(find.byType(Switch));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).last, 'bukan email');
+        await tester.pumpAndSettle();
+        await shot(tester, '97-feedback');
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(shop.asked.where((a) => a.path == '/feedback'), isEmpty);
+        await tester.enterText(find.byType(TextField).last, '');
+        await tapFirst(tester, find.byType(Switch));
+        await tester.pumpAndSettle();
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        final body = shop.asked.singleWhere((a) => a.path == '/feedback').body!;
+        expect([body['rating'], body['kind'], body.containsKey('device_name'), body.containsKey('email')], [2, 'problem', false, false]);
+        expect(find.byType(FeedbackScreen), findsNothing);
       });
 
       testWidgets('Pro: offer, pay, wait and own', (tester) async {

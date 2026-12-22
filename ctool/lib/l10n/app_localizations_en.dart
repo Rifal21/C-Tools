@@ -2367,4 +2367,96 @@ class L10nEn extends L10n {
   @override
   String get proLooksHint =>
       'Colour band, Timeline, Formal classic and the Modern letter.';
+
+  @override
+  String get fbTitle => 'Rating & feedback';
+
+  @override
+  String get fbSettingHint => 'Tell us what is missing or what you like';
+
+  @override
+  String get fbAsk => 'How happy are you with C-⁠Tool?';
+
+  @override
+  String get fbStarsHint => 'Tap the stars';
+
+  @override
+  String fbStar(int count) {
+    return '$count of 5 stars';
+  }
+
+  @override
+  String get fbRate1 => 'Disappointing';
+
+  @override
+  String get fbRate2 => 'Not great';
+
+  @override
+  String get fbRate3 => 'Okay';
+
+  @override
+  String get fbRate4 => 'Good';
+
+  @override
+  String get fbRate5 => 'Love it!';
+
+  @override
+  String get fbKind => 'What is it about?';
+
+  @override
+  String get fbProblem => 'A problem';
+
+  @override
+  String get fbIdea => 'A feature idea';
+
+  @override
+  String get fbPraise => 'Praise';
+
+  @override
+  String get fbOther => 'Something else';
+
+  @override
+  String get fbMessage => 'Your feedback';
+
+  @override
+  String get fbMessageHint => 'Write anything. We read all of it.';
+
+  @override
+  String get fbMessageProblem =>
+      'What happened, in which tool, and what did you expect?';
+
+  @override
+  String get fbEmail => 'Email (optional)';
+
+  @override
+  String get fbEmailHint => 'Fill this in if you would like a reply.';
+
+  @override
+  String get fbDetails => 'Include phone details';
+
+  @override
+  String get fbDetailsHint =>
+      'Phone model, Android and app version. Helps us find the problem. No files are sent.';
+
+  @override
+  String get fbSend => 'Send';
+
+  @override
+  String get fbEmpty => 'Pick a star or write something first.';
+
+  @override
+  String get fbThanks => 'Thank you! We got your feedback.';
+
+  @override
+  String get fbTooMany =>
+      'This phone has sent a lot today. Try again tomorrow.';
+
+  @override
+  String get fbCardTitle => 'Enjoying C-⁠Tool?';
+
+  @override
+  String get fbThanksShort => 'Thanks for the rating!';
+
+  @override
+  String get fbWriteMore => 'Write more';
 }

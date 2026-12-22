@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:ctool/core/feedback.dart';
 import 'package:ctool/core/pro.dart';
 import 'package:ctool/core/store.dart';
 import 'package:ctool/features/ads/ad_screen.dart';
@@ -120,6 +121,16 @@ void main() {
       expect(heavy(id), isFalse, reason: id);
       expect(heavy(id, files: 2), isTrue, reason: id);
     }
+  });
+
+  test('asks for a rating rarely, and never again once given', () {
+    bool ask(Map<String, String> v) => shouldAskRating(Settings(v));
+    expect(ask({}), isFalse);
+    expect(ask({'jobs_done': '4'}), isFalse);
+    expect(ask({'jobs_done': '5'}), isTrue);
+    expect(ask({'jobs_done': '9', 'rate_state': 'later:5'}), isFalse);
+    expect(ask({'jobs_done': '20', 'rate_state': 'later:5'}), isTrue);
+    expect(ask({'jobs_done': '500', 'rate_state': 'sent'}), isFalse);
   });
 
   test('checks emails and writes rupiah', () {

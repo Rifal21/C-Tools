@@ -200,6 +200,9 @@ class HistoryNotifier extends AsyncNotifier<List<HistoryEntry>> {
       'kind': result.outputs.first.kind.name,
       'status': 'success',
     });
+    // Counted for the rating card, which waits until the app has been useful a few times.
+    final done = int.tryParse(ref.read(settingsProvider).values['jobs_done'] ?? '') ?? 0;
+    await ref.read(settingsProvider.notifier).set({'jobs_done': '${done + 1}'});
     await refresh();
   }
 
@@ -235,7 +238,7 @@ class HistoryNotifier extends AsyncNotifier<List<HistoryEntry>> {
     }
     final pro = {
       for (final e in ref.read(settingsProvider).values.entries)
-        if (e.key.startsWith('pro_')) e.key: e.value,
+        if (e.key.startsWith('pro_') || e.key == 'rate_state') e.key: e.value,
     };
     ref.read(settingsProvider.notifier).reset();
     await ref.read(settingsProvider.notifier).set({'onboarded': '1', ...pro});

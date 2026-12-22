@@ -155,9 +155,9 @@ class Engine {
   Future<bool> openLink(String url) async => await _call<bool>('openLink', {'url': url}) ?? false;
 
   /// An anonymous code for this phone, and the name its owner would recognise.
-  Future<({String id, String name})> device() async {
+  Future<({String id, String name, String? android})> device() async {
     final m = (await _call<Map<Object?, Object?>>('device'))!;
-    return (id: m['id']! as String, name: m['name']! as String);
+    return (id: m['id']! as String, name: m['name']! as String, android: m['android'] as String?);
   }
 
   /// Whether a Pro licence is genuine and made for this phone.

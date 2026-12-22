@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/engine.dart';
+import '../../core/feedback.dart';
 import '../../core/format.dart';
 import '../../core/motion.dart';
 import '../../core/store.dart';
@@ -14,6 +15,7 @@ import '../../registry/tool.dart';
 import '../../registry/tools.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
+import '../feedback/feedback_screen.dart';
 import '../home/tool_tile.dart';
 import '../viewer/viewer_screen.dart';
 import 'flow_screen.dart';
@@ -233,6 +235,8 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                           ),
                         ),
                       ..._actions(l),
+                      if (widget.celebrate && ref.watch(flagsProvider).feedback && shouldAskRating(ref.read(settingsProvider)))
+                        Padding(padding: const EdgeInsets.only(top: 14), child: RateCard(tool: tool.title(lookupL10n(const Locale('id'))))),
                       const SizedBox(height: 18),
                       if (_files.length == 1 && _files.single.kind == FileKind.text)
                         Padding(

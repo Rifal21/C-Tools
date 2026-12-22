@@ -34,6 +34,10 @@ class PolicyScreen extends StatelessWidget {
       'Saat kamu setuju mengunduh mode HD untuk Hapus background, saat aplikasi mengecek versi baru (paling banyak sekali sehari), dan untuk C-Tool Pro. Dua yang pertama menghubungi GitHub, dan seperti kunjungan web biasa, GitHub dapat melihat alamat IP kamu. Tidak ada file atau isian yang ikut dikirim. Pengecekan versi bisa dimatikan di Setelan.',
     ),
     (
+      'Rating dan masukan',
+      'Rating dan masukan hanya dikirim kalau kamu menekan Kirim. Isinya rating, jenis dan isi masukan, email kalau kamu mengisinya, kode acak pengenal HP, dan bila kamu izinkan, tipe HP, versi Android, versi aplikasi, dan tool yang sedang dipakai. Semuanya dikirim ke fkstudio.id dan dipakai untuk memperbaiki aplikasi. File kamu tidak pernah ikut terkirim.',
+    ),
+    (
       'Iklan',
       'Tanpa Pro, aplikasi menampilkan iklan jasa fkstudio sebelum pekerjaan berat, misalnya PDF ke Word. Iklannya sudah ada di dalam aplikasi: tidak ada jaringan iklan, tidak ada pelacakan, dan tidak ada data yang dikirim. Situs fkstudio.id hanya terbuka kalau kamu menekan tombolnya.',
     ),
@@ -82,6 +86,10 @@ class PolicyScreen extends StatelessWidget {
     (
       'When the internet is used',
       'When you agree to download HD mode for Remove background, when the app checks for a new version (at most once a day), and for C-Tool Pro. The first two contact GitHub and, as with any web visit, GitHub can see your IP address. No files and nothing you typed are sent. You can turn the version check off in Settings.',
+    ),
+    (
+      'Ratings and feedback',
+      'Ratings and feedback are only sent when you tap Send. They contain the rating, the kind and text of your message, your email if you give it, a random code that identifies the phone, and if you allow it, the phone model, Android version, app version and the tool in use. Everything goes to fkstudio.id and is used to improve the app. Your files are never sent.',
     ),
     (
       'Ads',

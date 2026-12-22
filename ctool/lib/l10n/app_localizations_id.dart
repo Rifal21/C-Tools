@@ -2343,4 +2343,96 @@ class L10nId extends L10n {
   @override
   String get proLooksHint =>
       'Pita warna, Garis waktu, Klasik formal, dan surat Modern.';
+
+  @override
+  String get fbTitle => 'Rating & masukan';
+
+  @override
+  String get fbSettingHint => 'Ceritakan yang kurang atau yang kamu suka';
+
+  @override
+  String get fbAsk => 'Seberapa puas kamu dengan C-⁠Tool?';
+
+  @override
+  String get fbStarsHint => 'Ketuk bintangnya';
+
+  @override
+  String fbStar(int count) {
+    return '$count dari 5 bintang';
+  }
+
+  @override
+  String get fbRate1 => 'Mengecewakan';
+
+  @override
+  String get fbRate2 => 'Kurang';
+
+  @override
+  String get fbRate3 => 'Lumayan';
+
+  @override
+  String get fbRate4 => 'Bagus';
+
+  @override
+  String get fbRate5 => 'Suka sekali!';
+
+  @override
+  String get fbKind => 'Tentang apa?';
+
+  @override
+  String get fbProblem => 'Ada masalah';
+
+  @override
+  String get fbIdea => 'Ide fitur';
+
+  @override
+  String get fbPraise => 'Pujian';
+
+  @override
+  String get fbOther => 'Lainnya';
+
+  @override
+  String get fbMessage => 'Masukan kamu';
+
+  @override
+  String get fbMessageHint => 'Tulis apa saja. Kami baca semuanya.';
+
+  @override
+  String get fbMessageProblem =>
+      'Apa yang terjadi, di tool apa, dan apa yang kamu harapkan?';
+
+  @override
+  String get fbEmail => 'Email (opsional)';
+
+  @override
+  String get fbEmailHint => 'Isi kalau kamu ingin dibalas.';
+
+  @override
+  String get fbDetails => 'Sertakan info HP';
+
+  @override
+  String get fbDetailsHint =>
+      'Tipe HP, versi Android dan aplikasi. Membantu kami mencari masalahnya. Tidak ada file yang dikirim.';
+
+  @override
+  String get fbSend => 'Kirim';
+
+  @override
+  String get fbEmpty => 'Pilih bintang atau tulis masukannya dulu.';
+
+  @override
+  String get fbThanks => 'Terima kasih! Masukanmu sudah kami terima.';
+
+  @override
+  String get fbTooMany =>
+      'Masukan dari HP ini sudah banyak hari ini. Coba lagi besok.';
+
+  @override
+  String get fbCardTitle => 'Suka C-⁠Tool?';
+
+  @override
+  String get fbThanksShort => 'Terima kasih atas ratingnya!';
+
+  @override
+  String get fbWriteMore => 'Tulis masukan';
 }
