@@ -1,4 +1,4 @@
-# C-Tool: arah desain
+# C-Tools: arah desain
 
 Pemilik produk meminta: **penuh warna, tidak kaku, banyak animasi, tetapi ringan.**
 
@@ -6,7 +6,7 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
 ## Motif: rahang kunci pas
 
-Huruf C pada C-Tool adalah kepala kunci pas: cincin tebal dengan celah dan dudukan mur segi enam.
+Huruf C pada C-Tools adalah kepala kunci pas: cincin tebal dengan celah dan dudukan mur segi enam.
 Bentuk ini dipakai berulang dan selalu punya arti.
 
 - Logo dan ikon aplikasi (draf, lihat README).

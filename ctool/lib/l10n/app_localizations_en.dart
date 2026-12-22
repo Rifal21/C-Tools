@@ -937,7 +937,7 @@ class L10nEn extends L10n {
   String get setFolder => 'Save folder';
 
   @override
-  String get setFolderDefault => 'Download/C-Tool';
+  String get setFolderDefault => 'Download/C-Tools';
 
   @override
   String get setFolderAsk => 'Choose a folder first';
@@ -1010,7 +1010,7 @@ class L10nEn extends L10n {
   String get setWipeHint => 'History, results, favorites and settings';
 
   @override
-  String get setWipeTitle => 'Delete all C-Tool data?';
+  String get setWipeTitle => 'Delete all C-Tools data?';
 
   @override
   String get setWipeBody =>
@@ -1048,7 +1048,7 @@ class L10nEn extends L10n {
 
   @override
   String get onbBody2 =>
-      'IDs, certificates and payslips are processed on this phone. C-Tool only opens files you pick and never asks for access to all your storage.';
+      'IDs, certificates and payslips are processed on this phone. C-Tools only opens files you pick and never asks for access to all your storage.';
 
   @override
   String get onbTitle3 => 'Can we keep you posted?';
@@ -2375,7 +2375,7 @@ class L10nEn extends L10n {
   String get fbSettingHint => 'Tell us what is missing or what you like';
 
   @override
-  String get fbAsk => 'How happy are you with C-⁠Tool?';
+  String get fbAsk => 'How happy are you with C-⁠Tools?';
 
   @override
   String get fbStarsHint => 'Tap the stars';
@@ -2452,7 +2452,7 @@ class L10nEn extends L10n {
       'This phone has sent a lot today. Try again tomorrow.';
 
   @override
-  String get fbCardTitle => 'Enjoying C-⁠Tool?';
+  String get fbCardTitle => 'Enjoying C-⁠Tools?';
 
   @override
   String get fbThanksShort => 'Thanks for the rating!';

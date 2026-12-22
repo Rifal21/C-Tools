@@ -11,7 +11,7 @@ import java.security.MessageDigest
 import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 
-/** Checks C-Tool Pro licences signed by fkstudio.id. Holds only the public key, so it cannot make one. */
+/** Checks C-Tools Pro licences signed by fkstudio.id. Holds only the public key, so it cannot make one. */
 object License {
     /** Printed by `php artisan ctool:key` on the server. Changing it ends every licence sold so far. */
     private const val PUBLIC_KEY =

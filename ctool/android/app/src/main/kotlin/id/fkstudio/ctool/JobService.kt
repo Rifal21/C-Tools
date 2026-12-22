@@ -75,7 +75,7 @@ class JobService : Service() {
         private fun build(context: Context, value: Double): Notification {
             val notice = info
             manager(context).createNotificationChannel(
-                NotificationChannel(CHANNEL, notice?.channel ?: "C-Tool", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(CHANNEL, notice?.channel ?: "C-Tools", NotificationManager.IMPORTANCE_LOW),
             )
             val open = PendingIntent.getActivity(
                 context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
@@ -85,7 +85,7 @@ class JobService : Service() {
             )
             return NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(notice?.title ?: "C-Tool")
+                .setContentTitle(notice?.title ?: "C-Tools")
                 .setProgress(100, (value * 100).toInt(), value <= 0)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)

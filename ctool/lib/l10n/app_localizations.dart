@@ -1720,7 +1720,7 @@ abstract class L10n {
   /// No description provided for @setFolderDefault.
   ///
   /// In id, this message translates to:
-  /// **'Download/C-Tool'**
+  /// **'Download/C-Tools'**
   String get setFolderDefault;
 
   /// No description provided for @setFolderAsk.
@@ -1858,7 +1858,7 @@ abstract class L10n {
   /// No description provided for @setWipeTitle.
   ///
   /// In id, this message translates to:
-  /// **'Hapus semua data C-Tool?'**
+  /// **'Hapus semua data C-Tools?'**
   String get setWipeTitle;
 
   /// No description provided for @setWipeBody.
@@ -1924,7 +1924,7 @@ abstract class L10n {
   /// No description provided for @onbBody2.
   ///
   /// In id, this message translates to:
-  /// **'KTP, ijazah, dan slip gaji diproses di HP ini. C-Tool hanya membuka file yang kamu pilih, tanpa meminta akses ke seluruh penyimpanan.'**
+  /// **'KTP, ijazah, dan slip gaji diproses di HP ini. C-Tools hanya membuka file yang kamu pilih, tanpa meminta akses ke seluruh penyimpanan.'**
   String get onbBody2;
 
   /// No description provided for @onbTitle3.
@@ -4402,7 +4402,7 @@ abstract class L10n {
   /// No description provided for @fbAsk.
   ///
   /// In id, this message translates to:
-  /// **'Seberapa puas kamu dengan C-⁠Tool?'**
+  /// **'Seberapa puas kamu dengan C-⁠Tools?'**
   String get fbAsk;
 
   /// No description provided for @fbStarsHint.
@@ -4546,7 +4546,7 @@ abstract class L10n {
   /// No description provided for @fbCardTitle.
   ///
   /// In id, this message translates to:
-  /// **'Suka C-⁠Tool?'**
+  /// **'Suka C-⁠Tools?'**
   String get fbCardTitle;
 
   /// No description provided for @fbThanksShort.

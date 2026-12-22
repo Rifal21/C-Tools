@@ -15,7 +15,7 @@ import '../../registry/tool.dart';
 import '../../widgets/common.dart';
 import '../pro/pro_screen.dart';
 
-/// Where the ad leads. The tag lets the website tell visitors from C-Tool apart from others.
+/// Where the ad leads. The tag lets the website tell visitors from C-Tools apart from others.
 const adLink = 'https://fkstudio.id/products?utm_source=ctool&utm_medium=app';
 
 /// How long the ad runs before the work may start.
@@ -258,7 +258,7 @@ class _AdScreenState extends ConsumerState<AdScreen> with SingleTickerProviderSt
               child: RoundIcon(icon: Icons.close_rounded, label: l.cancel, iconColor: Hue.ink, onTap: () => Navigator.pop(context, false)),
             ),
             Expanded(
-              child: capText(Text('fkstudio it solution', style: context.type.titleSmall!.copyWith(color: Hue.ink))),
+              child: capText(Text('FKStudio IT Solution', style: context.type.titleSmall!.copyWith(color: Hue.ink))),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),

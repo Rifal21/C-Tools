@@ -61,7 +61,7 @@ class ProShop {
       final request = await client.openUrl(method, Uri.parse('$base$path'));
       request.followRedirects = false;
       request.headers
-        ..set(HttpHeaders.userAgentHeader, 'C-Tool/$appVersion')
+        ..set(HttpHeaders.userAgentHeader, 'C-Tools/$appVersion')
         ..set(HttpHeaders.acceptHeader, 'application/json');
       if (token != null) request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
       if (body != null) {

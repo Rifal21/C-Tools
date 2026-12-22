@@ -46,7 +46,7 @@ Future<void> main() async {
         analyticsProvider.overrideWithValue(analytics),
         settingsProvider.overrideWith(() => SettingsNotifier(settings)),
       ],
-      child: const CToolApp(),
+      child: const CToolApp(intro: true),
     ),
   );
 }

@@ -905,7 +905,7 @@ class L10nId extends L10n {
   String get setFolder => 'Folder simpan';
 
   @override
-  String get setFolderDefault => 'Download/C-Tool';
+  String get setFolderDefault => 'Download/C-Tools';
 
   @override
   String get setFolderAsk => 'Pilih folder dulu';
@@ -978,7 +978,7 @@ class L10nId extends L10n {
   String get setWipeHint => 'Riwayat, hasil, favorit, dan setelan';
 
   @override
-  String get setWipeTitle => 'Hapus semua data C-Tool?';
+  String get setWipeTitle => 'Hapus semua data C-Tools?';
 
   @override
   String get setWipeBody =>
@@ -1016,7 +1016,7 @@ class L10nId extends L10n {
 
   @override
   String get onbBody2 =>
-      'KTP, ijazah, dan slip gaji diproses di HP ini. C-Tool hanya membuka file yang kamu pilih, tanpa meminta akses ke seluruh penyimpanan.';
+      'KTP, ijazah, dan slip gaji diproses di HP ini. C-Tools hanya membuka file yang kamu pilih, tanpa meminta akses ke seluruh penyimpanan.';
 
   @override
   String get onbTitle3 => 'Boleh beri kabar?';
@@ -2351,7 +2351,7 @@ class L10nId extends L10n {
   String get fbSettingHint => 'Ceritakan yang kurang atau yang kamu suka';
 
   @override
-  String get fbAsk => 'Seberapa puas kamu dengan C-⁠Tool?';
+  String get fbAsk => 'Seberapa puas kamu dengan C-⁠Tools?';
 
   @override
   String get fbStarsHint => 'Ketuk bintangnya';
@@ -2428,7 +2428,7 @@ class L10nId extends L10n {
       'Masukan dari HP ini sudah banyak hari ini. Coba lagi besok.';
 
   @override
-  String get fbCardTitle => 'Suka C-⁠Tool?';
+  String get fbCardTitle => 'Suka C-⁠Tools?';
 
   @override
   String get fbThanksShort => 'Terima kasih atas ratingnya!';

@@ -115,7 +115,7 @@ class _ProScreenState extends ConsumerState<ProScreen> with WidgetsBindingObserv
     final l = L10n.of(context);
     final pro = ref.watch(proProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('C-Tool Pro')),
+      appBar: AppBar(title: const Text('C-Tools Pro')),
       body: SafeArea(
         top: false,
         child: Center(

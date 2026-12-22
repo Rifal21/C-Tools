@@ -1,6 +1,6 @@
-# C-Tool
+# C-Tools
 
-by fkstudio it solution. Kotak perkakas PDF dan foto untuk Android, dibangun dari
+by FKStudio IT Solution. Kotak perkakas PDF dan foto untuk Android, dibangun dari
 `PRD_Aplikasi_Toolkit_Mobile.md` (Fase 1 dan sebagian Fase 2). Semua proses berjalan di HP.
 
 ## Menjalankan
@@ -66,7 +66,7 @@ Play Store.
 - [ ] **Kunci tanda tangan**, lihat bagian di atas. Untuk build di laptop, isi `android/key.properties`
       (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Jangan masukkan ke git.
 - [ ] **ID aplikasi** `id.fkstudio.ctool` tidak bisa diganti setelah terbit. Pastikan sudah sesuai.
-- [ ] **Logo** kunci pas adalah draf dan perlu persetujuan. Cek juga nama C-Tool di Play Store dan merek dagang (Q8).
+- [ ] **Logo** kunci pas adalah draf dan perlu persetujuan. Cek juga nama C-Tools di Play Store dan merek dagang (Q8).
 - [ ] **Email dukungan**: isi `supportEmail` di `lib/core/app_info.dart`.
 - [ ] **Analytics dan crash**: sambungkan Firebase atau lainnya ke `Analytics(sink: ...)` di `main.dart`.
       Saat ini tidak ada data yang dikirim. Perbarui kebijakan privasi bila ini berubah.

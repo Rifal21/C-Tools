@@ -35,7 +35,7 @@ class Flags {
   /// Switch off in builds for Google Play, which handles updates itself.
   final bool updateCheck;
 
-  /// Shows C-Tool Pro. Off in builds for Google Play, which only allows its own billing.
+  /// Shows C-Tools Pro. Off in builds for Google Play, which only allows its own billing.
   final bool pro;
 
   /// Shows our own ad before heavy work to anyone without Pro.

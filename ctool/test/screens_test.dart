@@ -12,6 +12,7 @@ import 'package:ctool/core/engine.dart';
 import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/result_view.dart';
 import 'package:ctool/features/feedback/feedback_screen.dart';
+import 'package:ctool/features/home/intro.dart';
 import 'package:ctool/features/settings/settings_screen.dart';
 import 'package:ctool/features/letter/look_card.dart';
 import 'package:ctool/features/pro/pro_screen.dart';
@@ -75,7 +76,7 @@ void main() {
       late FakeEngine engine;
       late FakeShop shop;
 
-      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = '', Map<String, String> extra = const {}}) async {
+      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = '', Map<String, String> extra = const {}, bool intro = false}) async {
         tester.view.physicalSize = size * 2;
         tester.view.devicePixelRatio = 2;
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -95,9 +96,10 @@ void main() {
               historyProvider.overrideWith(_History.new),
               favoritesProvider.overrideWith(_Favorites.new),
             ],
-            child: const RepaintBoundary(child: CToolApp()),
+            child: RepaintBoundary(child: CToolApp(intro: intro)),
           ),
         );
+        if (intro) return;
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pumpAndSettle();
       }
@@ -133,6 +135,19 @@ void main() {
         await tester.tap(f.first);
       }
 
+      testWidgets('opening', (tester) async {
+        await open(tester, intro: true);
+        for (final (ms, name) in [(16, '00-intro-a'), (300, '00-intro-b'), (300, '00-intro-c'), (330, '00-intro-d'), (200, '00-intro-e')]) {
+          await tester.pump(Duration(milliseconds: ms));
+          await shot(tester, name);
+        }
+        await tester.pumpAndSettle();
+        // Gone, and the app underneath is ready to use.
+        expect(find.byType(Intro), findsOneWidget);
+        expect(find.text('by FKStudio IT Solution'), findsOneWidget);
+        await shot(tester, '00-intro-f');
+      });
+
       testWidgets('onboarding', (tester) async {
         await open(tester, onboarded: false);
         await shot(tester, '01-onboard1');
@@ -144,7 +159,7 @@ void main() {
         await shot(tester, '03-onboard3');
         await tester.tap(find.byType(TextButton));
         await tester.pumpAndSettle();
-        expect(find.text('by fkstudio it solution'), findsWidgets);
+        expect(find.text('by FKStudio IT Solution'), findsWidgets);
       });
 
       testWidgets('home, search, files and settings', (tester) async {
@@ -494,7 +509,7 @@ void main() {
         await open(tester);
         await tester.tap(find.byIcon(Icons.tune_rounded));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('C-Tool Pro'));
+        await tester.tap(find.text('C-Tools Pro'));
         await tester.pumpAndSettle();
         await shot(tester, '70-pro');
 
@@ -527,7 +542,7 @@ void main() {
         await open(tester);
         await tester.tap(find.byIcon(Icons.tune_rounded));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('C-Tool Pro'));
+        await tester.tap(find.text('C-Tools Pro'));
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.byType(TextButton),

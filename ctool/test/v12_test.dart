@@ -16,7 +16,7 @@ void main() {
       'prerelease': pre,
       'assets': [
         for (final f in ['arm64.apk', 'armv7.apk', 'aab'])
-          {'name': 'C-Tool-$f', 'browser_download_url': '$host/download/$tag/C-Tool-$f'},
+          {'name': 'C-Tools-$f', 'browser_download_url': '$host/download/$tag/C-Tools-$f'},
       ],
     });
 
@@ -28,7 +28,7 @@ void main() {
     });
 
     test('offers the file for this phone, or the page when unsure', () {
-      expect(Release.parse(answer('v1.3.0'), current: '1.2.0', abi: 'arm64-v8a')!.url, endsWith('/v1.3.0/C-Tool-arm64.apk'));
+      expect(Release.parse(answer('v1.3.0'), current: '1.2.0', abi: 'arm64-v8a')!.url, endsWith('/v1.3.0/C-Tools-arm64.apk'));
       expect(Release.parse(answer('v1.3.0'), current: '1.2.0', abi: 'x86_64')!.url, endsWith('/tag/v1.3.0'));
     });
 

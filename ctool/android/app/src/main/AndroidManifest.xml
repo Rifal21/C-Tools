@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- HD background model, the version check, and C-Tool Pro. -->
+    <!-- HD background model, the version check, and C-Tools Pro. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
@@ -18,7 +18,7 @@
         android:name="${applicationName}"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="C-Tool"
+        android:label="C-Tools"
         android:largeHeap="true"
         android:localeConfig="@xml/locales">
         <activity

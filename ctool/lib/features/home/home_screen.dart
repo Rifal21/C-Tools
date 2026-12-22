@@ -251,21 +251,21 @@ class _Header extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Semantics(
-                        label: 'C-Tool',
+                        label: 'C-Tools',
                         excludeSemantics: true,
                         child: Row(
                           children: [
                             const CMark(size: 42),
                             const SizedBox(width: 7),
                             capText(
-                              Text('Tool', style: context.type.displayMedium!.copyWith(color: Hue.ink, fontSize: 43, height: 1)),
+                              Text('Tools', style: context.type.displayMedium!.copyWith(color: Hue.ink, fontSize: 43, height: 1)),
                               max: 1,
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 5),
-                      Text('by fkstudio it solution', style: context.type.labelMedium!.copyWith(color: Hue.ink)),
+                      Text('by FKStudio IT Solution', style: context.type.labelMedium!.copyWith(color: Hue.ink)),
                       const SizedBox(height: 22),
                       Row(
                         children: [

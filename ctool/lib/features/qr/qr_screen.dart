@@ -622,7 +622,7 @@ class _MakerState extends ConsumerState<_Maker> {
             runSpacing: 8,
             children: [
               for (final (c, name) in [
-                (_colors[0], 'C-Tool'),
+                (_colors[0], 'C-Tools'),
                 (_colors[1], l.colorBlack),
                 (_colors[2], l.colorBlue),
                 (_colors[3], l.colorRed),

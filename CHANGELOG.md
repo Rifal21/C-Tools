@@ -3,6 +3,12 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.5.1
+
+- Nama resminya sekarang **C-Tools by FKStudio IT Solution**.
+- Tampilan pembuka baru: logo kunci berputar, lalu nama C-Tools muncul sebelum masuk ke Beranda. Ketuk layar untuk melewatinya.
+- Hasil baru disimpan ke folder Download/C-Tools. File lama tetap ada di folder Download/C-Tool.
+
 ## 1.5.0
 
 **Rating & masukan**

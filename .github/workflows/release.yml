@@ -121,9 +121,9 @@ jobs:
         run: |
           mkdir dist
           out=ctool/build/app/outputs
-          cp "$out/flutter-apk/app-arm64-v8a-release.apk" "dist/C-Tool-$VERSION-arm64.apk"
-          cp "$out/flutter-apk/app-armeabi-v7a-release.apk" "dist/C-Tool-$VERSION-armv7.apk"
-          cp "$out/bundle/release/app-release.aab" "dist/C-Tool-$VERSION.aab"
+          cp "$out/flutter-apk/app-arm64-v8a-release.apk" "dist/C-Tools-$VERSION-arm64.apk"
+          cp "$out/flutter-apk/app-armeabi-v7a-release.apk" "dist/C-Tools-$VERSION-armv7.apk"
+          cp "$out/bundle/release/app-release.aab" "dist/C-Tools-$VERSION.aab"
 
           awk -v v="$VERSION" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
           if ! grep -q '[^[:space:]]' notes.md; then
@@ -133,9 +133,9 @@ jobs:
           {
             echo
             echo "## Cara memasang"
-            echo "- \`C-Tool-$VERSION-arm64.apk\`: hampir semua HP keluaran beberapa tahun terakhir."
-            echo "- \`C-Tool-$VERSION-armv7.apk\`: HP lama 32-bit."
-            echo "- \`C-Tool-$VERSION.aab\`: hanya untuk diunggah ke Play Console, tidak bisa dipasang di HP."
+            echo "- \`C-Tools-$VERSION-arm64.apk\`: hampir semua HP keluaran beberapa tahun terakhir."
+            echo "- \`C-Tools-$VERSION-armv7.apk\`: HP lama 32-bit."
+            echo "- \`C-Tools-$VERSION.aab\`: hanya untuk diunggah ke Play Console, tidak bisa dipasang di HP."
             echo
             echo "Butuh Android 8.0 atau lebih baru."
           } >> notes.md
@@ -147,7 +147,7 @@ jobs:
           gh release create "v$VERSION" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "C-Tool $VERSION" \
+            --title "C-Tools $VERSION" \
             --notes-file notes.md
 
       - name: Hapus kunci

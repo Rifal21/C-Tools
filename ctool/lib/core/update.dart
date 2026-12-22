@@ -85,7 +85,7 @@ class UpdateNotifier extends Notifier<Release?> {
     try {
       final request = await client.getUrl(Uri.parse('https://api.github.com/repos/Rifal21/C-Tools/releases/latest'));
       request.headers
-        ..set(HttpHeaders.userAgentHeader, 'C-Tool')
+        ..set(HttpHeaders.userAgentHeader, 'C-Tools')
         ..set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
       final answer = await request.close().timeout(const Duration(seconds: 10));
       if (answer.statusCode != 200) return UpdateAnswer.failed;

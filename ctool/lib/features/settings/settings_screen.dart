@@ -138,9 +138,9 @@ class SettingsScreen extends ConsumerWidget {
                   title: l.setLicenses,
                   onTap: () => showLicensePage(
                     context: context,
-                    applicationName: 'C-Tool',
+                    applicationName: 'C-Tools',
                     applicationVersion: appVersion,
-                    applicationLegalese: 'fkstudio it solution',
+                    applicationLegalese: 'FKStudio IT Solution',
                   ),
                 ),
                 if (supportEmail.isNotEmpty) _Item(title: l.setSupport, detail: supportEmail, onTap: null),
@@ -155,8 +155,8 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('C-Tool', style: context.type.titleMedium),
-                        Text('by fkstudio it solution', style: context.type.bodySmall),
+                        Text('C-Tools', style: context.type.titleMedium),
+                        Text('by FKStudio IT Solution', style: context.type.bodySmall),
                         Text(l.setVersion(appVersion), style: context.type.bodySmall),
                       ],
                     ),
@@ -171,7 +171,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// The way in to C-Tool Pro, and where an owner sees that it is active.
+/// The way in to C-Tools Pro, and where an owner sees that it is active.
 class _Pro extends ConsumerWidget {
   const _Pro();
 
@@ -193,7 +193,7 @@ class _Pro extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('C-Tool Pro', style: context.type.titleLarge!.copyWith(color: Hue.ink)),
+                    Text('C-Tools Pro', style: context.type.titleLarge!.copyWith(color: Hue.ink)),
                     const SizedBox(height: 2),
                     Text(
                       pro.active

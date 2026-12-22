@@ -151,7 +151,7 @@ object Files {
         intent.type = types.singleOrNull() ?: "*/*"
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         // Without clip data some share targets lose the read grant.
-        intent.clipData = android.content.ClipData.newUri(context.contentResolver, "C-Tool", uris[0]).apply {
+        intent.clipData = android.content.ClipData.newUri(context.contentResolver, "C-Tools", uris[0]).apply {
             uris.drop(1).forEach { addItem(android.content.ClipData.Item(it)) }
         }
         return Intent.createChooser(intent, null)
@@ -165,7 +165,7 @@ object Files {
 
     val needsFolder get() = Build.VERSION.SDK_INT < 29
 
-    /** Saves to the chosen folder, or to Download/C-Tool through MediaStore. No storage permission. */
+    /** Saves to the chosen folder, or to Download/C-Tools through MediaStore. No storage permission. */
     fun save(context: Context, paths: List<String>, tree: String?): Int {
         val resolver = context.contentResolver
         for (path in paths) {
@@ -181,7 +181,7 @@ object Files {
                 val values = ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, file.name)
                     put(MediaStore.MediaColumns.MIME_TYPE, mime(file.name))
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/C-Tool")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/C-Tools")
                     put(MediaStore.MediaColumns.IS_PENDING, 1)
                 }
                 val target = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
