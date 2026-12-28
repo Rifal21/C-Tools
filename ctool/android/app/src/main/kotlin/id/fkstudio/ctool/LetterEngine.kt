@@ -117,8 +117,18 @@ object LetterEngine {
             w.canvas.drawRect(left, w.y, left + width, w.y + 0.8f, Paint().apply { color = Color.rgb(213, 219, 242) })
             gap(18f)
         }
-        w.text(job.string("place_date"), body, left, width, Layout.Alignment.ALIGN_OPPOSITE)
-        gap(12f)
+        val dateBelow = job.bool("date_bottom")
+        job.string("title").takeIf { it.isNotEmpty() }?.let { title ->
+            // A statement or a power of attorney is headed by its name, centred and underlined.
+            val heading = paint(job, null, 13.5f, Color.BLACK).apply { typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD); isUnderlineText = true }
+            gap(6f)
+            w.text(title, heading, left, width, Layout.Alignment.ALIGN_CENTER)
+            gap(22f)
+        }
+        if (!dateBelow) {
+            w.text(job.string("place_date"), body, left, width, Layout.Alignment.ALIGN_OPPOSITE)
+            gap(12f)
+        }
         fun pairs(items: List<*>, label: Float) {
             for (item in items) {
                 val (k, v) = (item as List<*>).map { it as String }
@@ -132,28 +142,133 @@ object LetterEngine {
                 w.y = maxOf(w.y, end)
             }
         }
-        pairs(job.list("head"), 62f)
-        gap(12f)
-        w.text(job.string("recipient"), body, left, width)
-        gap(12f)
+        if (job.list("head").isNotEmpty()) {
+            pairs(job.list("head"), 62f)
+            gap(12f)
+        }
+        if (job.string("recipient").isNotEmpty()) {
+            w.text(job.string("recipient"), body, left, width)
+            gap(12f)
+        }
         for (block in job.list("blocks")) {
-            if (block is String) w.text(block, body, left, width, justify = true, leading = 1.4f) else pairs(block as List<*>, 128f)
+            when (block) {
+                is String -> w.text(block, body, left, width, justify = true, leading = 1.4f)
+                // Numbered points, each wrapping under its own text rather than under the number.
+                is Map<*, *> -> for ((i, item) in (block["items"] as? List<*>).orEmpty().withIndex()) {
+                    w.need(18f)
+                    val y = w.y
+                    w.text("${i + 1}.", body, left, 20f)
+                    w.y = y
+                    w.text(item as String, body, left + 20, width - 20, justify = true, leading = 1.4f)
+                    gap(3f)
+                }
+                else -> pairs(block as List<*>, 128f)
+            }
             gap(9f)
         }
-        // The signature belongs with its closing line.
-        w.need(120f)
-        gap(8f)
-        val right = left + width * 0.58f
-        w.text(job.string("closing"), body, right, width * 0.42f)
-        val sign = job.string("signature").takeIf { it.isNotEmpty() }?.let { BitmapFactory.decodeFile(it) }
-        if (sign != null) {
-            val h = 48f
-            val sw = minOf(h * sign.width / sign.height, width * 0.4f)
-            w.canvas.drawBitmap(sign, null, RectF(right, w.y + 4, right + sw, w.y + 4 + sw * sign.height / sign.width), Paint(Paint.FILTER_BITMAP_FLAG))
+        // The signatures belong with their closing lines.
+        val signers = job.list("signers").map { it as Map<*, *> }.ifEmpty {
+            listOf(mapOf("role" to job.string("closing"), "name" to job.string("sender"), "signature" to job.string("signature")))
         }
-        gap(58f)
-        w.text(job.string("sender"), body, right, width * 0.42f)
+        w.need(if (dateBelow) 140f else 120f)
+        gap(8f)
+        val column = width * 0.42f
+        val right = left + width * 0.58f
+        if (dateBelow) w.text(job.string("place_date"), body, right, column)
+        val top = w.y
+        for ((i, s) in signers.withIndex()) {
+            // With two signers the first stands on the left, as on a power of attorney.
+            val x = if (i == 0 && signers.size > 1) left else right
+            w.y = top
+            w.text(s["role"] as? String ?: "", body, x, column)
+            val y = w.y
+            if (s["stamp"] == true) stamp(w.canvas, x, y + 6)
+            val sign = (s["signature"] as? String)?.takeIf { it.isNotEmpty() }?.let { BitmapFactory.decodeFile(it) }
+            if (sign != null) {
+                val h = 48f
+                val sx = if (s["stamp"] == true) x + 34 else x
+                val sw = minOf(h * sign.width / sign.height, column - (sx - x))
+                w.canvas.drawBitmap(sign, null, RectF(sx, y + 4, sx + sw, y + 4 + sw * sign.height / sign.width), Paint(Paint.FILTER_BITMAP_FLAG))
+            }
+            w.y = y + 58f
+            w.text(s["name"] as? String ?: "", body, x, column)
+        }
         w.close()
+        save(doc, job)
+        return emptyMap()
+    }
+
+    /** Where the duty stamp goes: a dashed box the size of one, to be stuck on before signing. */
+    private fun stamp(canvas: Canvas, x: Float, y: Float) {
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 0.8f; color = Color.rgb(120, 120, 120)
+            pathEffect = android.graphics.DashPathEffect(floatArrayOf(3f, 2.5f), 0f)
+        }
+        canvas.drawRect(x, y, x + 58, y + 42, line)
+        val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 6.6f; color = Color.rgb(120, 120, 120); textAlign = Paint.Align.CENTER }
+        canvas.drawText("METERAI", x + 29, y + 19, small)
+        canvas.drawText("10.000", x + 29, y + 28, small)
+    }
+
+    /** The front page of a paper, report or thesis, centred the way campuses ask for. */
+    fun cover(job: JobContext): Map<String, Any?> {
+        val doc = PdfDocument()
+        val page = doc.startPage(PdfDocument.PageInfo.Builder(W, H, 1).create())
+        val c = page.canvas
+        // 4 cm on the binding side, 3 cm elsewhere.
+        val left = 113f
+        val width = W - left - 85f
+        fun serif(size: Float, bold: Boolean) = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).apply {
+            hinting = Paint.HINTING_OFF
+            typeface = Typeface.create(Typeface.SERIF, if (bold) Typeface.BOLD else Typeface.NORMAL)
+            textSize = size
+            color = Color.BLACK
+        }
+        fun layout(text: String, paint: TextPaint, leading: Float = 1.3f) =
+            StaticLayout.Builder.obtain(text, 0, text.length, paint, width.toInt()).setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .setLineSpacing(0f, leading).setIncludePad(false).build()
+        fun draw(l: StaticLayout, y: Float): Float {
+            c.save(); c.translate(left, y); l.draw(c); c.restore()
+            return y + l.height
+        }
+        val strings = { key: String -> job.list(key).map { it as String }.filter { it.isNotBlank() } }
+        val head = listOfNotNull(
+            layout(job.string("kind"), serif(16f, true)),
+            layout(job.string("title"), serif(15f, true), 1.35f),
+        )
+        val note = strings("note").joinToString("\n").takeIf { it.isNotEmpty() }?.let { layout(it, serif(12f, false), 1.4f) }
+        val by = strings("by")
+        val names = if (by.isEmpty()) null else layout(by.joinToString("\n"), serif(12f, false), 1.45f)
+        val byLabel = layout(job.string("by_label", "Disusun oleh:"), serif(12f, false))
+        val foot = strings("foot").joinToString("\n").takeIf { it.isNotEmpty() }?.let { layout(it, serif(13f, true), 1.35f) }
+
+        var y = 100f
+        head.forEachIndexed { i, l -> y = draw(l, y) + if (i == 0) 14f else 0f }
+        if (note != null) y = draw(note, y + 18f)
+        // The logo sits in the room that is left, the names under it, the campus at the foot.
+        val footTop = H - 90f - (foot?.height ?: 0)
+        val namesHeight = if (names == null) 0f else byLabel.height + 8f + names.height
+        val logoPath = job.string("logo")
+        val logo = if (logoPath.isEmpty()) null else runCatching { ImageEngine.decode(InputFile(logoPath, File(logoPath).name), maxSide = 1200) }.getOrNull()
+        val room = footTop - y - namesHeight - 60f
+        if (logo != null && room > 60f) {
+            val side = minOf(150f, room - 40f)
+            val scale = minOf(side / logo.width, side / logo.height)
+            val lw = logo.width * scale
+            val lh = logo.height * scale
+            val ly = y + (room - lh) / 2 + 10f
+            c.drawBitmap(logo, null, RectF((W - lw + left - 85f) / 2, ly, (W + lw + left - 85f) / 2, ly + lh), Paint(Paint.FILTER_BITMAP_FLAG))
+            logo.recycle()
+            y += room + 20f
+        } else {
+            y += maxOf(40f, room / 2)
+        }
+        if (names != null) {
+            y = draw(byLabel, y) + 8f
+            draw(names, y)
+        }
+        if (foot != null) draw(foot, footTop)
+        doc.finishPage(page)
         save(doc, job)
         return emptyMap()
     }

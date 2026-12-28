@@ -93,6 +93,9 @@ class FakeEngine extends Engine {
   Future<({String id, String name, String? android})> device() async => (id: 'a' * 64, name: 'Redmi Note 17 Pro 5G', android: '15');
   @override
   Future<bool> verifyLicense(String license) async => license == 'asli';
+  List<Map<Object?, Object?>> fields = const [];
+  @override
+  Future<List<Map<Object?, Object?>>> pdfFieldsRaw(String path) async => fields;
   bool awake = false;
   @override
   Future<void> keepAwake(bool on) async => awake = on;

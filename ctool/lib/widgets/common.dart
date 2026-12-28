@@ -310,6 +310,7 @@ class _PreviewState extends ConsumerState<Preview> {
     'm4a' => const _Sign(Icons.graphic_eq_rounded, Hue.aqua),
     'txt' => const _Sign(Icons.notes_rounded, Hue.leaf),
     'docx' => const _Sign(Icons.description_rounded, Hue.sky),
+    'xlsx' => const _Sign(Icons.table_chart_rounded, Hue.leaf),
     _ => _picture(),
   };
 

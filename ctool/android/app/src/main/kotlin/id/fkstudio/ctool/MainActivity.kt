@@ -184,6 +184,10 @@ class MainActivity : FlutterFragmentActivity() {
             "thumbnail" -> async(thumbs, result) {
                 Files.thumbnail(applicationContext, call.argument("path")!!, call.argument("page")!!, call.argument("width")!!)
             }
+            "pdfFields" -> async(files, result) {
+                val path = call.argument<String>("path")!!
+                EditEngine.fields(InputFile(path, File(path).name), File(cacheDir, "fields").apply { mkdirs() })
+            }
             "probe" -> async(files, result) {
                 val file = File(call.argument<String>("path")!!)
                 Files.probe(applicationContext, file, file.name)

@@ -77,7 +77,7 @@ object WordEngine {
         return seen.size < 200
     }
 
-    private fun recognise(view: PdfRenderer, index: Int, content: PageContent, reader: TextRecognizer): Boolean {
+    fun recognise(view: PdfRenderer, index: Int, content: PageContent, reader: TextRecognizer): Boolean {
         val image = view.openPage(index).use { PdfEngine.render(it, 220 / 72.0, 9e6) }
         val scale = image.width / content.w
         val found = Tasks.await(reader.process(InputImage.fromBitmap(image, 0)))

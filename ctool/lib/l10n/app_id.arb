@@ -635,6 +635,7 @@
   "ppHint": "Geser dan cubit untuk mengatur posisi wajah",
   "ppSize": "Ukuran",
   "ppBackdrop": "Latar",
+  "srMake": "Buat PDF",
   "ppMake": "Yang dibuat",
   "ppDigital": "File upload",
   "ppPrint": "Lembar cetak",
@@ -948,7 +949,7 @@
   "proOnce": "tanpa tagihan bulanan",
   "proNoAds": "Tanpa iklan",
   "proNoAdsHint": "Semua tool langsung jalan, tidak perlu menunggu.",
-  "proWord": "PDF ke Word",
+  "proWord": "PDF ke Word & Excel",
   "proWordHint": "Ubah sebanyak yang kamu perlu, tanpa iklan.",
   "proQuality": "Kualitas tinggi",
   "proQualityHint": "Background HD, video 1080p, dan gambar 300 DPI tanpa iklan.",
@@ -1176,5 +1177,163 @@
   "lnFreeUsed": "Jatah link pendek gratis hari ini sudah terpakai. Pakai Pro untuk membuat lebih banyak, atau coba lagi besok.",
   "lnUnlock": "Buat lebih banyak dengan Pro",
   "proLinks": "Link pendek",
-  "proLinksHint": "Sampai 100 link sehari. Tanpa Pro hanya 1."
+  "proLinksHint": "Sampai 100 link sehari. Tanpa Pro hanya 1.",
+  "toolEdit": "Isi & edit PDF",
+  "toolEditTag": "Tulis, centang, beri tanggal, atau isi formulir PDF langsung di HP.",
+  "toolEditBusy": "Menulis di PDF",
+  "toolEditDo": "Simpan PDF",
+  "edText": "Teks",
+  "edTextHint": "Ketik di sini",
+  "edPut": "Taruh",
+  "edDate": "Tanggal",
+  "edCheck": "Centang",
+  "edCross": "Silang",
+  "edCover": "Tutup",
+  "edHighlight": "Stabilo",
+  "edEdit": "Ubah teks",
+  "edBold": "Tebal",
+  "edSans": "Biasa",
+  "edSerif": "Formal",
+  "edNote": "Ketuk alat di bawah, lalu geser ke tempatnya. Tarik titik biru untuk mengubah ukuran. Tutup = kotak putih untuk menutupi tulisan lama.",
+  "edNone": "Tambahkan tulisan, tanda, atau isi formulirnya dulu.",
+  "edFormFound": "PDF ini punya {count} kolom isian.",
+  "@edFormFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "edFormFill": "Isi formulir",
+  "edFormFilled": "{count} kolom terisi",
+  "@edFormFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "edFormTitle": "Isi formulir",
+  "edFormPage": "Halaman {page}",
+  "@edFormPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "edFormDone": "Selesai",
+  "edFlatten": "Kunci isian",
+  "edFlattenHint": "Isian jadi bagian halaman, sama di semua aplikasi PDF dan tidak terubah tanpa sengaja.",
+  "edUnfilled": "Ada kolom formulir yang menolak isiannya. Periksa lagi hasilnya.",
+  "toolPapers": "Surat & sampul",
+  "toolPapersTag": "Izin, pernyataan, kuasa, resign, sampul makalah",
+  "toolPapersBusy": "Menyusun dokumen",
+  "srLeave": "Surat izin",
+  "srStatement": "Pernyataan",
+  "srProxy": "Surat kuasa",
+  "srResign": "Pengunduran diri",
+  "srCover": "Sampul",
+  "srLeaveHint": "Izin tidak masuk sekolah, kuliah, atau kerja.",
+  "srStatementHint": "Pernyataan bermeterai untuk melamar kerja, beasiswa, dan lainnya.",
+  "srProxyHint": "Minta orang lain mengurus sesuatu atas namamu.",
+  "srResignHint": "Mengundurkan diri dari pekerjaan dengan sopan.",
+  "srCoverHint": "Halaman depan makalah, laporan, proposal, atau skripsi.",
+  "srIndonesian": "Isi dokumen ditulis dalam bahasa Indonesia.",
+  "srNik": "NIK (nomor KTP)",
+  "srLvWho": "Yang izin",
+  "srLvSelf": "Saya sendiri",
+  "srLvChild": "Anak saya",
+  "srLvChildName": "Nama anak",
+  "srLvClass": "Kelas / jabatan",
+  "srLvTo": "Ditujukan kepada",
+  "srLvToHint": "Wali kelas XI IPA 2, atau Bapak/Ibu HRD",
+  "srLvPlace": "Nama sekolah / kampus / kantor",
+  "srLvReason": "Alasan",
+  "srLvSick": "Sakit",
+  "srLvFamily": "Keperluan keluarga",
+  "srLvOther": "Lainnya",
+  "srLvOtherHint": "Tuliskan alasannya",
+  "srLvStart": "Mulai tanggal",
+  "srLvDays": "Lama izin",
+  "srStLines": "Isi pernyataan",
+  "srStLinesHint": "Satu pernyataan per baris",
+  "srStQuick": "Tambah cepat",
+  "srStamp": "Kotak meterai",
+  "srStampHint": "Tempel meterai 10.000 di kotak itu, lalu tanda tangan di atasnya.",
+  "srPxWho": "Penerima kuasa",
+  "srPxFor": "Keperluan",
+  "srPxForHint": "Mengambil ijazah atas nama saya di SMA Negeri 1 Tasikmalaya",
+  "srRsCompany": "Nama perusahaan",
+  "srRsCity": "Kota perusahaan",
+  "srRsPosition": "Jabatan",
+  "srRsLast": "Hari kerja terakhir",
+  "srRsReason": "Alasan (boleh kosong)",
+  "srPickDate": "Pilih tanggal",
+  "srCvKind": "Jenis",
+  "srMakalah": "Makalah",
+  "srLaporan": "Laporan",
+  "srProposal": "Proposal",
+  "srSkripsi": "Skripsi",
+  "srTugas": "Tugas",
+  "srCvContent": "Isi sampul",
+  "srCvTitle": "Judul",
+  "srCvCourse": "Mata kuliah",
+  "srCvLecturer": "Dosen pengampu / pembimbing",
+  "srCvNote": "Keterangan di bawah judul (boleh kosong)",
+  "srCvBy": "Disusun oleh",
+  "srCvByHint": "Satu orang per baris, misalnya Rani Putri (2205010023)",
+  "srCvCampus": "Kampus",
+  "srCvLogo": "Logo",
+  "srCvLogoAdd": "Pilih logo",
+  "srCvLogoRemove": "Hapus logo",
+  "srCvProdi": "Program studi",
+  "srCvFaculty": "Fakultas",
+  "srCvSchool": "Nama kampus / sekolah",
+  "srCvCity": "Kota",
+  "srCvYear": "Tahun",
+  "srDays": "{count} hari",
+  "@srDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolExcel": "PDF ke Excel",
+  "toolExcelTag": "Ambil tabel dari PDF jadi file Excel yang angkanya bisa dihitung.",
+  "toolExcelDo": "Ubah ke Excel",
+  "toolExcelBusy": "Menyusun tabel Excel",
+  "xlSheets": "Susunan sheet",
+  "xlOne": "Semua dalam 1 sheet",
+  "xlPages": "1 sheet per halaman",
+  "xlPage": "Halaman",
+  "xlSheet": "Tabel",
+  "filesExcel": "Excel",
+  "upWhatsNew": "Lihat yang baru",
+  "newOk": "Oke, mengerti",
+  "upNew": "Baru: {names}",
+  "upNotesTitle": "Isi versi {version}",
+  "newTitle": "Yang baru di versi {version}",
+  "@upNew": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@upNotesTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@newTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

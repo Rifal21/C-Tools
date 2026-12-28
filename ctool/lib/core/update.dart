@@ -11,9 +11,10 @@ import 'store.dart';
 /// updating from anywhere else, and does the job itself.
 @immutable
 class Release {
-  const Release({required this.version, required this.url});
+  const Release({required this.version, required this.url, this.notes = ''});
 
-  final String version, url;
+  /// The release's own notes, the changelog of that version.
+  final String version, url, notes;
 
   static const _page = 'https://github.com/Rifal21/C-Tools/releases/';
 
@@ -35,7 +36,7 @@ class Release {
     }
     // Never send anyone to an address outside our own release pages.
     if (!url.startsWith(_page)) return null;
-    return Release(version: version, url: url);
+    return Release(version: version, url: url, notes: json['body'] is String ? json['body']! as String : '');
   }
 
   static bool isNewer(String a, String b) {
@@ -73,7 +74,7 @@ class UpdateNotifier extends Notifier<Release?> {
       // Already asked today; show what was found unless it was put off.
       final known = s.values['update_version'] ?? '';
       if (Release.isNewer(known, appVersion) && s.values['update_later'] != known) {
-        state = Release(version: known, url: s.values['update_url'] ?? '');
+        state = Release(version: known, url: s.values['update_url'] ?? '', notes: s.values['update_notes'] ?? '');
       }
       return;
     }
@@ -96,6 +97,7 @@ class UpdateNotifier extends Notifier<Release?> {
         'update_checked': DateTime.now().toIso8601String().substring(0, 10),
         'update_version': found?.version ?? '',
         'update_url': found?.url ?? '',
+        'update_notes': found?.notes ?? '',
       });
       if (found == null) {
         state = null;

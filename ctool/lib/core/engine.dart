@@ -54,6 +54,7 @@ class OutputFile {
     'm4a' => FileKind.audio,
     'txt' => FileKind.text,
     'docx' => FileKind.word,
+    'xlsx' => FileKind.sheet,
     _ => FileKind.image,
   };
 }
@@ -165,6 +166,9 @@ class Engine {
 
   /// Stops the screen from going dark on its own.
   Future<void> keepAwake(bool on) => _call<void>('keepAwake', {'on': on});
+  /// The fill-in fields of a PDF, if it has any.
+  Future<List<Map<Object?, Object?>>> pdfFieldsRaw(String path) async =>
+      [for (final m in await _call<List<Object?>>('pdfFields', {'path': path}) ?? const []) (m! as Map).cast<Object?, Object?>()];
   Future<bool> shareText(String text) async => await _call<bool>('shareText', {'text': text}) ?? false;
 
   Future<({String dir, List<String> files})> signatures() async {

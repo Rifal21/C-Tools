@@ -2485,6 +2485,12 @@ abstract class L10n {
   /// **'Latar'**
   String get ppBackdrop;
 
+  /// No description provided for @srMake.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat PDF'**
+  String get srMake;
+
   /// No description provided for @ppMake.
   ///
   /// In id, this message translates to:
@@ -3868,7 +3874,7 @@ abstract class L10n {
   /// No description provided for @proWord.
   ///
   /// In id, this message translates to:
-  /// **'PDF ke Word'**
+  /// **'PDF ke Word & Excel'**
   String get proWord;
 
   /// No description provided for @proWordHint.
@@ -4722,6 +4728,660 @@ abstract class L10n {
   /// In id, this message translates to:
   /// **'Sampai 100 link sehari. Tanpa Pro hanya 1.'**
   String get proLinksHint;
+
+  /// No description provided for @toolEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi & edit PDF'**
+  String get toolEdit;
+
+  /// No description provided for @toolEditTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis, centang, beri tanggal, atau isi formulir PDF langsung di HP.'**
+  String get toolEditTag;
+
+  /// No description provided for @toolEditBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menulis di PDF'**
+  String get toolEditBusy;
+
+  /// No description provided for @toolEditDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan PDF'**
+  String get toolEditDo;
+
+  /// No description provided for @edText.
+  ///
+  /// In id, this message translates to:
+  /// **'Teks'**
+  String get edText;
+
+  /// No description provided for @edTextHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketik di sini'**
+  String get edTextHint;
+
+  /// No description provided for @edPut.
+  ///
+  /// In id, this message translates to:
+  /// **'Taruh'**
+  String get edPut;
+
+  /// No description provided for @edDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal'**
+  String get edDate;
+
+  /// No description provided for @edCheck.
+  ///
+  /// In id, this message translates to:
+  /// **'Centang'**
+  String get edCheck;
+
+  /// No description provided for @edCross.
+  ///
+  /// In id, this message translates to:
+  /// **'Silang'**
+  String get edCross;
+
+  /// No description provided for @edCover.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get edCover;
+
+  /// No description provided for @edHighlight.
+  ///
+  /// In id, this message translates to:
+  /// **'Stabilo'**
+  String get edHighlight;
+
+  /// No description provided for @edEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah teks'**
+  String get edEdit;
+
+  /// No description provided for @edBold.
+  ///
+  /// In id, this message translates to:
+  /// **'Tebal'**
+  String get edBold;
+
+  /// No description provided for @edSans.
+  ///
+  /// In id, this message translates to:
+  /// **'Biasa'**
+  String get edSans;
+
+  /// No description provided for @edSerif.
+  ///
+  /// In id, this message translates to:
+  /// **'Formal'**
+  String get edSerif;
+
+  /// No description provided for @edNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk alat di bawah, lalu geser ke tempatnya. Tarik titik biru untuk mengubah ukuran. Tutup = kotak putih untuk menutupi tulisan lama.'**
+  String get edNote;
+
+  /// No description provided for @edNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambahkan tulisan, tanda, atau isi formulirnya dulu.'**
+  String get edNone;
+
+  /// No description provided for @edFormFound.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ini punya {count} kolom isian.'**
+  String edFormFound(int count);
+
+  /// No description provided for @edFormFill.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi formulir'**
+  String get edFormFill;
+
+  /// No description provided for @edFormFilled.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} kolom terisi'**
+  String edFormFilled(int count);
+
+  /// No description provided for @edFormTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi formulir'**
+  String get edFormTitle;
+
+  /// No description provided for @edFormPage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman {page}'**
+  String edFormPage(int page);
+
+  /// No description provided for @edFormDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get edFormDone;
+
+  /// No description provided for @edFlatten.
+  ///
+  /// In id, this message translates to:
+  /// **'Kunci isian'**
+  String get edFlatten;
+
+  /// No description provided for @edFlattenHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Isian jadi bagian halaman, sama di semua aplikasi PDF dan tidak terubah tanpa sengaja.'**
+  String get edFlattenHint;
+
+  /// No description provided for @edUnfilled.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada kolom formulir yang menolak isiannya. Periksa lagi hasilnya.'**
+  String get edUnfilled;
+
+  /// No description provided for @toolPapers.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat & sampul'**
+  String get toolPapers;
+
+  /// No description provided for @toolPapersTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin, pernyataan, kuasa, resign, sampul makalah'**
+  String get toolPapersTag;
+
+  /// No description provided for @toolPapersBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusun dokumen'**
+  String get toolPapersBusy;
+
+  /// No description provided for @srLeave.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat izin'**
+  String get srLeave;
+
+  /// No description provided for @srStatement.
+  ///
+  /// In id, this message translates to:
+  /// **'Pernyataan'**
+  String get srStatement;
+
+  /// No description provided for @srProxy.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat kuasa'**
+  String get srProxy;
+
+  /// No description provided for @srResign.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengunduran diri'**
+  String get srResign;
+
+  /// No description provided for @srCover.
+  ///
+  /// In id, this message translates to:
+  /// **'Sampul'**
+  String get srCover;
+
+  /// No description provided for @srLeaveHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin tidak masuk sekolah, kuliah, atau kerja.'**
+  String get srLeaveHint;
+
+  /// No description provided for @srStatementHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pernyataan bermeterai untuk melamar kerja, beasiswa, dan lainnya.'**
+  String get srStatementHint;
+
+  /// No description provided for @srProxyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Minta orang lain mengurus sesuatu atas namamu.'**
+  String get srProxyHint;
+
+  /// No description provided for @srResignHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengundurkan diri dari pekerjaan dengan sopan.'**
+  String get srResignHint;
+
+  /// No description provided for @srCoverHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman depan makalah, laporan, proposal, atau skripsi.'**
+  String get srCoverHint;
+
+  /// No description provided for @srIndonesian.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi dokumen ditulis dalam bahasa Indonesia.'**
+  String get srIndonesian;
+
+  /// No description provided for @srNik.
+  ///
+  /// In id, this message translates to:
+  /// **'NIK (nomor KTP)'**
+  String get srNik;
+
+  /// No description provided for @srLvWho.
+  ///
+  /// In id, this message translates to:
+  /// **'Yang izin'**
+  String get srLvWho;
+
+  /// No description provided for @srLvSelf.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya sendiri'**
+  String get srLvSelf;
+
+  /// No description provided for @srLvChild.
+  ///
+  /// In id, this message translates to:
+  /// **'Anak saya'**
+  String get srLvChild;
+
+  /// No description provided for @srLvChildName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama anak'**
+  String get srLvChildName;
+
+  /// No description provided for @srLvClass.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelas / jabatan'**
+  String get srLvClass;
+
+  /// No description provided for @srLvTo.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditujukan kepada'**
+  String get srLvTo;
+
+  /// No description provided for @srLvToHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Wali kelas XI IPA 2, atau Bapak/Ibu HRD'**
+  String get srLvToHint;
+
+  /// No description provided for @srLvPlace.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama sekolah / kampus / kantor'**
+  String get srLvPlace;
+
+  /// No description provided for @srLvReason.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan'**
+  String get srLvReason;
+
+  /// No description provided for @srLvSick.
+  ///
+  /// In id, this message translates to:
+  /// **'Sakit'**
+  String get srLvSick;
+
+  /// No description provided for @srLvFamily.
+  ///
+  /// In id, this message translates to:
+  /// **'Keperluan keluarga'**
+  String get srLvFamily;
+
+  /// No description provided for @srLvOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get srLvOther;
+
+  /// No description provided for @srLvOtherHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tuliskan alasannya'**
+  String get srLvOtherHint;
+
+  /// No description provided for @srLvStart.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai tanggal'**
+  String get srLvStart;
+
+  /// No description provided for @srLvDays.
+  ///
+  /// In id, this message translates to:
+  /// **'Lama izin'**
+  String get srLvDays;
+
+  /// No description provided for @srStLines.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi pernyataan'**
+  String get srStLines;
+
+  /// No description provided for @srStLinesHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu pernyataan per baris'**
+  String get srStLinesHint;
+
+  /// No description provided for @srStQuick.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah cepat'**
+  String get srStQuick;
+
+  /// No description provided for @srStamp.
+  ///
+  /// In id, this message translates to:
+  /// **'Kotak meterai'**
+  String get srStamp;
+
+  /// No description provided for @srStampHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempel meterai 10.000 di kotak itu, lalu tanda tangan di atasnya.'**
+  String get srStampHint;
+
+  /// No description provided for @srPxWho.
+  ///
+  /// In id, this message translates to:
+  /// **'Penerima kuasa'**
+  String get srPxWho;
+
+  /// No description provided for @srPxFor.
+  ///
+  /// In id, this message translates to:
+  /// **'Keperluan'**
+  String get srPxFor;
+
+  /// No description provided for @srPxForHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengambil ijazah atas nama saya di SMA Negeri 1 Tasikmalaya'**
+  String get srPxForHint;
+
+  /// No description provided for @srRsCompany.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama perusahaan'**
+  String get srRsCompany;
+
+  /// No description provided for @srRsCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota perusahaan'**
+  String get srRsCity;
+
+  /// No description provided for @srRsPosition.
+  ///
+  /// In id, this message translates to:
+  /// **'Jabatan'**
+  String get srRsPosition;
+
+  /// No description provided for @srRsLast.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari kerja terakhir'**
+  String get srRsLast;
+
+  /// No description provided for @srRsReason.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan (boleh kosong)'**
+  String get srRsReason;
+
+  /// No description provided for @srPickDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggal'**
+  String get srPickDate;
+
+  /// No description provided for @srCvKind.
+  ///
+  /// In id, this message translates to:
+  /// **'Jenis'**
+  String get srCvKind;
+
+  /// No description provided for @srMakalah.
+  ///
+  /// In id, this message translates to:
+  /// **'Makalah'**
+  String get srMakalah;
+
+  /// No description provided for @srLaporan.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan'**
+  String get srLaporan;
+
+  /// No description provided for @srProposal.
+  ///
+  /// In id, this message translates to:
+  /// **'Proposal'**
+  String get srProposal;
+
+  /// No description provided for @srSkripsi.
+  ///
+  /// In id, this message translates to:
+  /// **'Skripsi'**
+  String get srSkripsi;
+
+  /// No description provided for @srTugas.
+  ///
+  /// In id, this message translates to:
+  /// **'Tugas'**
+  String get srTugas;
+
+  /// No description provided for @srCvContent.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi sampul'**
+  String get srCvContent;
+
+  /// No description provided for @srCvTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Judul'**
+  String get srCvTitle;
+
+  /// No description provided for @srCvCourse.
+  ///
+  /// In id, this message translates to:
+  /// **'Mata kuliah'**
+  String get srCvCourse;
+
+  /// No description provided for @srCvLecturer.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosen pengampu / pembimbing'**
+  String get srCvLecturer;
+
+  /// No description provided for @srCvNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Keterangan di bawah judul (boleh kosong)'**
+  String get srCvNote;
+
+  /// No description provided for @srCvBy.
+  ///
+  /// In id, this message translates to:
+  /// **'Disusun oleh'**
+  String get srCvBy;
+
+  /// No description provided for @srCvByHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu orang per baris, misalnya Rani Putri (2205010023)'**
+  String get srCvByHint;
+
+  /// No description provided for @srCvCampus.
+  ///
+  /// In id, this message translates to:
+  /// **'Kampus'**
+  String get srCvCampus;
+
+  /// No description provided for @srCvLogo.
+  ///
+  /// In id, this message translates to:
+  /// **'Logo'**
+  String get srCvLogo;
+
+  /// No description provided for @srCvLogoAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih logo'**
+  String get srCvLogoAdd;
+
+  /// No description provided for @srCvLogoRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus logo'**
+  String get srCvLogoRemove;
+
+  /// No description provided for @srCvProdi.
+  ///
+  /// In id, this message translates to:
+  /// **'Program studi'**
+  String get srCvProdi;
+
+  /// No description provided for @srCvFaculty.
+  ///
+  /// In id, this message translates to:
+  /// **'Fakultas'**
+  String get srCvFaculty;
+
+  /// No description provided for @srCvSchool.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama kampus / sekolah'**
+  String get srCvSchool;
+
+  /// No description provided for @srCvCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota'**
+  String get srCvCity;
+
+  /// No description provided for @srCvYear.
+  ///
+  /// In id, this message translates to:
+  /// **'Tahun'**
+  String get srCvYear;
+
+  /// No description provided for @srDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} hari'**
+  String srDays(int count);
+
+  /// No description provided for @toolExcel.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF ke Excel'**
+  String get toolExcel;
+
+  /// No description provided for @toolExcelTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil tabel dari PDF jadi file Excel yang angkanya bisa dihitung.'**
+  String get toolExcelTag;
+
+  /// No description provided for @toolExcelDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah ke Excel'**
+  String get toolExcelDo;
+
+  /// No description provided for @toolExcelBusy.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusun tabel Excel'**
+  String get toolExcelBusy;
+
+  /// No description provided for @xlSheets.
+  ///
+  /// In id, this message translates to:
+  /// **'Susunan sheet'**
+  String get xlSheets;
+
+  /// No description provided for @xlOne.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua dalam 1 sheet'**
+  String get xlOne;
+
+  /// No description provided for @xlPages.
+  ///
+  /// In id, this message translates to:
+  /// **'1 sheet per halaman'**
+  String get xlPages;
+
+  /// No description provided for @xlPage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman'**
+  String get xlPage;
+
+  /// No description provided for @xlSheet.
+  ///
+  /// In id, this message translates to:
+  /// **'Tabel'**
+  String get xlSheet;
+
+  /// No description provided for @filesExcel.
+  ///
+  /// In id, this message translates to:
+  /// **'Excel'**
+  String get filesExcel;
+
+  /// No description provided for @upWhatsNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat yang baru'**
+  String get upWhatsNew;
+
+  /// No description provided for @newOk.
+  ///
+  /// In id, this message translates to:
+  /// **'Oke, mengerti'**
+  String get newOk;
+
+  /// No description provided for @upNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Baru: {names}'**
+  String upNew(String names);
+
+  /// No description provided for @upNotesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi versi {version}'**
+  String upNotesTitle(String version);
+
+  /// No description provided for @newTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Yang baru di versi {version}'**
+  String newTitle(String version);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/motion.dart';
+import '../../core/release_notes.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../../core/update.dart';
@@ -13,6 +14,7 @@ import '../../registry/tools.dart';
 import '../../widgets/c_ring.dart';
 import '../../widgets/common.dart';
 import 'tool_tile.dart';
+import 'whats_new.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -149,6 +151,7 @@ class _UpdateCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L10n.of(context);
     final release = ref.watch(updateProvider);
+    final notes = release == null ? const <NoteLine>[] : releaseNotes(release.notes);
     return AnimatedSize(
       duration: Duration(milliseconds: calm(context) ? 0 : 320),
       curve: Curves.easeOutCubic,
@@ -164,8 +167,35 @@ class _UpdateCard extends ConsumerWidget {
                 children: [
                   Text(l.upTitle(release.version), style: context.type.titleLarge!.copyWith(color: Hue.ink)),
                   const SizedBox(height: 4),
-                  Text(l.upBody, style: context.type.bodyMedium!.copyWith(color: Hue.ink)),
-                  const SizedBox(height: 12),
+                  if (headlines(notes) case final names when names.isNotEmpty)
+                    Text(l.upNew(names.join(' · ')), style: context.type.titleSmall!.copyWith(color: Hue.ink))
+                  else
+                    Text(l.upBody, style: context.type.bodyMedium!.copyWith(color: Hue.ink)),
+                  if (notes.isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(foregroundColor: Hue.ink, padding: EdgeInsets.zero),
+                        onPressed: () => showNotes(
+                          context,
+                          title: l.upNotesTitle(release.version),
+                          notes: notes,
+                          action: BigButton(
+                            label: l.upGet,
+                            icon: Icons.download_rounded,
+                            color: Hue.ink,
+                            textColor: Colors.white,
+                            onTap: () async {
+                              Navigator.pop(context);
+                              if (!await ref.read(engineProvider).openLink(release.url) && context.mounted) toast(context, l.noApp);
+                            },
+                          ),
+                        ),
+                        icon: const Icon(Icons.auto_awesome_rounded, size: 20),
+                        label: Text(l.upWhatsNew),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(

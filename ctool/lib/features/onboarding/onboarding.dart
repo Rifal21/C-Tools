@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/app_info.dart';
 import '../../core/motion.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
@@ -36,7 +37,8 @@ class _OnboardingState extends ConsumerState<Onboarding> {
     if (_asking) return;
     _asking = true;
     if (notify) await ref.read(engineProvider).askNotifications();
-    await ref.read(settingsProvider.notifier).set({'onboarded': '1'});
+    // Someone new has nothing to compare with, so the notes of this version are not shown to them.
+    await ref.read(settingsProvider.notifier).set({'onboarded': '1', 'notes_seen': appVersion});
   }
 
   void _next() => calm(context)

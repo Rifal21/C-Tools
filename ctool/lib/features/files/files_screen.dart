@@ -77,6 +77,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                               (null, l.filesAll),
                               (FileKind.pdf, l.filesPdf),
                               (FileKind.word, l.filesWord),
+                              (FileKind.sheet, l.filesExcel),
                               (FileKind.image, l.filesImage),
                               (FileKind.video, l.filesMedia),
                             ])

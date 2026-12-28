@@ -19,10 +19,10 @@ import '../pro/pro_screen.dart';
 const adLink = 'https://fkstudio.id/products?utm_source=ctool&utm_medium=app';
 
 /// How long the ad runs before the work may start.
-int adSeconds(Tool tool) => tool.id == 'doc.pdf_to_word' ? 30 : 20;
+int adSeconds(Tool tool) => alwaysHeavy(tool) ? 30 : 20;
 
 /// Tools that are Pro whatever the settings, so they say so on Home.
-bool alwaysHeavy(Tool tool) => tool.id == 'doc.pdf_to_word';
+bool alwaysHeavy(Tool tool) => tool.id == 'doc.pdf_to_word' || tool.id == 'doc.pdf_to_excel';
 
 /// Wears the PRO badge on Home: the heavy ones, and short links, which an ad cannot unlock.
 bool proTool(Tool tool) => alwaysHeavy(tool) || tool.id == 'util.shorten';

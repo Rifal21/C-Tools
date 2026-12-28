@@ -80,6 +80,12 @@ class GlyphPainter extends CustomPainter {
         _stamp(canvas, p);
       case GlyphKind.lock:
         _lock(canvas, p);
+      case GlyphKind.edit:
+        _edit(canvas, v);
+      case GlyphKind.cover:
+        _cover(canvas, v);
+      case GlyphKind.excel:
+        _excel(canvas, v);
       case GlyphKind.link:
         _link(canvas, v);
       case GlyphKind.word:
@@ -564,6 +570,62 @@ class GlyphPainter extends CustomPainter {
     c.drawRRect(body, _s(4.5));
     c.drawCircle(const Offset(64, 71), 4.5, _f(Hue.ink));
     c.drawLine(const Offset(64, 72), const Offset(64, 80), _s(4));
+  }
+
+  /// A form: a line gets written in, then a box gets its tick.
+  void _edit(Canvas c, double v) {
+    _sheet(c, const Rect.fromLTWH(18, 12, 60, 76), lines: 0);
+    final t = v == 0 || v == 1 ? 1.0 : (v / 0.8).clamp(0.0, 1.0);
+    c.drawLine(const Offset(28, 34), const Offset(68, 34), _s(3)..color = const Color(0xFFC3C9E2));
+    c.drawLine(const Offset(28, 34), Offset(28 + 36 * (t * 2).clamp(0.0, 1.0), 31), _s(4.5)..color = accent);
+    for (final y in [52.0, 68.0]) {
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(28, y, 11, 11), const Radius.circular(3)), _s(3.5));
+      c.drawLine(Offset(46, y + 5.5), const Offset(68, 0).translate(0, y + 5.5), _s(3)..color = const Color(0xFFC3C9E2));
+    }
+    final k = ((t - 0.5) * 2).clamp(0.0, 1.0);
+    if (k > 0) {
+      final a = const Offset(29, 57), b = const Offset(33, 62), d = const Offset(41, 49);
+      c.drawLine(a, Offset.lerp(a, b, (k * 2).clamp(0.0, 1.0))!, _s(4.5));
+      if (k > 0.5) c.drawLine(b, Offset.lerp(b, d, k * 2 - 1)!, _s(4.5));
+    }
+  }
+
+  /// A cover page: the title centred, the campus emblem popping into place under it.
+  void _cover(Canvas c, double v) {
+    _sheet(c, const Rect.fromLTWH(20, 10, 60, 80), lines: 0);
+    c.drawLine(const Offset(34, 24), const Offset(66, 24), _s(4.5));
+    c.drawLine(const Offset(39, 33), const Offset(61, 33), _s(3)..color = const Color(0xFFC3C9E2));
+    final t = v == 0 || v == 1 ? 1.0 : Curves.easeOutBack.transform((v / 0.7).clamp(0.0, 1.0));
+    if (t > 0) {
+      c.drawCircle(const Offset(50, 52), 10 * t, _f(accent));
+      c.drawCircle(const Offset(50, 52), 10 * t, _s(3.5));
+    }
+    for (final (i, w) in [28.0, 20.0].indexed) {
+      c.drawLine(Offset(50 - w / 2, 72 + i * 8.0), Offset(50 + w / 2, 72 + i * 8.0), _s(3.5));
+    }
+  }
+
+  /// A sheet slides out from behind a page and its cells fill in, one after another.
+  void _excel(Canvas c, double v) {
+    final t = v == 0 || v == 1 ? 1.0 : Curves.easeOutBack.transform((v / 0.5).clamp(0.0, 1.0));
+    final back = RRect.fromRectAndRadius(const Rect.fromLTWH(12, 10, 46, 60), const Radius.circular(9));
+    c.drawRRect(back, _f(Colors.white));
+    c.drawRRect(back, _s(4.5));
+    c.save();
+    c.translate(-16 * (1 - t), -10 * (1 - t));
+    final sheet = RRect.fromRectAndRadius(const Rect.fromLTWH(34, 26, 54, 64), const Radius.circular(9));
+    c.drawRRect(sheet, _f(Colors.white));
+    final w = v == 0 || v == 1 ? 1.0 : ((v - 0.3) / 0.5).clamp(0.0, 1.0);
+    for (var i = 0; i < 6; i++) {
+      if (w * 6 <= i) continue;
+      c.drawRect(Rect.fromLTWH(i.isEven ? 37 : 61, 40 + (i ~/ 2) * 16, 24, 16), _f(i < 2 ? accent : const Color(0xFFE3F7EA)));
+    }
+    c.drawLine(const Offset(61, 28), const Offset(61, 88), _s(3.5));
+    for (final y in [40.0, 56.0, 72.0]) {
+      c.drawLine(Offset(36, y), Offset(86, y), _s(3.5));
+    }
+    c.drawRRect(sheet, _s(4.5));
+    c.restore();
   }
 
   /// A long chain of links pulls together into a short one.

@@ -3,6 +3,31 @@
 Bagian paling atas dengan nomor versi yang sama dengan `ctool/pubspec.yaml` dipakai sebagai
 catatan rilis di GitHub.
 
+## 1.7.0
+
+**Isi & edit PDF** (tool baru)
+- Tulis teks di mana saja di halaman PDF, tambah tanggal, centang, silang, stabilo, atau tutup tulisan lama dengan kotak putih.
+- Geser dan perbesar tiap tanda langsung di halaman. Teks bisa diubah warna, tebal, dan jenis hurufnya.
+- PDF yang punya kolom isian (formulir) langsung dikenali: isi semua kolom dalam satu daftar, lalu kunci isiannya agar tidak berubah.
+- Semua diproses di HP, file tidak diunggah ke mana pun.
+
+**Surat & sampul** (tool baru)
+- Surat izin tidak masuk sekolah, kuliah, atau kerja, termasuk izin dari orang tua untuk anak.
+- Surat pernyataan dengan kotak meterai dan pilihan pernyataan yang sering diminta.
+- Surat kuasa, ditandatangani pemberi dan penerima kuasa.
+- Surat pengunduran diri yang sopan.
+- Halaman sampul makalah, laporan, proposal, skripsi, atau tugas, lengkap dengan logo kampus.
+- Data diri diambil dari isian surat lamaran, jadi tidak perlu mengetik ulang.
+
+**PDF ke Excel** (tool baru, Pro)
+- Tabel di PDF jadi file Excel, sel demi sel: tabel bergaris maupun tanpa garis seperti rekening koran.
+- Angka seperti Rp 1.250.000,00 jadi angka sungguhan yang bisa dijumlah. Nomor HP, NIK, dan nomor rekening tetap utuh.
+- Tabel yang bersambung ke halaman berikutnya disatukan, judul kolomnya tidak diulang. Bisa juga 1 sheet per halaman.
+- PDF hasil scan dibaca tulisannya dulu. Sampai 20 file sekaligus dengan Pro, atau tonton iklan untuk sekali pakai.
+
+**Lainnya**
+- Pemberitahuan versi baru sekarang menyebutkan apa saja yang baru, dan setelah update aplikasi menampilkan daftar perubahannya sekali.
+
 ## 1.6.1
 
 - Link pendek sekarang fitur Pro: sampai 100 link sehari dengan Pro. Tanpa Pro tetap bisa membuat 1 link per hari.

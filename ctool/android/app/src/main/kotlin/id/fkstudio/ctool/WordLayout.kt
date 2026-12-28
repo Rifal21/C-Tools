@@ -103,6 +103,12 @@ class WordLayout(private val pages: List<PageContent>) {
         val box = Box(xs.first(), ys.first(), xs.last(), ys.last())
     }
 
+    /** The ruled tables of a page, as the x and y of their lines; for PDF to Excel. */
+    fun tableGrids(page: PageContent): List<Pair<List<Double>, List<Double>>> = grids(page).map { it.xs to it.ys }
+
+    /** Letters gathered into lines, left to right; for PDF to Excel. */
+    fun textLines(glyphs: List<Glyph>): List<Line> = lines(glyphs)
+
     /** The usual distance between lines, by letter size in half points. */
     private val leadings = HashMap<Int, Double>()
 

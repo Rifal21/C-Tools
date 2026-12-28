@@ -83,6 +83,8 @@ class FlowController extends ChangeNotifier {
         options.addAll({'text': '', 'opacity': 0.5, 'size': 0.04, 'boxes': <List<double>>[]});
       case 'doc.sign_pdf':
         options['marks'] = <Map<String, Object?>>[];
+      case 'doc.edit_pdf':
+        options.addAll({'marks': <Map<String, Object?>>[], 'fields': <String, Object?>{}, 'flatten': true});
       case 'img.compress':
         options.addAll({
           'mode': 'target',
@@ -236,6 +238,8 @@ class FlowController extends ChangeNotifier {
         if ((options['text']! as String).trim().isEmpty && (options['boxes']! as List).isEmpty) return l.prNothing;
       case 'doc.sign_pdf':
         if ((options['marks']! as List).isEmpty) return l.sgNone;
+      case 'doc.edit_pdf':
+        if ((options['marks']! as List).isEmpty && (options['fields']! as Map).isEmpty) return l.edNone;
       case 'med.compress_video':
         if (options['mode'] == 'target' && ((options['target_mb'] as double?) ?? 0) <= 0) return l.targetInvalid;
       case 'img.resize':
@@ -261,6 +265,8 @@ class FlowController extends ChangeNotifier {
         : defaultOutputName(inputs: tool.source == ToolSource.guided ? const [] : names, tool: tool.title(l), now: _now());
     List<int> selected() => get<Set<int>>('selected').toList()..sort();
     switch (tool.id) {
+      case 'doc.pdf_to_excel':
+        out.addAll({'page_label': l.xlPage, 'sheet_name': l.xlSheet});
       case 'doc.split_pdf':
         if (options['mode'] == 'ranges') {
           out['ranges'] = [
@@ -359,6 +365,7 @@ class FlowController extends ChangeNotifier {
       'text',
       'boxes',
       'marks',
+      'fields',
       'corners',
       'cells',
       'start',
@@ -373,6 +380,7 @@ class FlowController extends ChangeNotifier {
           'ranges_text' || 'text' || 'password' || 'password2' || 'watermark' => '',
           'boxes' || 'corners' => <List<double>>[],
           'marks' => <Map<String, Object?>>[],
+          'fields' => <String, Object?>{},
           _ => null,
         };
       }

@@ -617,6 +617,129 @@ class EngineTest {
     }
 
     @Test
+    fun everydayLettersAndCoverPages() {
+        // Kept where adb can fetch them, to look at by eye.
+        val keep = File(context.filesDir, "papers-test").apply { deleteRecursively(); mkdirs() }
+        val sign = File(dir, "ttd.png").also { f ->
+            val b = Bitmap.createBitmap(300, 120, Bitmap.Config.ARGB_8888)
+            Canvas(b).drawLine(20f, 90f, 280f, 30f, Paint().apply { color = Color.BLUE; strokeWidth = 8f })
+            f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        val me = listOf(listOf("Nama", "Rina Wati"), listOf("NIK", "3278014507020003"), listOf("Alamat", "Jl. Mawar 1, Tasikmalaya"))
+        val (statement, _) = run("doc.letters", emptyList(), mapOf(
+            "kind_id" to "statement", "name" to "pernyataan", "title" to "SURAT PERNYATAAN", "date_bottom" to true,
+            "place_date" to "Tasikmalaya, 4 Januari 2027",
+            "blocks" to listOf("Saya yang bertanda tangan di bawah ini:", me, "Dengan ini menyatakan bahwa:",
+                mapOf("items" to listOf("Saya belum pernah menikah.", "Saya bersedia ditempatkan di seluruh wilayah kerja perusahaan, termasuk di luar pulau Jawa, selama masa kontrak berlangsung.")),
+                "Demikian surat pernyataan ini saya buat dengan sebenar-benarnya."),
+            "signers" to listOf(mapOf("role" to "Yang menyatakan,", "name" to "Rina Wati", "signature" to sign.path, "stamp" to true)),
+        ))
+        val st = text(statement.single())
+        assertTrue(st, listOf("SURAT PERNYATAAN", "1.", "2.", "belum pernah menikah", "METERAI", "Yang menyatakan", "Tasikmalaya, 4 Januari 2027").all { st.contains(it) })
+        assertTrue("the date sits above the signature", st.indexOf("Tasikmalaya, 4 Januari") > st.indexOf("Demikian"))
+
+        val (proxy, _) = run("doc.letters", emptyList(), mapOf(
+            "kind_id" to "proxy", "name" to "kuasa", "title" to "SURAT KUASA", "date_bottom" to true, "place_date" to "Tasikmalaya, 4 Januari 2027",
+            "blocks" to listOf("Yang bertanda tangan di bawah ini:", me, "Dengan ini memberikan kuasa kepada:", listOf(listOf("Nama", "Budi Santoso")), "Untuk mengambil ijazah atas nama saya."),
+            "signers" to listOf(mapOf("role" to "Penerima Kuasa,", "name" to "Budi Santoso"), mapOf("role" to "Pemberi Kuasa,", "name" to "Rina Wati", "signature" to sign.path, "stamp" to true)),
+        ))
+        val px = text(proxy.single())
+        assertTrue(px, listOf("SURAT KUASA", "Penerima Kuasa", "Pemberi Kuasa", "Budi Santoso", "METERAI").all { px.contains(it) })
+
+        val logo = File(dir, "logo.png").also { f ->
+            val b = Bitmap.createBitmap(500, 500, Bitmap.Config.ARGB_8888)
+            Canvas(b).drawCircle(250f, 250f, 240f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(20, 90, 200) })
+            f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        val (cover, _) = run("doc.letters", emptyList(), mapOf(
+            "kind_id" to "cover", "name" to "sampul", "kind" to "MAKALAH", "title" to "DAMPAK MEDIA SOSIAL TERHADAP POLA BELAJAR REMAJA DI KOTA TASIKMALAYA",
+            "note" to listOf("Disusun untuk memenuhi tugas mata kuliah Sosiologi", "Dosen Pengampu: Dr. Ani Rahmawati, M.Si."),
+            "by_label" to "Disusun oleh:", "by" to listOf("Rina Wati (2205010023)", "Budi Santoso (2205010031)", "Dimas Pratama (2205010044)"),
+            "logo" to logo.path, "foot" to listOf("PROGRAM STUDI INFORMATIKA", "FAKULTAS TEKNIK", "UNIVERSITAS PERJUANGAN", "TASIKMALAYA", "2027"),
+        ))
+        val cv = text(cover.single())
+        assertTrue(cv, listOf("MAKALAH", "DAMPAK MEDIA SOSIAL", "Dosen Pengampu", "Dimas Pratama", "FAKULTAS TEKNIK", "2027").all { cv.contains(it) })
+        assertEquals(1, pages(cover.single()))
+        PdfEngine.renderer(InputFile(cover.single().path, "sampul.pdf")).use { r ->
+            r.openPage(0).use { page ->
+                val b = Bitmap.createBitmap(page.width, page.height, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+                page.render(b, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                // The logo is drawn in the middle of the page.
+                val blue = (0 until b.height).count { y -> b.getPixel(b.width * 311 / 595, y).let { Color.blue(it) > 150 && Color.red(it) < 80 } }
+                assertTrue("logo: $blue", blue > b.height / 12)
+            }
+        }
+        for (f in statement + proxy + cover) f.copyTo(File(keep, f.name), overwrite = true)
+    }
+
+    @Test
+    fun pdfToExcelReadsRuledAndUnruledTables() {
+        assertEquals(1250000.5 to 2, XlsxWriter.number("Rp 1.250.000,50"))
+        assertEquals(-1250.0 to 1, XlsxWriter.number("(1,250)"))
+        assertEquals(12.0 to 0, XlsxWriter.number("12"))
+        assertEquals(12.5 to 0, XlsxWriter.number("12,5"))
+        for (text in listOf("081234567890", "3278014507020003", "10.30", "04/01/2027", "Buku", "1.2.3")) assertEquals(text, null, XlsxWriter.number(text))
+        assertEquals("AA", XlsxWriter.columnName(26))
+
+        val f = File(dir, "laporan.pdf")
+        PDDocument().use { doc ->
+            fun text(c: PDPageContentStream, x: Float, y: Float, s: String, size: Float = 10f, bold: Boolean = false) {
+                c.beginText(); c.setFont(if (bold) PDType1Font.HELVETICA_BOLD else PDType1Font.HELVETICA, size); c.newLineAtOffset(x, y); c.showText(s); c.endText()
+            }
+            fun ruled(c: PDPageContentStream, top: Float, rows: List<List<String>>) {
+                val xs = listOf(60f, 100f, 280f, 360f, 480f)
+                val h = 20f
+                for (i in 0..rows.size) { c.moveTo(xs.first(), top - i * h); c.lineTo(xs.last(), top - i * h) }
+                for (x in xs) { c.moveTo(x, top); c.lineTo(x, top - rows.size * h) }
+                c.setLineWidth(0.8f); c.stroke()
+                rows.forEachIndexed { r, row -> row.forEachIndexed { i, s -> text(c, xs[i] + 4, top - r * h - 14, s, bold = r == 0) } }
+            }
+            val head = listOf("No", "Barang", "Jumlah", "Harga")
+            PDPage(PDRectangle.A4).also { doc.addPage(it) }.let { page ->
+                PDPageContentStream(doc, page).use { c ->
+                    text(c, 60f, 780f, "Laporan Penjualan Desember 2026", 16f, true)
+                    ruled(c, 750f, listOf(head, listOf("1", "Buku tulis", "12", "Rp 1.250.000"), listOf("2", "Pensil 2B", "40", "Rp 80.000")))
+                    text(c, 60f, 640f, "Rekap per kota", 12f, true)
+                    for ((i, row) in listOf(listOf("Kota", "Transaksi", "Total"), listOf("Bandung", "12", "1.250.000,50"), listOf("Tasikmalaya", "7", "820.000")).withIndex()) {
+                        val y = 615f - i * 16
+                        text(c, 60f, y, row[0]); text(c, 220f, y, row[1]); text(c, 340f, y, row[2])
+                    }
+                    text(c, 60f, 540f, "Kontak: 081234567890")
+                }
+            }
+            PDPage(PDRectangle.A4).also { doc.addPage(it) }.let { page ->
+                PDPageContentStream(doc, page).use { c -> ruled(c, 780f, listOf(head, listOf("3", "Penghapus", "25", "Rp 50.000"))) }
+            }
+            doc.save(f)
+        }
+        fun cells(xlsx: File, sheet: Int = 1): Map<String, String> = java.util.zip.ZipFile(xlsx).use { z ->
+            val x = z.getInputStream(z.getEntry("xl/worksheets/sheet$sheet.xml")).reader().readText()
+            Regex("""<c r="([A-Z]+\d+)"[^>]*>(?:<v>([^<]*)</v>|<is><t[^>]*>([^<]*)</t></is>)</c>""").findAll(x).associate { m ->
+                m.groupValues[1] to (m.groupValues[2].ifEmpty { "'" + m.groupValues[3] })
+            }
+        }
+        val (one, _) = run("doc.pdf_to_excel", listOf(f), mapOf("sheets" to "one"))
+        val c = cells(one.single())
+        Log.i("CToolBench", "excel: $c")
+        assertEquals("'Laporan Penjualan Desember 2026", c["A1"])
+        assertEquals(listOf("'No", "'Barang", "'Jumlah", "'Harga"), listOf("A2", "B2", "C2", "D2").map { c[it] })
+        assertEquals(listOf("1", "'Buku tulis", "12", "1250000"), listOf("A3", "B3", "C3", "D3").map { c[it] })
+        val bandung = c.entries.single { it.value == "'Bandung" }.key.drop(1)
+        assertEquals(listOf("12", "1250000.5"), listOf("B$bandung", "C$bandung").map { c[it] })
+        assertTrue("the phone stays text: $c", c.values.any { it.startsWith("'") && it.contains("081234567890") })
+        assertEquals("the heading of page 2 is not repeated", 1, c.values.count { it == "'Barang" })
+        assertTrue("page 2 follows on", c.values.contains("'Penghapus"))
+
+        val (pages, _) = run("doc.pdf_to_excel", listOf(f), mapOf("sheets" to "pages", "page_label" to "Halaman"))
+        val wb = java.util.zip.ZipFile(pages.single()).use { z -> z.getInputStream(z.getEntry("xl/workbook.xml")).reader().readText() }
+        assertTrue(wb, wb.contains("Halaman 1") && wb.contains("Halaman 2"))
+        assertEquals("'Barang", cells(pages.single(), 2)["B1"])
+        val keep = File(context.filesDir, "papers-test").apply { mkdirs() }
+        one.single().copyTo(File(keep, "laporan.xlsx"), overwrite = true)
+        assertEquals("E_NO_TEXT", code { run("doc.pdf_to_excel", listOf(File(dir, "kosong.pdf").also { e -> PDDocument().use { it.addPage(PDPage()); it.save(e) } })) })
+    }
+
+    @Test
     fun cardIsStraightenedToRealSize() {
         // A red card with a blue left edge, lying askew on a grey table.
         val b = Bitmap.createBitmap(2000, 1500, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GRAY) }
@@ -733,5 +856,44 @@ class EngineTest {
         assertEquals(3, photos.size)
         assertTrue(photos.all { it.length() <= 60 * 1024 })
         assertTrue(code { run("doc.compress_pdf", listOf(broken, broken), mapOf("mode" to "medium")) } != "none")
+    }
+
+    @Test
+    fun editsPdfsAndFillsTheirForms() {
+        // A small form like the ones offices hand out: a text field and a box to tick.
+        val form = File(dir, "formulir.pdf")
+        PDDocument().use { doc ->
+            val page = com.tom_roush.pdfbox.pdmodel.PDPage(PDRectangle.A4)
+            doc.addPage(page)
+            val acro = com.tom_roush.pdfbox.pdmodel.interactive.form.PDAcroForm(doc)
+            doc.documentCatalog.acroForm = acro
+            val resources = com.tom_roush.pdfbox.pdmodel.PDResources()
+            resources.put(com.tom_roush.pdfbox.cos.COSName.getPDFName("Helv"), com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA)
+            acro.defaultResources = resources
+            acro.defaultAppearance = "/Helv 0 Tf 0 g"
+            val name = com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField(acro).apply { partialName = "nama"; alternateFieldName = "Nama lengkap" }
+            name.widgets.first().apply { rectangle = PDRectangle(60f, 700f, 300f, 24f); this.page = page }
+            page.annotations.add(name.widgets.first())
+            acro.fields.add(name)
+            doc.save(form)
+        }
+        val fields = EditEngine.fields(InputFile(form.path, form.name), dir)
+        assertEquals(listOf("nama"), fields.map { it["name"] })
+        assertEquals("Nama lengkap", fields.single()["label"])
+
+        val (out, extra) = run("doc.edit_pdf", listOf(form), mapOf(
+            "name" to "isi", "flatten" to true, "fields" to mapOf("nama" to "Rani Putri"),
+            "marks" to listOf(
+                mapOf("kind" to "text", "page" to 1, "x" to 0.1, "y" to 0.3, "size" to 0.022, "text" to "Tasikmalaya, 28 Desember 2026 😀", "color" to 0x0B3FA8),
+                mapOf("kind" to "check", "page" to 1, "x" to 0.5, "y" to 0.5, "w" to 0.04),
+                mapOf("kind" to "cover", "page" to 1, "x" to 0.1, "y" to 0.6, "w" to 0.3, "h" to 0.03),
+                mapOf("kind" to "highlight", "page" to 1, "x" to 0.1, "y" to 0.7, "w" to 0.3, "h" to 0.02),
+            ),
+        ))
+        val t = text(out.single())
+        assertTrue(t, t.contains("Tasikmalaya, 28 Desember 2026") && t.contains("Rani Putri"))
+        assertEquals(0, extra["unfilled"])
+        // Locked: the field is gone and its answer is part of the page.
+        PDDocument.load(out.single()).use { assertTrue(it.documentCatalog.acroForm?.fields.isNullOrEmpty()) }
     }
 }

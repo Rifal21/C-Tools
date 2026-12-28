@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../l10n/app_localizations.dart';
 
-enum FileKind { pdf, image, video, audio, text, word }
+enum FileKind { pdf, image, video, audio, text, word, sheet }
 
 enum ToolCategory { career, document, image, media, utility }
 
@@ -39,6 +39,9 @@ enum GlyphKind {
   ocr,
   word,
   link,
+  edit,
+  cover,
+  excel,
   collage,
   trim,
 }

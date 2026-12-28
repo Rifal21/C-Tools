@@ -161,7 +161,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
   }
 
   void _view(OutputFile f) {
-    if (const {FileKind.video, FileKind.audio, FileKind.text, FileKind.word}.contains(f.kind)) {
+    if (const {FileKind.video, FileKind.audio, FileKind.text, FileKind.word, FileKind.sheet}.contains(f.kind)) {
       ref.read(engineProvider).openWith(f.path);
       return;
     }
@@ -216,6 +216,7 @@ class _ResultViewState extends ConsumerState<ResultView> with SingleTickerProvid
                         (_flag('reduced'), l.reduced),
                         (_flag('certificate_broken'), l.certBroken),
                         (_flag('scanned'), l.wordScanned),
+                        ((widget.extra['unfilled'] as num? ?? 0) > 0, l.edUnfilled),
                       ])
                         if (on) Padding(padding: const EdgeInsets.only(bottom: 12), child: Notice(text)),
                       if (widget.extra['failed'] case final List<Object?> names when names.isNotEmpty)

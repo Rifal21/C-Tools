@@ -3,8 +3,10 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:ctool/app.dart';
+import 'package:ctool/core/app_info.dart';
 import 'package:ctool/core/flags.dart';
 import 'package:ctool/core/store.dart';
+import 'package:ctool/core/motion.dart';
 import 'package:ctool/core/pro.dart';
 import 'package:ctool/core/update.dart';
 import 'package:ctool/registry/tools.dart';
@@ -13,7 +15,9 @@ import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/result_view.dart';
 import 'package:ctool/features/feedback/feedback_screen.dart';
 import 'package:ctool/features/home/intro.dart';
+import 'package:ctool/features/home/whats_new.dart';
 import 'package:ctool/features/settings/settings_screen.dart';
+import 'package:ctool/features/letter/letter_screen.dart' show FormInput;
 import 'package:ctool/features/letter/look_card.dart';
 import 'package:ctool/features/links/shorten_screen.dart';
 import 'package:ctool/core/links.dart';
@@ -78,7 +82,13 @@ void main() {
       late FakeEngine engine;
       late FakeShop shop;
 
-      Future<void> open(WidgetTester tester, {bool onboarded = true, String recent = '', Map<String, String> extra = const {}, bool intro = false}) async {
+      Future<void> open(
+        WidgetTester tester, {
+        bool onboarded = true,
+        String recent = '',
+        Map<String, String> extra = const {},
+        bool intro = false,
+      }) async {
         tester.view.physicalSize = size * 2;
         tester.view.devicePixelRatio = 2;
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -93,7 +103,7 @@ void main() {
               proShopProvider.overrideWithValue(shop),
               flagsProvider.overrideWithValue(const Flags(pro: true, ads: true, feedback: true)),
               settingsProvider.overrideWith(
-                () => _Settings({if (onboarded) 'onboarded': '1', 'theme': theme, 'locale': locale, 'recent': recent, ...extra}),
+                () => _Settings({if (onboarded) 'onboarded': '1', 'notes_seen': appVersion, 'theme': theme, 'locale': locale, 'recent': recent, ...extra}),
               ),
               historyProvider.overrideWith(_History.new),
               favoritesProvider.overrideWith(_Favorites.new),
@@ -139,7 +149,13 @@ void main() {
 
       testWidgets('opening', (tester) async {
         await open(tester, intro: true);
-        for (final (ms, name) in [(16, '00-intro-a'), (300, '00-intro-b'), (300, '00-intro-c'), (330, '00-intro-d'), (200, '00-intro-e')]) {
+        for (final (ms, name) in [
+          (16, '00-intro-a'),
+          (300, '00-intro-b'),
+          (300, '00-intro-c'),
+          (330, '00-intro-d'),
+          (200, '00-intro-e'),
+        ]) {
           await tester.pump(Duration(milliseconds: ms));
           await shot(tester, name);
         }
@@ -298,9 +314,19 @@ void main() {
         ProviderScope.containerOf(home).read(updateProvider.notifier).state = const Release(
           version: '1.3.0',
           url: 'https://github.com/',
+          notes: '**PDF ke Excel** (tool baru)\n- Tabel jadi Excel.\n\n**Surat & sampul**\n- Surat izin.\n\n## Cara memasang\n- arm64',
         );
         await tester.pumpAndSettle();
         await shot(tester, '60-update');
+        // The card names what is new; the full list opens with the download button under it.
+        expect(find.textContaining('PDF ke Excel · Surat & sampul'), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.auto_awesome_rounded));
+        await tester.pumpAndSettle();
+        expect(find.text('Tabel jadi Excel.'), findsOneWidget);
+        expect(find.text('arm64'), findsNothing);
+        await shot(tester, '60b-update-notes');
+        Navigator.of(tester.element(find.byType(NotesList))).pop();
+        await tester.pumpAndSettle();
         await openTool(tester, 'job.application');
         await shot(tester, '61-application');
         engine.picks = [pdf('Surat Lamaran.pdf', 1)];
@@ -382,7 +408,9 @@ void main() {
         // Pro goes straight to work.
         await tester.pumpWidget(const SizedBox());
         await open(tester);
-        await ProviderScope.containerOf(tester.element(find.byType(ListView).first)).read(proProvider.notifier).restore('a@b.co', 'x');
+        await ProviderScope.containerOf(
+          tester.element(find.byType(ListView).first),
+        ).read(proProvider.notifier).restore('a@b.co', 'x');
         await openTool(tester, 'doc.pdf_to_word');
         engine.picks = [pdf('skripsi.pdf', 40)];
         await tapFirst(tester, find.byType(BigButton));
@@ -398,7 +426,9 @@ void main() {
 
       testWidgets('several files at once, and looks for CVs', (tester) async {
         await open(tester);
-        engine.outputs = [for (final n in ['a', 'b']) OutputFile(path: '/out/x/${n}_hasil.pdf', name: '${n}_hasil.pdf', size: 90000)];
+        engine.outputs = [
+          for (final n in ['a', 'b']) OutputFile(path: '/out/x/${n}_hasil.pdf', name: '${n}_hasil.pdf', size: 90000),
+        ];
         engine.extra = {
           'failed': ['rusak.pdf'],
         };
@@ -503,7 +533,10 @@ void main() {
         await tapFirst(tester, find.byType(BigButton).last);
         await tester.pumpAndSettle();
         final body = shop.asked.singleWhere((a) => a.path == '/feedback').body!;
-        expect([body['rating'], body['kind'], body.containsKey('device_name'), body.containsKey('email')], [2, 'problem', false, false]);
+        expect(
+          [body['rating'], body['kind'], body.containsKey('device_name'), body.containsKey('email')],
+          [2, 'problem', false, false],
+        );
         expect(find.byType(FeedbackScreen), findsNothing);
       });
 
@@ -592,6 +625,144 @@ void main() {
         expect(shop.asked.singleWhere((a) => a.path == '/links').body!['license'], 'asli');
         // Pro never sees the unlock button, whatever the count.
         expect(find.byIcon(Icons.bolt_rounded), findsNothing);
+      });
+
+      testWidgets('fill and edit a PDF', (tester) async {
+        await open(tester);
+        engine.fields = [
+          {'name': 'nama', 'label': 'Nama lengkap', 'type': 'text', 'value': '', 'page': 1},
+          {'name': 'setuju', 'label': 'Saya menyetujui pernyataan ini', 'type': 'check', 'value': false, 'page': 1},
+          {
+            'name': 'kelamin',
+            'label': 'Jenis kelamin',
+            'type': 'choice',
+            'value': null,
+            'options': ['Laki-laki', 'Perempuan'],
+            'page': 2,
+          },
+        ];
+        await openTool(tester, 'doc.edit_pdf');
+        engine.picks = [pdf('Formulir Pendaftaran.pdf', 2)];
+        await tapFirst(tester, find.byType(BigButton));
+        await tester.pumpAndSettle();
+        // Nothing to save yet.
+        expect(tester.widget<BigButton>(find.byType(BigButton).last).onTap, isNull);
+
+        // Text, typed in a dialog, and a tick.
+        await tester.tap(find.byIcon(Icons.title_rounded));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).last, 'Rani Putri Lestari');
+        await tester.tap(find.byType(FilledButton));
+        await tester.pumpAndSettle();
+        // While text is chosen, its look replaces the tools; done brings them back.
+        await shot(tester, '87-edit-text');
+        await tester.tap(find.byIcon(Icons.check_circle_rounded));
+        await tester.pumpAndSettle();
+        final tick = find.ancestor(of: find.byIcon(Icons.check_rounded), matching: find.byType(Squish)).last;
+        await tester.ensureVisible(tick);
+        await tester.pumpAndSettle();
+        await tester.tap(tick);
+        await tester.pumpAndSettle();
+        await shot(tester, '88-edit');
+
+        // The PDF's own fields, as a form.
+        await tester.tap(find.byIcon(Icons.edit_note_rounded));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextFormField).first, 'Rani Putri Lestari');
+        await tester.tap(find.byType(Checkbox));
+        await tester.pumpAndSettle();
+        await shot(tester, '89-edit-form');
+        await tester.scrollUntilVisible(find.text('Perempuan'), 200, scrollable: find.byType(Scrollable).last);
+        await tester.tap(find.text('Perempuan'));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.byType(BigButton).last, 200, scrollable: find.byType(Scrollable).last);
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+
+        await tapFirst(tester, find.byType(BigButton).last);
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        final options = engine.lastOptions!;
+        final marks = (options['marks']! as List).cast<Map<String, Object?>>();
+        expect([for (final m in marks) m['kind']], ['text', 'check']);
+        expect(marks.first['text'], 'Rani Putri Lestari');
+        expect(options['fields'], {'nama': 'Rani Putri Lestari', 'setuju': true, 'kelamin': 'Perempuan'});
+        expect(options['flatten'], true);
+      });
+
+      testWidgets('after an update, what is new shows once', (tester) async {
+        await open(tester, extra: {'notes_seen': '1.6.1'});
+        // The changelog is read from the app's own files, which is real work outside the test clock.
+        for (var i = 0; i < 20 && find.byType(NotesList).evaluate().isEmpty; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+          await tester.pumpAndSettle();
+        }
+        expect(find.byType(NotesList), findsOneWidget);
+        expect(find.textContaining(appVersion), findsWidgets);
+        await shot(tester, '97-whats-new');
+        await tester.tap(find.byType(BigButton).last);
+        await tester.pumpAndSettle();
+        expect(find.byType(NotesList), findsNothing);
+      });
+
+      testWidgets('letters and a cover page', (tester) async {
+        await open(tester, extra: {'letter_profile': '{"name":"Rani Putri Lestari","city":"Tasikmalaya"}'});
+        await openTool(tester, 'doc.letters');
+        final list = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first;
+        await shot(tester, '93-papers');
+        Future<void> make() async {
+          await tapFirst(tester, find.byType(BigButton).last);
+          await tester.pump(const Duration(seconds: 3));
+          await tester.pumpAndSettle();
+          expect(find.byType(ResultView), findsOneWidget);
+          tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          await tester.pumpAndSettle();
+        }
+
+        // A statement: the name comes from the application form, and one quick line is enough.
+        await tester.tap(find.byType(Choice).at(1));
+        await tester.pumpAndSettle();
+        expect(tester.widget<BigButton>(find.byType(BigButton).last).onTap, isNull);
+        final married = find.text('belum pernah menikah');
+        await tester.scrollUntilVisible(married, 200, scrollable: list);
+        await tester.pumpAndSettle();
+        await tester.tap(married);
+        await tester.pumpAndSettle();
+        await shot(tester, '94-statement');
+        await make();
+        var o = engine.lastOptions!;
+        expect(
+          [o['kind_id'], o['title'], (o['blocks']! as List)[3]],
+          ['statement', 'SURAT PERNYATAAN', 'Saya belum pernah menikah.'],
+        );
+        expect(((o['signers']! as List).single as Map)['name'], 'Rani Putri Lestari');
+
+        // A cover page needs a title and who wrote it.
+        await tester.fling(list, const Offset(0, 3000), 3000);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(Choice).at(4));
+        await tester.pumpAndSettle();
+        Future<void> type(String key, String text) async {
+          final field = find.byWidgetPredicate((w) => w is FormInput && w.key == ValueKey(key));
+          await tester.scrollUntilVisible(field, 200, scrollable: list);
+          await tester.enterText(find.descendant(of: field, matching: find.byType(TextField)), text);
+        }
+
+        await type('cv_title', 'Dampak media sosial');
+        await type('cv_by', 'Rani (2205010023)');
+        await tester.pumpAndSettle();
+        await shot(tester, '95-cover');
+        await make();
+        o = engine.lastOptions!;
+        expect(
+          [o['kind_id'], o['kind'], o['title'], o['by']],
+          [
+            'cover',
+            'MAKALAH',
+            'DAMPAK MEDIA SOSIAL',
+            ['Rani (2205010023)'],
+          ],
+        );
       });
 
       testWidgets('Pro: offer, pay, wait and own', (tester) async {

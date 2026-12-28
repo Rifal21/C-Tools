@@ -1308,6 +1308,9 @@ class L10nId extends L10n {
   String get ppBackdrop => 'Latar';
 
   @override
+  String get srMake => 'Buat PDF';
+
+  @override
   String get ppMake => 'Yang dibuat';
 
   @override
@@ -2043,7 +2046,7 @@ class L10nId extends L10n {
   String get proNoAdsHint => 'Semua tool langsung jalan, tidak perlu menunggu.';
 
   @override
-  String get proWord => 'PDF ke Word';
+  String get proWord => 'PDF ke Word & Excel';
 
   @override
   String get proWordHint => 'Ubah sebanyak yang kamu perlu, tanpa iklan.';
@@ -2527,4 +2530,355 @@ class L10nId extends L10n {
 
   @override
   String get proLinksHint => 'Sampai 100 link sehari. Tanpa Pro hanya 1.';
+
+  @override
+  String get toolEdit => 'Isi & edit PDF';
+
+  @override
+  String get toolEditTag =>
+      'Tulis, centang, beri tanggal, atau isi formulir PDF langsung di HP.';
+
+  @override
+  String get toolEditBusy => 'Menulis di PDF';
+
+  @override
+  String get toolEditDo => 'Simpan PDF';
+
+  @override
+  String get edText => 'Teks';
+
+  @override
+  String get edTextHint => 'Ketik di sini';
+
+  @override
+  String get edPut => 'Taruh';
+
+  @override
+  String get edDate => 'Tanggal';
+
+  @override
+  String get edCheck => 'Centang';
+
+  @override
+  String get edCross => 'Silang';
+
+  @override
+  String get edCover => 'Tutup';
+
+  @override
+  String get edHighlight => 'Stabilo';
+
+  @override
+  String get edEdit => 'Ubah teks';
+
+  @override
+  String get edBold => 'Tebal';
+
+  @override
+  String get edSans => 'Biasa';
+
+  @override
+  String get edSerif => 'Formal';
+
+  @override
+  String get edNote =>
+      'Ketuk alat di bawah, lalu geser ke tempatnya. Tarik titik biru untuk mengubah ukuran. Tutup = kotak putih untuk menutupi tulisan lama.';
+
+  @override
+  String get edNone => 'Tambahkan tulisan, tanda, atau isi formulirnya dulu.';
+
+  @override
+  String edFormFound(int count) {
+    return 'PDF ini punya $count kolom isian.';
+  }
+
+  @override
+  String get edFormFill => 'Isi formulir';
+
+  @override
+  String edFormFilled(int count) {
+    return '$count kolom terisi';
+  }
+
+  @override
+  String get edFormTitle => 'Isi formulir';
+
+  @override
+  String edFormPage(int page) {
+    return 'Halaman $page';
+  }
+
+  @override
+  String get edFormDone => 'Selesai';
+
+  @override
+  String get edFlatten => 'Kunci isian';
+
+  @override
+  String get edFlattenHint =>
+      'Isian jadi bagian halaman, sama di semua aplikasi PDF dan tidak terubah tanpa sengaja.';
+
+  @override
+  String get edUnfilled =>
+      'Ada kolom formulir yang menolak isiannya. Periksa lagi hasilnya.';
+
+  @override
+  String get toolPapers => 'Surat & sampul';
+
+  @override
+  String get toolPapersTag => 'Izin, pernyataan, kuasa, resign, sampul makalah';
+
+  @override
+  String get toolPapersBusy => 'Menyusun dokumen';
+
+  @override
+  String get srLeave => 'Surat izin';
+
+  @override
+  String get srStatement => 'Pernyataan';
+
+  @override
+  String get srProxy => 'Surat kuasa';
+
+  @override
+  String get srResign => 'Pengunduran diri';
+
+  @override
+  String get srCover => 'Sampul';
+
+  @override
+  String get srLeaveHint => 'Izin tidak masuk sekolah, kuliah, atau kerja.';
+
+  @override
+  String get srStatementHint =>
+      'Pernyataan bermeterai untuk melamar kerja, beasiswa, dan lainnya.';
+
+  @override
+  String get srProxyHint => 'Minta orang lain mengurus sesuatu atas namamu.';
+
+  @override
+  String get srResignHint => 'Mengundurkan diri dari pekerjaan dengan sopan.';
+
+  @override
+  String get srCoverHint =>
+      'Halaman depan makalah, laporan, proposal, atau skripsi.';
+
+  @override
+  String get srIndonesian => 'Isi dokumen ditulis dalam bahasa Indonesia.';
+
+  @override
+  String get srNik => 'NIK (nomor KTP)';
+
+  @override
+  String get srLvWho => 'Yang izin';
+
+  @override
+  String get srLvSelf => 'Saya sendiri';
+
+  @override
+  String get srLvChild => 'Anak saya';
+
+  @override
+  String get srLvChildName => 'Nama anak';
+
+  @override
+  String get srLvClass => 'Kelas / jabatan';
+
+  @override
+  String get srLvTo => 'Ditujukan kepada';
+
+  @override
+  String get srLvToHint => 'Wali kelas XI IPA 2, atau Bapak/Ibu HRD';
+
+  @override
+  String get srLvPlace => 'Nama sekolah / kampus / kantor';
+
+  @override
+  String get srLvReason => 'Alasan';
+
+  @override
+  String get srLvSick => 'Sakit';
+
+  @override
+  String get srLvFamily => 'Keperluan keluarga';
+
+  @override
+  String get srLvOther => 'Lainnya';
+
+  @override
+  String get srLvOtherHint => 'Tuliskan alasannya';
+
+  @override
+  String get srLvStart => 'Mulai tanggal';
+
+  @override
+  String get srLvDays => 'Lama izin';
+
+  @override
+  String get srStLines => 'Isi pernyataan';
+
+  @override
+  String get srStLinesHint => 'Satu pernyataan per baris';
+
+  @override
+  String get srStQuick => 'Tambah cepat';
+
+  @override
+  String get srStamp => 'Kotak meterai';
+
+  @override
+  String get srStampHint =>
+      'Tempel meterai 10.000 di kotak itu, lalu tanda tangan di atasnya.';
+
+  @override
+  String get srPxWho => 'Penerima kuasa';
+
+  @override
+  String get srPxFor => 'Keperluan';
+
+  @override
+  String get srPxForHint =>
+      'Mengambil ijazah atas nama saya di SMA Negeri 1 Tasikmalaya';
+
+  @override
+  String get srRsCompany => 'Nama perusahaan';
+
+  @override
+  String get srRsCity => 'Kota perusahaan';
+
+  @override
+  String get srRsPosition => 'Jabatan';
+
+  @override
+  String get srRsLast => 'Hari kerja terakhir';
+
+  @override
+  String get srRsReason => 'Alasan (boleh kosong)';
+
+  @override
+  String get srPickDate => 'Pilih tanggal';
+
+  @override
+  String get srCvKind => 'Jenis';
+
+  @override
+  String get srMakalah => 'Makalah';
+
+  @override
+  String get srLaporan => 'Laporan';
+
+  @override
+  String get srProposal => 'Proposal';
+
+  @override
+  String get srSkripsi => 'Skripsi';
+
+  @override
+  String get srTugas => 'Tugas';
+
+  @override
+  String get srCvContent => 'Isi sampul';
+
+  @override
+  String get srCvTitle => 'Judul';
+
+  @override
+  String get srCvCourse => 'Mata kuliah';
+
+  @override
+  String get srCvLecturer => 'Dosen pengampu / pembimbing';
+
+  @override
+  String get srCvNote => 'Keterangan di bawah judul (boleh kosong)';
+
+  @override
+  String get srCvBy => 'Disusun oleh';
+
+  @override
+  String get srCvByHint =>
+      'Satu orang per baris, misalnya Rani Putri (2205010023)';
+
+  @override
+  String get srCvCampus => 'Kampus';
+
+  @override
+  String get srCvLogo => 'Logo';
+
+  @override
+  String get srCvLogoAdd => 'Pilih logo';
+
+  @override
+  String get srCvLogoRemove => 'Hapus logo';
+
+  @override
+  String get srCvProdi => 'Program studi';
+
+  @override
+  String get srCvFaculty => 'Fakultas';
+
+  @override
+  String get srCvSchool => 'Nama kampus / sekolah';
+
+  @override
+  String get srCvCity => 'Kota';
+
+  @override
+  String get srCvYear => 'Tahun';
+
+  @override
+  String srDays(int count) {
+    return '$count hari';
+  }
+
+  @override
+  String get toolExcel => 'PDF ke Excel';
+
+  @override
+  String get toolExcelTag =>
+      'Ambil tabel dari PDF jadi file Excel yang angkanya bisa dihitung.';
+
+  @override
+  String get toolExcelDo => 'Ubah ke Excel';
+
+  @override
+  String get toolExcelBusy => 'Menyusun tabel Excel';
+
+  @override
+  String get xlSheets => 'Susunan sheet';
+
+  @override
+  String get xlOne => 'Semua dalam 1 sheet';
+
+  @override
+  String get xlPages => '1 sheet per halaman';
+
+  @override
+  String get xlPage => 'Halaman';
+
+  @override
+  String get xlSheet => 'Tabel';
+
+  @override
+  String get filesExcel => 'Excel';
+
+  @override
+  String get upWhatsNew => 'Lihat yang baru';
+
+  @override
+  String get newOk => 'Oke, mengerti';
+
+  @override
+  String upNew(String names) {
+    return 'Baru: $names';
+  }
+
+  @override
+  String upNotesTitle(String version) {
+    return 'Isi versi $version';
+  }
+
+  @override
+  String newTitle(String version) {
+    return 'Yang baru di versi $version';
+  }
 }

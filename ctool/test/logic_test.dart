@@ -8,6 +8,7 @@ import 'package:ctool/core/flags.dart';
 import 'package:ctool/core/format.dart';
 import 'package:ctool/core/store.dart';
 import 'package:ctool/core/theme.dart';
+import 'package:ctool/features/ads/ad_screen.dart';
 import 'package:ctool/features/flow/flow_controller.dart';
 import 'package:ctool/l10n/app_localizations.dart';
 import 'package:ctool/registry/tool.dart';
@@ -46,9 +47,16 @@ void main() {
   });
 
   group('registry', () {
+    test('PDF to Excel is Pro like PDF to Word, with the longer ad, and makes .xlsx files', () {
+      final excel = toolById('doc.pdf_to_excel')!;
+      expect([alwaysHeavy(excel), proTool(excel), adSeconds(excel)], [true, true, 30]);
+      expect(adSeconds(toolById('doc.compress_pdf')!), 20);
+      expect(const OutputFile(path: '/x/laporan.xlsx', name: 'laporan.xlsx', size: 1).kind, FileKind.sheet);
+    });
+
     test('covers every planned tool and every chain leads somewhere that fits', () {
-      expect(allTools.length, 27);
-      expect(allTools.map((t) => t.id).toSet().length, 27);
+      expect(allTools.length, 30);
+      expect(allTools.map((t) => t.id).toSet().length, 30);
       for (final t in allTools) {
         expect(t.title(id), isNotEmpty);
         for (final next in t.chainTo) {

@@ -11,6 +11,7 @@ import '../../widgets/glyph.dart';
 import '../ads/ad_screen.dart';
 import '../flow/flow_screen.dart';
 import '../letter/letter_screen.dart';
+import '../letter/papers_screen.dart';
 import '../links/shorten_screen.dart';
 import '../qr/qr_screen.dart';
 
@@ -21,6 +22,7 @@ void openTool(BuildContext context, Tool tool, {required String entry, double ra
       'util.qr' => QrScreen(entry: entry),
       'util.shorten' => ShortenScreen(entry: entry),
       'job.letter' => LetterScreen(entry: entry),
+      'doc.letters' => PapersScreen(entry: entry),
       _ => FlowScreen(tool: tool, entry: entry),
     },
     from: globalRect(context),

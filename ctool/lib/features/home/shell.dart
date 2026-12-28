@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/app_info.dart';
 import '../../core/engine.dart';
 import '../../core/motion.dart';
 import '../../core/pro.dart';
+import '../../core/release_notes.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../../core/update.dart';
@@ -18,6 +20,7 @@ import '../flow/flow_screen.dart';
 import '../settings/settings_screen.dart';
 import 'home_screen.dart';
 import 'shared_sheet.dart';
+import 'whats_new.dart';
 
 /// The three tabs from PRD 6.2, plus everything that can arrive from outside the app.
 class Shell extends ConsumerStatefulWidget {
@@ -37,6 +40,24 @@ class _ShellState extends ConsumerState<Shell> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
+  /// Once after an update: what this version brings, from the changelog that ships inside the app.
+  Future<void> _whatsNew() async {
+    final settings = ref.read(settingsProvider.notifier);
+    if (ref.read(settingsProvider).values['notes_seen'] == appVersion) return;
+    await settings.set({'notes_seen': appVersion});
+    final String markdown;
+    try {
+      // Read once per version, so there is nothing to keep in memory afterwards.
+      markdown = await rootBundle.loadString('assets/CHANGELOG.md', cache: false);
+    } on Object catch (_) {
+      return;
+    }
+    final notes = releaseNotes(markdown, version: appVersion);
+    if (notes.isEmpty || !mounted) return;
+    final l = L10n.of(context);
+    await showNotes(context, title: l.newTitle(appVersion), notes: notes);
+  }
+
   Future<void> _start() async {
     final engine = ref.read(engineProvider);
     _events = engine.events.where((e) => e['type'] == 'shared').listen((_) => _takeShared());
@@ -47,6 +68,7 @@ class _ShellState extends ConsumerState<Shell> {
         ..abi = info['abi'] as String?
         ..installer = info['installer'] as String?;
       unawaited(updates.daily());
+      unawaited(_whatsNew());
       if (ref.read(flagsProvider).pro) unawaited(ref.read(proProvider.notifier).start());
       final tool = toolById(info['interrupted'] as String? ?? '');
       if (tool != null && mounted) {

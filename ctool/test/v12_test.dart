@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui';
 
+import 'package:ctool/core/app_info.dart';
+import 'package:ctool/core/release_notes.dart';
 import 'package:ctool/core/update.dart';
 import 'package:ctool/features/letter/letter_text.dart';
 import 'package:ctool/features/tools/application_panel.dart';
@@ -30,6 +33,20 @@ void main() {
     test('offers the file for this phone, or the page when unsure', () {
       expect(Release.parse(answer('v1.3.0'), current: '1.2.0', abi: 'arm64-v8a')!.url, endsWith('/v1.3.0/C-Tools-arm64.apk'));
       expect(Release.parse(answer('v1.3.0'), current: '1.2.0', abi: 'x86_64')!.url, endsWith('/tag/v1.3.0'));
+    });
+
+    test('carries its notes, and the notes stop before the install instructions', () {
+      final body = jsonEncode({'tag_name': 'v1.8.0', 'html_url': 'https://github.com/Rifal21/C-Tools/releases/tag/v1.8.0', 'body': '**Baru**\n- Satu\n\n## Cara memasang\n- x'});
+      final r = Release.parse(body, current: '1.7.0')!;
+      final notes = releaseNotes(r.notes);
+      expect([for (final n in notes) (n.text, n.heading, n.bullet)], [('Baru', true, false), ('Satu', false, true)]);
+    });
+
+    test('every version has its notes in the changelog that ships with the app', () {
+      final notes = releaseNotes(File('assets/CHANGELOG.md').readAsStringSync(), version: appVersion);
+      expect(notes, isNotEmpty);
+      expect(headlines(notes), ['Isi & edit PDF', 'Surat & sampul', 'PDF ke Excel']);
+      expect(notes.every((n) => !n.text.contains('**') && !n.text.contains('`')), isTrue);
     });
 
     test('ignores older, unfinished and foreign answers', () {

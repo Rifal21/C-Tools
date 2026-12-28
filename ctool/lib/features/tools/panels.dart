@@ -18,6 +18,7 @@ import 'page_picker.dart';
 import 'passport_panel.dart';
 import 'protect_panel.dart';
 import 'resize_panel.dart';
+import 'edit_panel.dart';
 import 'sign_panel.dart';
 import 'stamp_panel.dart';
 import 'trim_panel.dart';
@@ -30,6 +31,7 @@ Widget? fullScreenPanel(FlowController flow) => switch (flow.tool.id) {
   'img.passport' => PassportPanel(flow: flow),
   'img.protect' => ProtectPanel(flow: flow),
   'doc.sign_pdf' => SignPanel(flow: flow),
+  'doc.edit_pdf' => EditPanel(flow: flow),
   'job.application' => ApplicationPanel(flow: flow),
   'doc.stamp_pdf' => StampPanel(flow: flow),
   'img.card' => CardPanel(flow: flow),

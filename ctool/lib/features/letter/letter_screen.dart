@@ -289,7 +289,7 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
 
   Widget _field(String key, String label, {TextInputType? type, String? hint, int lines = 1}) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: _Input(
+    child: FormInput(
       key: ValueKey(key),
       value: _p.fields[key]!,
       label: label,
@@ -320,7 +320,7 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
   List<Widget> _letterFields(L10n l) {
     Widget vacancy(String label, String value, void Function(String) set, {String? hint}) => Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: _Input(key: ValueKey('v$label'), value: value, label: label, hint: hint, onChanged: (v) => setState(() => set(v))),
+      child: FormInput(key: ValueKey('v$label'), value: value, label: label, hint: hint, onChanged: (v) => setState(() => set(v))),
     );
     final attach = [l.apCv, l.apDiploma, l.apGrades, l.apId, l.apPhoto, l.apPolice, l.apCerts];
     return [
@@ -571,7 +571,7 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                     ])
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: _Input(
+                        child: FormInput(
                           value: e[k]!,
                           label: label,
                           hint: hint,
@@ -602,8 +602,8 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
 }
 
 /// A field that owns its controller, so long forms need no list of them.
-class _Input extends StatefulWidget {
-  const _Input({
+class FormInput extends StatefulWidget {
+  const FormInput({
     super.key,
     required this.value,
     required this.label,
@@ -620,10 +620,10 @@ class _Input extends StatefulWidget {
   final ValueChanged<String> onChanged;
 
   @override
-  State<_Input> createState() => _InputState();
+  State<FormInput> createState() => _FormInputState();
 }
 
-class _InputState extends State<_Input> {
+class _FormInputState extends State<FormInput> {
   late final _text = TextEditingController(text: widget.value);
 
   @override

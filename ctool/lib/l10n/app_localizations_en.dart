@@ -1340,6 +1340,9 @@ class L10nEn extends L10n {
   String get ppBackdrop => 'Backdrop';
 
   @override
+  String get srMake => 'Make PDF';
+
+  @override
   String get ppMake => 'What to make';
 
   @override
@@ -2071,7 +2074,7 @@ class L10nEn extends L10n {
   String get proNoAdsHint => 'Every tool starts right away, no waiting.';
 
   @override
-  String get proWord => 'PDF to Word';
+  String get proWord => 'PDF to Word & Excel';
 
   @override
   String get proWordHint => 'Convert as many as you need, without ads.';
@@ -2550,4 +2553,362 @@ class L10nEn extends L10n {
 
   @override
   String get proLinksHint => 'Up to 100 links a day. Without Pro, only 1.';
+
+  @override
+  String get toolEdit => 'Fill & edit PDF';
+
+  @override
+  String get toolEditTag =>
+      'Type, tick, date or fill in a PDF form right on your phone.';
+
+  @override
+  String get toolEditBusy => 'Writing on the PDF';
+
+  @override
+  String get toolEditDo => 'Save PDF';
+
+  @override
+  String get edText => 'Text';
+
+  @override
+  String get edTextHint => 'Type here';
+
+  @override
+  String get edPut => 'Place';
+
+  @override
+  String get edDate => 'Date';
+
+  @override
+  String get edCheck => 'Tick';
+
+  @override
+  String get edCross => 'Cross';
+
+  @override
+  String get edCover => 'Cover';
+
+  @override
+  String get edHighlight => 'Highlight';
+
+  @override
+  String get edEdit => 'Edit text';
+
+  @override
+  String get edBold => 'Bold';
+
+  @override
+  String get edSans => 'Plain';
+
+  @override
+  String get edSerif => 'Formal';
+
+  @override
+  String get edNote =>
+      'Tap a tool below, then drag it into place. Pull the blue dot to resize. Cover is a white box that hides old text.';
+
+  @override
+  String get edNone => 'Add text, a mark, or fill in the form first.';
+
+  @override
+  String edFormFound(int count) {
+    return 'This PDF has $count fill-in fields.';
+  }
+
+  @override
+  String get edFormFill => 'Fill in the form';
+
+  @override
+  String edFormFilled(int count) {
+    return '$count fields filled';
+  }
+
+  @override
+  String get edFormTitle => 'Fill in the form';
+
+  @override
+  String edFormPage(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get edFormDone => 'Done';
+
+  @override
+  String get edFlatten => 'Lock the answers';
+
+  @override
+  String get edFlattenHint =>
+      'Answers become part of the page, the same in every PDF app, and cannot change by accident.';
+
+  @override
+  String get edUnfilled =>
+      'Some form fields refused their answer. Check the result.';
+
+  @override
+  String get toolPapers => 'Letters & covers';
+
+  @override
+  String get toolPapersTag =>
+      'Leave, statement, proxy, resignation, cover pages';
+
+  @override
+  String get toolPapersBusy => 'Putting it together';
+
+  @override
+  String get srLeave => 'Leave letter';
+
+  @override
+  String get srStatement => 'Statement';
+
+  @override
+  String get srProxy => 'Power of attorney';
+
+  @override
+  String get srResign => 'Resignation';
+
+  @override
+  String get srCover => 'Cover page';
+
+  @override
+  String get srLeaveHint => 'Absence from school, campus or work.';
+
+  @override
+  String get srStatementHint =>
+      'A stamped statement for job and scholarship applications.';
+
+  @override
+  String get srProxyHint =>
+      'Let someone else take care of something in your name.';
+
+  @override
+  String get srResignHint => 'Leave a job politely.';
+
+  @override
+  String get srCoverHint =>
+      'The front page of a paper, report, proposal or thesis.';
+
+  @override
+  String get srIndonesian =>
+      'The document itself is written in Indonesian, as offices and campuses expect.';
+
+  @override
+  String get srNik => 'NIK (ID card number)';
+
+  @override
+  String get srLvWho => 'Who is absent';
+
+  @override
+  String get srLvSelf => 'Me';
+
+  @override
+  String get srLvChild => 'My child';
+
+  @override
+  String get srLvChildName => 'Child\'s name';
+
+  @override
+  String get srLvClass => 'Class / position';
+
+  @override
+  String get srLvTo => 'Addressed to';
+
+  @override
+  String get srLvToHint => 'Form teacher of XI IPA 2, or the HR manager';
+
+  @override
+  String get srLvPlace => 'School, campus or office';
+
+  @override
+  String get srLvReason => 'Reason';
+
+  @override
+  String get srLvSick => 'Ill';
+
+  @override
+  String get srLvFamily => 'Family matters';
+
+  @override
+  String get srLvOther => 'Other';
+
+  @override
+  String get srLvOtherHint => 'Write the reason';
+
+  @override
+  String get srLvStart => 'From';
+
+  @override
+  String get srLvDays => 'How long';
+
+  @override
+  String get srStLines => 'What you declare';
+
+  @override
+  String get srStLinesHint => 'One statement per line';
+
+  @override
+  String get srStQuick => 'Quick add';
+
+  @override
+  String get srStamp => 'Duty stamp box';
+
+  @override
+  String get srStampHint =>
+      'Stick a Rp10,000 duty stamp in the box, then sign over it.';
+
+  @override
+  String get srPxWho => 'Person you authorise';
+
+  @override
+  String get srPxFor => 'For what';
+
+  @override
+  String get srPxForHint => 'Collecting my diploma at SMA Negeri 1 Tasikmalaya';
+
+  @override
+  String get srRsCompany => 'Company';
+
+  @override
+  String get srRsCity => 'Company\'s city';
+
+  @override
+  String get srRsPosition => 'Position';
+
+  @override
+  String get srRsLast => 'Last working day';
+
+  @override
+  String get srRsReason => 'Reason (optional)';
+
+  @override
+  String get srPickDate => 'Pick a date';
+
+  @override
+  String get srCvKind => 'Type';
+
+  @override
+  String get srMakalah => 'Paper';
+
+  @override
+  String get srLaporan => 'Report';
+
+  @override
+  String get srProposal => 'Proposal';
+
+  @override
+  String get srSkripsi => 'Thesis';
+
+  @override
+  String get srTugas => 'Assignment';
+
+  @override
+  String get srCvContent => 'On the cover';
+
+  @override
+  String get srCvTitle => 'Title';
+
+  @override
+  String get srCvCourse => 'Course';
+
+  @override
+  String get srCvLecturer => 'Lecturer or supervisor';
+
+  @override
+  String get srCvNote => 'Line under the title (optional)';
+
+  @override
+  String get srCvBy => 'Written by';
+
+  @override
+  String get srCvByHint => 'One person per line, e.g. Rani Putri (2205010023)';
+
+  @override
+  String get srCvCampus => 'Campus';
+
+  @override
+  String get srCvLogo => 'Logo';
+
+  @override
+  String get srCvLogoAdd => 'Choose a logo';
+
+  @override
+  String get srCvLogoRemove => 'Remove logo';
+
+  @override
+  String get srCvProdi => 'Study programme';
+
+  @override
+  String get srCvFaculty => 'Faculty';
+
+  @override
+  String get srCvSchool => 'Campus or school';
+
+  @override
+  String get srCvCity => 'City';
+
+  @override
+  String get srCvYear => 'Year';
+
+  @override
+  String srDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toolExcel => 'PDF to Excel';
+
+  @override
+  String get toolExcelTag =>
+      'Turn the tables in a PDF into an Excel file you can calculate with.';
+
+  @override
+  String get toolExcelDo => 'Convert to Excel';
+
+  @override
+  String get toolExcelBusy => 'Building the Excel file';
+
+  @override
+  String get xlSheets => 'Sheets';
+
+  @override
+  String get xlOne => 'All on one sheet';
+
+  @override
+  String get xlPages => 'One sheet per page';
+
+  @override
+  String get xlPage => 'Page';
+
+  @override
+  String get xlSheet => 'Table';
+
+  @override
+  String get filesExcel => 'Excel';
+
+  @override
+  String get upWhatsNew => 'See what\'s new';
+
+  @override
+  String get newOk => 'Got it';
+
+  @override
+  String upNew(String names) {
+    return 'New: $names';
+  }
+
+  @override
+  String upNotesTitle(String version) {
+    return 'In version $version';
+  }
+
+  @override
+  String newTitle(String version) {
+    return 'New in version $version';
+  }
 }

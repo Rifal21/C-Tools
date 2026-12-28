@@ -260,7 +260,7 @@ val naturalOrder = Comparator<String> { a, b ->
 /** Engine side of the tool registry: one line per tool id. */
 object Tools {
     /** Tools that take several files and treat each on its own. */
-    private val batch = setOf("doc.pdf_to_word", "doc.compress_pdf", "img.compress", "img.convert")
+    private val batch = setOf("doc.pdf_to_word", "doc.pdf_to_excel", "doc.compress_pdf", "img.compress", "img.convert")
 
     fun execute(tool: String, job: JobContext): Map<String, Any?> =
         if (tool in batch && job.inputs.size > 1) each(tool, job) else one(tool, job)
@@ -304,10 +304,13 @@ object Tools {
         "job.application" -> ApplicationEngine.run(job)
         "job.letter" -> LetterEngine.letter(job)
         "job.cv" -> LetterEngine.cv(job)
+        "doc.letters" -> if (job.string("kind_id") == "cover") LetterEngine.cover(job) else LetterEngine.letter(job)
         "doc.stamp_pdf" -> StampEngine.run(job)
         "doc.lock_pdf" -> LockEngine.run(job)
         "doc.ocr" -> OcrEngine.run(job)
         "doc.pdf_to_word" -> WordEngine.run(job)
+        "doc.pdf_to_excel" -> ExcelEngine.run(job)
+        "doc.edit_pdf" -> EditEngine.run(job)
         "img.card" -> CardEngine.run(job)
         "img.collage" -> CollageEngine.run(job)
         "med.trim_video" -> MediaEngine.trim(job)
